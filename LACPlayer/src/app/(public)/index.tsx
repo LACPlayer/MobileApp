@@ -8,7 +8,7 @@ export default function Index() {
                 source={require('@/assets/images/favicon.png')}
                 style={styles.logo}/>
             <Text style={styles.title}>
-                Bienvenue sur LACPlayer !
+                Bienvenue sur LACPlayer ! mettre animation plus tard
             </Text>
             <View style={styles.buttons_container}>
                 <Pressable

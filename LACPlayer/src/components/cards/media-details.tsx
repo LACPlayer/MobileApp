@@ -1,0 +1,28 @@
+import MovieDetials from '@/components/cards/movie/movie-details';
+import { Media } from '@/types/media';
+
+type Props = {
+    media: Media | null;
+    visible: boolean;
+    onClose: () => void;
+};
+
+export default function MediaDetails({media, visible, onClose}: Props) {
+    if (!media || !visible) return null;
+
+    switch (media.type) {
+        case 'movie':
+            return (
+                <MovieDetials
+                    media={media}
+                    visible={visible}
+                    onClose={onClose}
+                />
+            );
+
+        // next series -> podcasts -> music 
+
+        default:
+            return null;
+    }
+}
