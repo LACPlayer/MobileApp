@@ -1,0 +1,59 @@
+import { View, Text, StyleSheet, Pressable, Image } from 'react-native';
+import { router } from 'expo-router';
+
+export default function Index() {
+    return (
+        <View style={styles.container}>
+            <Image
+                source={require('@/assets/images/favicon.png')}
+                style={styles.logo}/>
+            <Text style={styles.title}>
+                Bienvenue sur LACPlayer !
+            </Text>
+            <View style={styles.buttons_container}>
+                <Pressable
+                    style={styles.button}
+                    onPress={() => router.push('/pairing')}
+                >
+                    <Text style={styles.buttonText}>Se connecter au média center</Text>
+                </Pressable>
+
+            </View>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: '#f5f5f5',
+    },
+    title: {
+        fontSize: 24,
+        fontWeight: 'bold',
+        marginBottom: 12,
+        color: '#983ad6'
+    },
+    logo: {
+        marginBottom: 40,
+        width: 80,
+        height: 80,
+    },
+    button: {
+        backgroundColor: '#d4ccda',
+        borderRadius: 10,
+        alignItems: 'center',
+        margin: 15,
+        padding: 6,
+    },
+    buttonText: {
+        color: '#983ad6',
+        fontSize: 18,
+        padding: 8,
+    },
+    buttons_container: {
+        margin: 12,
+    }
+});
