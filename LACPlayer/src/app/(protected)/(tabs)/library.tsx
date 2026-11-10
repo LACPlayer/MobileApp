@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import MediaDetails from '@/components/cards/media-details';
@@ -25,9 +25,15 @@ export default function Library() {
 
     return (
         <SafeAreaView style={styles.container}>
-            <Text style={styles.title}>
-                Médiathèque
-            </Text>
+            <View style={styles.header}>
+                <Text style={styles.title}>
+                    Médiathèque
+                </Text>
+
+                <Pressable style={styles.add_button}>
+                    <Text style={styles.button_text}>+</Text>
+                </Pressable>
+            </View>
             <Text>
                 Search bar
             </Text>
@@ -63,10 +69,31 @@ const styles = StyleSheet.create({
         backgroundColor: '#f5f5f5',
         gap: 10
     },
+    header: {
+        width: '100%',
+        height: 50,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+
     title: {
         fontSize: 24,
         fontWeight: 'bold',
-        marginBottom: 12,
+    },
+
+    add_button: {
+        position: 'absolute',
+        right: 20,
+        width: 36,
+        height: 36,
+        borderRadius: 18,
+        backgroundColor: 'rgb(3, 98, 240)',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    button_text: {
+        color: '#FFFFFF',
+        fontSize: 24,
     },
     content_container: {
         paddingTop: 8,
