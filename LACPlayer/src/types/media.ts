@@ -21,4 +21,26 @@ export type Movie = BaseMedia & {
     file?: string;
 };
 
-export type Media = Movie;
+export type Episode = {
+    episodeNumber: number;
+    title?: string;
+    durationMinutes?: number;
+    summary?: string;
+    progressSeconds?: number;
+    file: string;
+}
+
+export type Season = {
+    seasonNumber: number;
+    episodes: Episode[];
+}
+
+export type Serie = BaseMedia & {
+    type: 'serie';
+    year?: number;
+    genres?: string[];
+    summary?: string;
+    seasons?: Season[];
+}
+
+export type Media = Movie | Serie;

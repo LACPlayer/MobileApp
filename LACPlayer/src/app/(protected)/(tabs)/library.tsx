@@ -8,6 +8,11 @@ import libraryData from '@/assets/data/library-mock.json';
 export default function Library() {
     const [selectedMedia, setSelectedMedia] = useState(null);
 
+    const allMedia = [
+        ...libraryData.movies,
+        ...libraryData.series,
+    ];
+
     const calculateProgressPercentage = (progressSeconds: number, durationMinutes: number) => {
         if (!durationMinutes || durationMinutes <= 0) return 0;
         
@@ -33,7 +38,7 @@ export default function Library() {
                 style={styles.content_container}
                 contentContainerStyle={styles.cards}
             >
-                {libraryData.movies.map((movie) => (
+                {allMedia.map((movie) => (
                     <MediaCard
                         key={movie.id}
                         media={movie}
@@ -54,7 +59,6 @@ export default function Library() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        //justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: '#f5f5f5',
         gap: 10
