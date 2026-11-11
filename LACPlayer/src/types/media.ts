@@ -53,9 +53,27 @@ export type PodcastEpisode = {
 }
 
 export type Podcast = BaseMedia & {
+    type: 'podcast';
     publisher: string;
     description: string;
     episodes: PodcastEpisode[];
 }
 
-export type Media = Movie | Serie | Podcast;
+export type Track = {
+    trackNumber: number;
+    title: string;
+    durationSeconds: number;
+    file: string;
+}
+
+export type Music = BaseMedia & {
+    id: string;
+    type: 'music';
+    artist: string;
+    title: string;
+    year?: number;
+    coverUrl?: string;
+    tracks: Track[];
+}
+
+export type Media = Movie | Serie | Podcast | Music;
