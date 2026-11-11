@@ -1,6 +1,7 @@
 import MovieDetials from '@/components/cards/movie/movie-details';
 import { Media } from '@/types/media';
 import SerieDetails from './serie/serie-details';
+import PodcastDetails from './podcast/podcast-details';
 
 type Props = {
     media: Media | null;
@@ -27,7 +28,15 @@ export default function MediaDetails({media, visible, onClose}: Props) {
                     visible={visible}
                     onClose={onClose}
                 />
-            )
+            );
+        case 'podcast':
+            return (
+                <PodcastDetails
+                    media={media}
+                    visible={visible}
+                    onClose={onClose}
+                />
+            );
 
         // next series -> podcasts -> music 
 

@@ -43,4 +43,19 @@ export type Serie = BaseMedia & {
     seasons?: Season[];
 }
 
-export type Media = Movie | Serie;
+export type PodcastEpisode = {
+    id: string;
+    title?: string;
+    publishedAt?: string;
+    durationSeconds: number;
+    progressSeconds?: number;
+    file?: string;
+}
+
+export type Podcast = BaseMedia & {
+    publisher: string;
+    description: string;
+    episodes: PodcastEpisode[];
+}
+
+export type Media = Movie | Serie | Podcast;

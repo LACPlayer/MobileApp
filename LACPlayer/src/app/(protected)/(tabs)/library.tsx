@@ -11,6 +11,7 @@ export default function Library() {
     const allMedia = [
         ...libraryData.movies,
         ...libraryData.series,
+        ...libraryData.podcasts,
     ];
 
     const calculateProgressPercentage = (progressSeconds: number, durationMinutes: number) => {
