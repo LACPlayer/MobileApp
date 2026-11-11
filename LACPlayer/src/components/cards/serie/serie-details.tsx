@@ -89,10 +89,19 @@ export default function SerieDetails({
                                         </Text>
 
                                         {season.episodes?.map((episode) => (
-                                            <View key={episode.episodeNumber} style={styles.episode_container}>
-                                                <Text style={styles.episode_title} numberOfLines={1}>
-                                                    {episode.episodeNumber}. {episode.title}
-                                                </Text>
+                                            <View
+                                                key={episode.episodeNumber}
+                                                style={styles.episode_container}
+                                            >
+                                                <View style={styles.episode_title_header}>
+                                                    <Text style={styles.episode_title} numberOfLines={1}>
+                                                        {episode.episodeNumber}. {episode.title}
+                                                    </Text>
+
+                                                    <Text style={styles.episode_duration}>
+                                                        {episode.durationMinutes} min
+                                                    </Text>
+                                                </View>
 
                                                 <View style={styles.episode_actions}>
                                                     <Pressable
@@ -195,19 +204,32 @@ const styles = StyleSheet.create({
     },
     episode_container: {
         width: '100%',
-        height: 56,
+        height: 64,
         flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'space-between',
         backgroundColor: '#777575',
         paddingHorizontal: 12,
         borderRadius: 8,
         marginBottom: 8,
     },
 
+    episode_title_header: {
+        flex: 1,
+        justifyContent: 'center',
+        marginRight: 12,
+        gap: 4,
+    },
+
     episode_title: {
         color: '#ffffff',
-        flex: 1,
-        marginRight: 12,
+        fontSize: 14,
+        fontWeight: 'bold',
+    },
+
+    episode_duration: {
+        color: '#DDDDDD',
+        fontSize: 12,
     },
 
     episode_actions: {
