@@ -46,11 +46,11 @@ export default function Library() {
                 style={styles.content_container}
                 contentContainerStyle={styles.cards}
             >
-                {allMedia.map((movie) => (
+                {allMedia.map((media) => (
                     <MediaCard
-                        key={movie.id}
-                        media={movie}
-                        onPress={() => setSelectedMedia(movie)}
+                        key={media.id}
+                        media={media}
+                        onPress={() => setSelectedMedia(media)}
                     />
                 ))}
             </ScrollView>

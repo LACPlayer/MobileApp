@@ -67,7 +67,6 @@ export type Track = {
 }
 
 export type Music = BaseMedia & {
-    id: string;
     type: 'music';
     artist: string;
     title: string;
