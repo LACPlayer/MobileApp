@@ -84,7 +84,7 @@ export default function SerieDetails({
                             <View>
                                 {media.seasons?.map((season) => (
                                     <View key={season.seasonNumber} style={{gap: 4}}>
-                                        <Text style={{ color: '#ffffff' }}>
+                                        <Text style={{ color: '#ffffff', fontSize: 20, fontWeight: 'bold', paddingBottom: 8 }}>
                                             Saison {season.seasonNumber}
                                         </Text>
 
