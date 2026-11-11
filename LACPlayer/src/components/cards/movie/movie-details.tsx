@@ -62,6 +62,20 @@ export default function MovieDetials({
                                 <Text style={styles.title}>
                                     {media.title}
                                 </Text>
+                                <View style={styles.episode_actions}>
+                                    <Pressable
+                                        style={styles.episode_button}
+                                        onPress={() => {}}
+                                    >
+                                        <Text style={styles.button_text}>+</Text>
+                                    </Pressable>
+                                    <Pressable
+                                        style={styles.episode_button}
+                                        onPress={() => {}}
+                                    >
+                                        <Text style={styles.button_text}>▶</Text>
+                                    </Pressable>
+                                </View>
                             </View>
 
                             <Text style={styles.metadata}>
@@ -159,5 +173,25 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(0, 0, 0, 0.65)',
         justifyContent: 'center',
         alignItems: 'center',
+    },
+    episode_actions: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10,
+    },
+
+    episode_button: {
+        width: 36,
+        height: 36,
+        borderRadius: 18,
+        backgroundColor: '#3a3a3a',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+
+    button_text: {
+        color: '#ffffff',
+        fontSize: 18,
+        fontWeight: 'bold',
     },
 });

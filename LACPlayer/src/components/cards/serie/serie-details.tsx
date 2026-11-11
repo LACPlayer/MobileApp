@@ -89,7 +89,7 @@ export default function SerieDetails({
                                         </Text>
 
                                         {season.episodes?.map((episode) => (
-                                            <View style={styles.episode_container}>
+                                            <View key={episode.episodeNumber} style={styles.episode_container}>
                                                 <Text style={styles.episode_title} numberOfLines={1}>
                                                     {episode.episodeNumber}. {episode.title}
                                                 </Text>
