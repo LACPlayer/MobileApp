@@ -10,7 +10,9 @@ export default function Pairing() {
             <Text style={styles.title}>
                 Connecte-toi à un média center 
             </Text>
-            <Text style={{fontSize: 14, color: '#000000', textAlign: 'center', paddingVertical: 8}}>
+            <Text 
+                style={{fontSize: 14, color: '#000000', textAlign: 'center', paddingVertical: 8}}
+            >
                 Média centers disponibles (cliquer pour passer à l'appareillage):
             </Text>
             {["TV maison", "TV Appart"].map((tv) => (
@@ -21,7 +23,9 @@ export default function Pairing() {
                     style={styles.button}
                     onPress={() => router.push('/pairing-code')}
                 >
-                    <Text style={styles.buttonText}>Se connecter au média center</Text>
+                    <Text style={styles.buttonText}>
+                        Se connecter au média center
+                    </Text>
                 </Pressable>
 
             </View>

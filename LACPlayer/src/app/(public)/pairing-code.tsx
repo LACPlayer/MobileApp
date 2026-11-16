@@ -22,7 +22,10 @@ export default function Pairing_Code() {
     };
     return (
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-            <KeyboardAvoidingView style={{ flex: 1, backgroundColor: '#f5f5f5' }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+            <KeyboardAvoidingView
+                style={{ flex: 1, backgroundColor: '#f5f5f5' }} 
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            >
                 <View style={styles.container}>
                     {showScanner ? (
                         <>
@@ -37,9 +40,7 @@ export default function Pairing_Code() {
                                 }}
                                 onBarcodeScanned={({ data }) => {
                                 if (scanLock.current) return;
-
                                     scanLock.current = true;
-
                                     setScanned(true);
                                     console.log('QR Code :', data);
                                     setShowScanner(false);
