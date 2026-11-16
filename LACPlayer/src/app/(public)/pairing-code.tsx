@@ -1,6 +1,6 @@
 import { View, Text, StyleSheet, Pressable, Image, TextInput, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 
 export default function Pairing_Code() {
@@ -8,6 +8,7 @@ export default function Pairing_Code() {
     const [permission, requestPermission] = useCameraPermissions();
     const [showScanner, setShowScanner] = useState(false);
     const [scanned, setScanned] = useState(false);
+    const scanLock = useRef(false);
 
     const openScanner = async () => {
         if (!permission?.granted) {
@@ -15,7 +16,7 @@ export default function Pairing_Code() {
 
             if (!result.granted) return;
         }
-
+        scanLock.current = false;
         setScanned(false);
         setShowScanner(true);
     };
@@ -34,13 +35,16 @@ export default function Pairing_Code() {
                                 barcodeScannerSettings={{
                                     barcodeTypes: ['qr'],
                                 }}
-                                onBarcodeScanned={
-                                    scanned ? undefined : ({ data }) => {
-                                        setScanned(true);
-                                        console.log('QR Code :', data);
-                                        setShowScanner(false);
-                                    }
-                                }
+                                onBarcodeScanned={({ data }) => {
+                                if (scanLock.current) return;
+
+                                    scanLock.current = true;
+
+                                    setScanned(true);
+                                    console.log('QR Code :', data);
+                                    setShowScanner(false);
+                                    router.push('/library');
+                                }}
                             />
                             <Pressable
                                 style={styles.button}
