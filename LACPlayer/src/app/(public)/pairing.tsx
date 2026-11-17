@@ -1,7 +1,26 @@
 import { View, Text, StyleSheet, Pressable, Image } from 'react-native';
 import { router } from 'expo-router';
+import { MediaCenter } from '@/types/mediaCenter';
+import { useState, useEffect } from 'react';
+import { onDeviceFound, scanForDevices, stopScan } from '@/services/zeroConf';
 
 export default function Pairing() {
+    const [devices, setDevices] = useState<MediaCenter[]>([]);
+
+    function getDevices(newDevice: MediaCenter) {
+        setDevices(previousDevices => [...previousDevices, newDevice])
+    }
+
+    useEffect(() => {
+        const unsubscribe = onDeviceFound(getDevices);
+        scanForDevices();
+
+        return () => {
+            unsubscribe();
+            stopScan();
+        };
+    }, []);
+
     return (
         <View style={styles.container}>
             <Image

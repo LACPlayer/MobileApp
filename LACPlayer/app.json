@@ -8,7 +8,11 @@
     "scheme": "lacplayer",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "infoPlist": {
+        "NSBonjourServices": ["_epikodi._tcp"],
+        "NSLocalNetworkUsageDescription": "This app uses the local network to discover devices."
+      }
     },
     "android": {
       "adaptiveIcon": {
