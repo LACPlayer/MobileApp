@@ -53,21 +53,34 @@ export default function Pairing() {
                 <Text style={styles.sub_text_second}>
                     Available media centers:
                 </Text>
-                {tempCenters.map((center) => (
-                    <View style={styles.center_card} key={center.name}>
-                        <View style={styles.center_card_left}>
-                            <SerieIcon width={28} height={28} />
-                            <View style={styles.center_card_text}>
-                                <Text style={styles.center_card_title}>{center.name}</Text>
-                                <Text style={styles.center_card_address}>{center.address}</Text>
+                {tempCenters.length > 0 ? (
+                    tempCenters.map((center) => (
+                        <View style={styles.center_card} key={center.name}>
+                            <View style={styles.center_card_left}>
+                                <SerieIcon width={28} height={28} />
+                                <View style={styles.center_card_text}>
+                                    <Text style={styles.center_card_title}>{center.name}</Text>
+                                    <Text style={styles.center_card_address}>{center.address}</Text>
+                                </View>
                             </View>
+                            <ArrowRightIcon width={28} height={28} />
                         </View>
-                        <ArrowRightIcon width={28} height={28} />
-                    </View>
-                ))}
-                <Text style={styles.sub_text}>
-                    {tempCenters.length + ' devices found on your network'}
-                </Text>
+                    ))
+                ) : (
+                    <Text style={styles.text_not_found}>
+                        No media centers found
+                    </Text>
+                )}
+                {tempCenters.length > 0 ? (
+                    <Text style={styles.sub_text}>
+                        {tempCenters.length + ' devices found on your network'}
+                    </Text>
+                ) : (
+                    <Text style={styles.sub_text}>
+                        Connect to the same Wi-Fi and make sure
+                        your media center is switched on.
+                    </Text>
+                )}
             </View>
             <View style={styles.button_container}>
                 <CustomButton text='Search again' onPress={handleSearchAgain}/>
@@ -111,6 +124,11 @@ const styles = StyleSheet.create({
         color: '#2B2D42',
         fontWeight: '800',
         marginTop: 20,
+    },
+    text_not_found: {
+        fontSize: 20,
+        fontFamily: 'inter',
+        color: '#2B2D42',
     },
     center_card: {
         borderRadius: 8,
