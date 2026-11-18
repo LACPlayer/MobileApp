@@ -21,6 +21,12 @@ export default function Pairing() {
         }
     ]
 
+    function handleSearchAgain() {
+        setDevices([]);
+        stopScan();
+        scanForDevices();
+    }
+
     function getDevices(newDevice: MediaCenter) {
         setDevices(previousDevices => [...previousDevices, newDevice])
     }
@@ -64,7 +70,7 @@ export default function Pairing() {
                 </Text>
             </View>
             <View style={styles.button_container}>
-                <CustomButton text='Search again' onPress={() => router.push('/pairing')}/>
+                <CustomButton text='Search again' onPress={handleSearchAgain}/>
                 <Text style={styles.text_button}>
                     Not seeing your media center?
                     Check Wi-Fi and try searching again.
