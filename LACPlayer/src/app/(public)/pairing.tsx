@@ -3,9 +3,23 @@ import { router } from 'expo-router';
 import { MediaCenter } from '@/types/mediaCenter';
 import { useState, useEffect } from 'react';
 import { onDeviceFound, scanForDevices, stopScan } from '@/services/zeroConf';
+import SerieIcon from "@/assets/images/serieIcon.svg";
+import ArrowRightIcon from "@/assets/images/arrowRightIcon.svg";
+import CustomButton from '@/components/button';
 
 export default function Pairing() {
     const [devices, setDevices] = useState<MediaCenter[]>([]);
+
+    const tempCenters = [
+        {
+            name: "Living Room",
+            address: "192.168.1.24",
+        },
+        {
+            name: "Bedroom",
+            address: "192.168.1.38",
+        }
+    ]
 
     function getDevices(newDevice: MediaCenter) {
         setDevices(previousDevices => [...previousDevices, newDevice])
@@ -23,30 +37,38 @@ export default function Pairing() {
 
     return (
         <View style={styles.container}>
-            <Image
-                source={require('@/assets/images/favicon.png')}
-                style={styles.logo}/>
-            <Text style={styles.title}>
-                Connecte-toi à un média center 
-            </Text>
-            <Text 
-                style={{fontSize: 14, color: '#000000', textAlign: 'center', paddingVertical: 8}}
-            >
-                Média centers disponibles (cliquer pour passer à l'appareillage):
-            </Text>
-            {["TV maison", "TV Appart"].map((tv) => (
-                <Text key={tv}>{tv}</Text>
-            ))}
-            <View style={styles.buttons_container}>
-                <Pressable
-                    style={styles.button}
-                    onPress={() => router.push('/pairing-code')}
-                >
-                    <Text style={styles.buttonText}>
-                        Se connecter au média center
-                    </Text>
-                </Pressable>
-
+            <View style={styles.text_container}>
+                <Text style={styles.title}>
+                    Connect your media center
+                </Text>
+                <Text style={[styles.sub_text, { marginTop: -10 }]}>
+                    Keep both devices on the same Wi-Fi
+                </Text>
+                <Text style={styles.sub_text_second}>
+                    Available media centers:
+                </Text>
+                {tempCenters.map((center) => (
+                    <View style={styles.center_card} key={center.name}>
+                        <View style={styles.center_card_left}>
+                            <SerieIcon width={28} height={28} />
+                            <View style={styles.center_card_text}>
+                                <Text style={styles.center_card_title}>{center.name}</Text>
+                                <Text style={styles.center_card_address}>{center.address}</Text>
+                            </View>
+                        </View>
+                        <ArrowRightIcon width={28} height={28} />
+                    </View>
+                ))}
+                <Text style={styles.sub_text}>
+                    {tempCenters.length + ' devices found on your network'}
+                </Text>
+            </View>
+            <View style={styles.button_container}>
+                <CustomButton text='Search again' onPress={() => router.push('/pairing')}/>
+                <Text style={styles.text_button}>
+                    Not seeing your media center?
+                    Check Wi-Fi and try searching again.
+                </Text>
             </View>
         </View>
     );
@@ -58,31 +80,67 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: '#f5f5f5',
+        padding: 50,
+        gap: 40,
+    },
+    text_container: {
+        justifyContent: 'flex-start',
+        gap: 25,
     },
     title: {
-        fontSize: 24,
+        fontSize: 38,
         fontWeight: 'bold',
-        marginBottom: 12,
-        color: '#983ad6'
+        fontFamily: 'bebas neue',
+        color: '#2B2D42'
     },
-    logo: {
-        marginBottom: 40,
-        width: 80,
-        height: 80,
+    sub_text: {
+        fontSize: 14,
+        fontFamily: 'inter',
+        color: '#5C6378',
+        lineHeight: 20,
     },
-    button: {
-        backgroundColor: '#d4ccda',
-        borderRadius: 10,
-        alignItems: 'center',
-        margin: 15,
-        padding: 6,
+    sub_text_second: {
+        fontSize: 17,
+        fontFamily: 'inter',
+        color: '#2B2D42',
+        fontWeight: '800',
+        marginTop: 20,
     },
-    buttonText: {
-        color: '#983ad6',
-        fontSize: 18,
-        padding: 8,
+    center_card: {
+        borderRadius: 8,
+        backgroundColor: '#E6E6E6',
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        height: 57,
+        paddingHorizontal: 15,
     },
-    buttons_container: {
-        margin: 12,
+    center_card_left: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 15,
+    },
+    center_card_text: {
+        flexDirection: "column",
+        gap: 8,
+    },
+    center_card_title: {
+        fontSize: 15,
+        color: "#2B2D42",
+        fontFamily: 'inter',
+    },
+    center_card_address: {
+        fontSize: 12,
+        fontFamily: 'inter',
+        color: "#5C6378",
+    },
+    button_container: {
+        justifyContent: 'flex-start',
+        gap: 20,
+    },
+    text_button: {
+        fontSize: 13,
+        fontFamily: 'inter',
+        color: '#5C6378'
     }
 });

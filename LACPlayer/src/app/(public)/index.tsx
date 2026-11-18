@@ -62,11 +62,6 @@ const styles = StyleSheet.create({
         fontFamily: 'inter',
         color: '#5C6378'
     },
-    logo: {
-        marginBottom: 40,
-        width: 80,
-        height: 80,
-    },
     button_container: {
         justifyContent: 'flex-start',
         gap: 10,
