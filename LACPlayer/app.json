@@ -9,9 +9,13 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.kmyyye.lacplayer",
       "infoPlist": {
-        "NSBonjourServices": ["_epikodi._tcp"],
-        "NSLocalNetworkUsageDescription": "This app uses the local network to discover devices."
+        "NSBonjourServices": [
+          "_epikodi._tcp"
+        ],
+        "NSLocalNetworkUsageDescription": "This app uses the local network to discover devices.",
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
@@ -37,7 +41,9 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
