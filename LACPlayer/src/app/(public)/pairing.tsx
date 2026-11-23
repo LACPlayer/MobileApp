@@ -10,17 +10,25 @@ import CustomButton from '@/components/button';
 export default function Pairing() {
     const [devices, setDevices] = useState<MediaCenter[]>([]);
     const [isSearching, setIsSearching] = useState(false);
+    const [selectedDevice, setSelectedDevice] = useState<MediaCenter>();
 
     const tempCenters = [
         {
             name: "Living Room",
-            address: "192.168.1.24",
+            ip: "192.168.1.24",
+            port: "8081",
         },
         {
             name: "Bedroom",
-            address: "192.168.1.38",
+            ip: "192.168.1.38",
+            port: "8081",
         }
     ]
+
+    function handleSelectedDevice(center: MediaCenter) {
+        setSelectedDevice(center);
+        router.push('/pairing-code');
+    }
 
     async function handleSearchAgain() {
         setIsSearching(true);
@@ -63,16 +71,20 @@ export default function Pairing() {
                 </Text>
                 {tempCenters.length > 0 ? (
                     tempCenters.map((center) => (
-                        <View style={styles.center_card} key={center.name}>
+                        <Pressable 
+                            style={styles.center_card} 
+                            key={center.name}
+                            onPress={() => handleSelectedDevice(center)}
+                        >
                             <View style={styles.center_card_left}>
                                 <SerieIcon width={28} height={28} />
                                 <View style={styles.center_card_text}>
                                     <Text style={styles.center_card_title}>{center.name}</Text>
-                                    <Text style={styles.center_card_address}>{center.address}</Text>
+                                    <Text style={styles.center_card_address}>{center.ip}</Text>
                                 </View>
                             </View>
                             <ArrowRightIcon width={28} height={28} />
-                        </View>
+                        </Pressable>
                     ))
                 ) : (
                     <Text style={styles.text_not_found}>
