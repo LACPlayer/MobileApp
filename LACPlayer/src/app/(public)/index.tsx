@@ -19,7 +19,7 @@ export default function Index() {
                 </View>
             </View>
             <View style={styles.button_container}>
-                <CustomButton text='Get Started' onPress={() => router.push('/pairing')}/>
+                <CustomButton text='Get Started' onPress={() => router.push('/pairing')} width={332}/>
                 <Text style={styles.text_button}>
                     Make sure your media center is switched on
                 </Text>

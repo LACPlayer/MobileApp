@@ -77,7 +77,7 @@ export default function Pairing() {
                             onPress={() => handleSelectedDevice(center)}
                         >
                             <View style={styles.center_card_left}>
-                                <SerieIcon width={28} height={28} />
+                                <SerieIcon width={28} height={28} color={'#000000'} />
                                 <View style={styles.center_card_text}>
                                     <Text style={styles.center_card_title}>{center.name}</Text>
                                     <Text style={styles.center_card_address}>{center.ip}</Text>
@@ -106,7 +106,7 @@ export default function Pairing() {
                 { isSearching ? (
                     <ActivityIndicator size="large"/>
                 ) : (
-                    <CustomButton text='Search again' onPress={handleSearchAgain}/>
+                    <CustomButton text='Search again' onPress={handleSearchAgain} width={290}/>
                 )}
                 <Text style={styles.text_button}>
                     Not seeing your media center?

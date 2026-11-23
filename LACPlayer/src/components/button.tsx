@@ -1,4 +1,4 @@
-import { Pressable, Text, StyleSheet, ViewStyle } from 'react-native';
+import { Pressable, Text, StyleSheet, ViewStyle, DimensionValue } from 'react-native';
 
 type ButtonType = 'primary' | 'secondary' | 'tertiary' | 'error';
 
@@ -8,6 +8,7 @@ interface CustomPressableProps {
     onPress: () => void;
     disabled?: boolean;
     style?: ViewStyle;
+    width?: DimensionValue;
 }
 
 export default function CustomButton({
@@ -16,6 +17,7 @@ export default function CustomButton({
     onPress,
     disabled = false,
     style,
+    width = '100%',
     }: CustomPressableProps) {
         return (
             <Pressable
@@ -24,6 +26,7 @@ export default function CustomButton({
             style={({ pressed }) => [
                 styles.button,
                 styles[type],
+                { width },
                 pressed && styles.pressed,
                 disabled && styles.disabled,
                 style,
@@ -41,7 +44,6 @@ const styles = StyleSheet.create({
         borderRadius: 7.5,
         alignItems: 'center',
         justifyContent: 'center',
-        minWidth: '100%',
         minHeight: 60,
     },
 
