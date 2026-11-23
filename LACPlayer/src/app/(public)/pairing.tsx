@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Pressable, Image } from 'react-native';
+import { View, Text, StyleSheet, Pressable, Image, ActivityIndicator } from 'react-native';
 import { router } from 'expo-router';
 import { MediaCenter } from '@/types/mediaCenter';
 import { useState, useEffect } from 'react';
@@ -9,6 +9,7 @@ import CustomButton from '@/components/button';
 
 export default function Pairing() {
     const [devices, setDevices] = useState<MediaCenter[]>([]);
+    const [isSearching, setIsSearching] = useState(false);
 
     const tempCenters = [
         {
@@ -21,10 +22,17 @@ export default function Pairing() {
         }
     ]
 
-    function handleSearchAgain() {
-        setDevices([]);
-        stopScan();
-        scanForDevices();
+    async function handleSearchAgain() {
+        setIsSearching(true);
+        try {
+            setDevices([]);
+            stopScan();
+            await scanForDevices();
+        } catch (error) {
+            console.log("error when searching for media centers: ", error);
+        } finally {
+            setIsSearching(false);
+        }
     }
 
     function getDevices(newDevice: MediaCenter) {
@@ -83,7 +91,11 @@ export default function Pairing() {
                 )}
             </View>
             <View style={styles.button_container}>
-                <CustomButton text='Search again' onPress={handleSearchAgain}/>
+                { isSearching ? (
+                    <ActivityIndicator size="large"/>
+                ) : (
+                    <CustomButton text='Search again' onPress={handleSearchAgain}/>
+                )}
                 <Text style={styles.text_button}>
                     Not seeing your media center?
                     Check Wi-Fi and try searching again.
