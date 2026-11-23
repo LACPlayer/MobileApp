@@ -2,9 +2,12 @@ import { View, Text, StyleSheet, Pressable, Image, TextInput, TouchableWithoutFe
 import { router } from 'expo-router';
 import { useState, useRef } from 'react';
 import { CameraView, useCameraPermissions } from 'expo-camera';
+import SerieIcon from "@/assets/images/serieIcon.svg";
+import CustomButton from '@/components/button';
+import CustomInputText from '@/components/inputText';
 
 export default function Pairing_Code() {
-    const [text, onChangeText] = useState('Useless Text');
+    const [code, setCode] = useState<string>('');
     const [permission, requestPermission] = useCameraPermissions();
     const [showScanner, setShowScanner] = useState(false);
     const [scanned, setScanned] = useState(false);
@@ -26,12 +29,23 @@ export default function Pairing_Code() {
                 style={{ flex: 1, backgroundColor: '#f5f5f5' }} 
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             >
-                <View style={styles.container}>
+                
+                <View style={styles.container}>    
+                    <View style={styles.text_container}>
+                        <Pressable onPress={() => router.back()}>
+                            <Text style={styles.back_button_text}>
+                                ‹  Media centers
+                            </Text>
+                        </Pressable>
+                        <Text style={styles.title}>
+                            Pair with Living room
+                        </Text>
+                        <Text style={styles.description}>
+                            {"On your TV, open Settings → Pair device.\nScan its QR code or enter the pairing code."}
+                        </Text>
+                    </View>
                     {showScanner ? (
                         <>
-                            <Text style={styles.title}>
-                                Scanner le QR code
-                            </Text>
                             <CameraView
                                 style={styles.camera}
                                 facing="back"
@@ -47,59 +61,46 @@ export default function Pairing_Code() {
                                     router.push('/library');
                                 }}
                             />
-                            <Pressable
-                                style={styles.button}
+                            <CustomButton 
+                                text='Cancel' 
                                 onPress={() => setShowScanner(false)}
-                            >
-                                <Text style={styles.buttonText}>Annuler</Text>
-                            </Pressable>
+                                width={322}
+                                style={{marginVertical: 20}}
+                            />
                         </>
                     ) : (
                         <>
-                            <Image
-                                source={require('@/assets/images/favicon.png')}
-                                style={styles.logo}
-                            />
-                            <Text style={styles.title}>
-                                Connecte-toi à un média center
-                            </Text>
-                            <View style={styles.buttons_container}>
-                                <Pressable
-                                    style={styles.button}
-                                    onPress={openScanner}
-                                >
-                                    <Text style={styles.buttonText}>
-                                        Scanner le QR code
-                                    </Text>
-                                </Pressable>
+                            <View style={styles.qr_box}>
+                                <SerieIcon width={48} height={48} color={'#f5f5f5'} />
+                                <Text style={styles.qr_box_text}>
+                                    Point your camera at the QR code on your TV
+                                </Text>
                             </View>
-                            <Text style={{
-                                fontSize: 14,
-                                color: '#000000',
-                                textAlign: 'center',
-                                paddingVertical: 8
-                            }}>
-                                Ou :
-                            </Text>
-                            <TextInput
-                                style={styles.input}
-                                onChangeText={onChangeText}
-                                value={text}
-                                placeholder="Mettre le code"
-                            />
-
-                            <View style={styles.buttons_container}>
-                                <Pressable
-                                    style={styles.button}
-                                    onPress={() => router.push('/library')}
-                                >
-                                    <Text style={styles.buttonText}>
-                                        Valider le code
-                                    </Text>
-                                </Pressable>
-                            </View>
+                            <View style={{gap: 25, alignItems: 'center'}}>
+                        <CustomButton 
+                            text='Scan QR code' 
+                            onPress={openScanner}
+                            width={322}
+                        />
+                        <Text style={styles.description_code}>
+                            or enter a pairing code
+                        </Text>
+                        <CustomInputText
+                            value={code}
+                            text='6-digit pairing code'
+                            onChangeText={setCode}
+                            placeholder='000 000'
+                            width={322}
+                        />
+                        <CustomButton 
+                            text='Pair media center' 
+                            onPress={() => router.push('/library')}
+                            width={322}
+                        />
+                    </View>
                         </>
                     )}
+                    
                 </View>
             </KeyboardAvoidingView>
         </TouchableWithoutFeedback>
@@ -112,17 +113,54 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: '#f5f5f5',
+        padding: 50,
+    },
+    text_container: {
+        justifyContent: 'flex-start',
+        gap: 5,
+        marginBottom: 40,
+        width: '100%',
+    },
+    description: {
+        fontSize: 15,
+        fontFamily: 'inter',
+        color: '#5C6378'
+    },
+    description_code: {
+        fontSize: 15,
+        fontFamily: 'inter',
+        color: '#5C6378'
     },
     title: {
-        fontSize: 24,
+        fontSize: 34,
         fontWeight: 'bold',
         marginBottom: 12,
-        color: '#983ad6'
+        fontFamily: 'bebas neue',
+        color: '#2B2D42'
     },
-    logo: {
-        marginBottom: 40,
-        width: 80,
-        height: 80,
+    back_button_text: {
+        fontSize: 15,
+        fontWeight: 'bold',
+        fontFamily: 'inter',
+        color: '#2B2D42',
+        marginTop: 10,
+        marginBottom: 10,
+    },
+    qr_box: {
+        borderRadius: 15,
+        width: 228,
+        height: 206,
+        backgroundColor: '#2B2D42',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 20,
+        gap: 20,
+    },
+    qr_box_text: {
+        fontSize: 15,
+        fontFamily: 'inter',
+        color: '#FFFFFF',
+        textAlign: 'center',
     },
     button: {
         backgroundColor: '#d4ccda',
