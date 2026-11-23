@@ -1,15 +1,11 @@
-import { View, Text, StyleSheet, Switch } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 
-export default function Profile() {
+export default function Queue() {
     return (
         <View style={styles.container}>
         <Text style={styles.title}>
-            C'est votre page de profil !
+            File d'attente
         </Text>
-        <Text>
-            Vous souhaitez activer le contrôle parental ?
-        </Text>
-        <Switch></Switch>
         </View>
     );
 }

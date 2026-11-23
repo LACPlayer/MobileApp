@@ -1,173 +1,199 @@
-import {
-    View,
-    Text,
-    StyleSheet,
-    TextInput,
-    Pressable,
-} from 'react-native';
-import { useState } from 'react';
+import { View, Text, StyleSheet, Pressable, Image, ActivityIndicator } from 'react-native';
 import { router } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { MediaCenter } from '@/types/mediaCenter';
+import { useState, useEffect } from 'react';
+import { onDeviceFound, scanForDevices, stopScan } from '@/services/zeroConf';
+import SerieIcon from "@/assets/images/serieIcon.svg";
+import ArrowRightIcon from "@/assets/images/arrowRightIcon.svg";
+import CustomButton from '@/components/button';
 
-export default function Login() {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [showPassword, setShowPassword] = useState(false);
+export default function Pairing() {
+    const [devices, setDevices] = useState<MediaCenter[]>([]);
+    const [isSearching, setIsSearching] = useState(false);
+    const [selectedDevice, setSelectedDevice] = useState<MediaCenter>();
+
+    const tempCenters = [
+        {
+            name: "Living Room",
+            ip: "192.168.1.24",
+            port: "8081",
+        },
+        {
+            name: "Bedroom",
+            ip: "192.168.1.38",
+            port: "8081",
+        }
+    ]
+
+    function handleSelectedDevice(center: MediaCenter) {
+        setSelectedDevice(center);
+        router.push({
+            pathname: '/pairing-code',
+            params: {
+                center: JSON.stringify(center),
+            },
+        });
+    }
+
+    async function handleSearchAgain() {
+        setIsSearching(true);
+        try {
+            setDevices([]);
+            stopScan();
+            await scanForDevices();
+        } catch (error) {
+            console.log("error when searching for media centers: ", error);
+        } finally {
+            setIsSearching(false);
+        }
+    }
+
+    function getDevices(newDevice: MediaCenter) {
+        setDevices(previousDevices => [...previousDevices, newDevice])
+    }
+
+    useEffect(() => {
+        const unsubscribe = onDeviceFound(getDevices);
+        scanForDevices();
+
+        return () => {
+            unsubscribe();
+            stopScan();
+        };
+    }, []);
 
     return (
-        <SafeAreaView style={styles.screen}>
-            <Pressable
-                style={styles.back_button}
-                onPress={() => {router.back();}}
-            >
-                <Text style={styles.back_text}>{'<'}</Text>
-            </Pressable>
-
-            <View style={styles.container}>
+        <View style={styles.container}>
+            <View style={styles.text_container}>
                 <Text style={styles.title}>
-                    Se connecter !
+                    Connect your media center
                 </Text>
-
-                <View style={{ width: '70%', gap: 20 }}>
-                    <View>
-                        <Text style={styles.sub_title}>
-                            Adresse email:
-                        </Text>
-
-                        <TextInput
-                            style={styles.input_text}
-                            placeholder="Adresse email"
-                            placeholderTextColor="#000000"
-                            value={email}
-                            onChangeText={setEmail}
-                            keyboardType="email-address"
-                            autoCapitalize="none"
-                        />
-                    </View>
-
-                    <View>
-                        <Text style={styles.sub_title}>
-                            Mot de passe:
-                        </Text>
-                        <View style={styles.password_container}>
-                            <TextInput
-                                style={styles.password_input}
-                                placeholder="Mot de passe"
-                                placeholderTextColor="#000000"
-                                value={password}
-                                onChangeText={setPassword}
-                                secureTextEntry={!showPassword}
-                                autoCapitalize="none"
-                                autoCorrect={false}
-                            />
-
-                            <Pressable
-                                onPress={() => setShowPassword(!showPassword)}
-                                style={styles.eye_button}
-                            >
-                                <Text>{showPassword ? 'x' : 'o'}</Text>
-                            </Pressable>
-                        </View>
-                    </View>
-                </View>
-
-                <View style={{ width: '50%' }}>
-                    <Pressable
-                        style={styles.button}
-                        onPress={() => router.push('/library')}
-                    >
-                        <Text style={styles.buttonText}>
-                            Valider
-                        </Text>
-                    </Pressable>
-                </View>
+                <Text style={[styles.sub_text, { marginTop: -10 }]}>
+                    Keep both devices on the same Wi-Fi
+                </Text>
+                <Text style={styles.sub_text_second}>
+                    Available media centers:
+                </Text>
+                {tempCenters.length > 0 ? (
+                    tempCenters.map((center) => (
+                        <Pressable 
+                            style={styles.center_card} 
+                            key={center.name}
+                            onPress={() => handleSelectedDevice(center)}
+                        >
+                            <View style={styles.center_card_left}>
+                                <SerieIcon width={28} height={28} color={'#000000'} />
+                                <View style={styles.center_card_text}>
+                                    <Text style={styles.center_card_title}>{center.name}</Text>
+                                    <Text style={styles.center_card_address}>{center.ip}</Text>
+                                </View>
+                            </View>
+                            <ArrowRightIcon width={28} height={28} />
+                        </Pressable>
+                    ))
+                ) : (
+                    <Text style={styles.text_not_found}>
+                        No media centers found
+                    </Text>
+                )}
+                {tempCenters.length > 0 ? (
+                    <Text style={styles.sub_text}>
+                        {tempCenters.length + ' devices found on your network'}
+                    </Text>
+                ) : (
+                    <Text style={styles.sub_text}>
+                        Connect to the same Wi-Fi and make sure
+                        your media center is switched on.
+                    </Text>
+                )}
             </View>
-        </SafeAreaView>
+            <View style={styles.button_container}>
+                { isSearching ? (
+                    <ActivityIndicator size="large"/>
+                ) : (
+                    <CustomButton text='Search again' onPress={handleSearchAgain} width={290}/>
+                )}
+                <Text style={styles.text_button}>
+                    Not seeing your media center?
+                    Check Wi-Fi and try searching again.
+                </Text>
+            </View>
+        </View>
     );
 }
 
 const styles = StyleSheet.create({
-    screen: {
-        flex: 1,
-        backgroundColor: '#f5f5f5',
-    },
-
-    back_button: {
-        position: 'absolute',
-        top: 100,
-        left: 30,
-        width: 45,
-        height: 45,
-        justifyContent: 'center',
-        alignItems: 'center',
-        borderRadius: 10,
-        backgroundColor: '#d4ccda',
-        zIndex: 100,
-    },
-
-    back_text: {
-        color: '#983ad6',
-        fontSize: 28,
-        fontWeight: 'bold',
-    },
-
     container: {
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
+        backgroundColor: '#f5f5f5',
+        padding: 50,
         gap: 40,
-        paddingBottom: 80,
     },
-
+    text_container: {
+        justifyContent: 'flex-start',
+        gap: 25,
+    },
     title: {
-        fontSize: 24,
+        fontSize: 38,
         fontWeight: 'bold',
-        marginBottom: 12,
-        color: '#983ad6',
+        fontFamily: 'bebas neue',
+        color: '#2B2D42'
     },
-
-    input_text: {
-        borderRadius: 10,
-        backgroundColor: '#d4ccda',
-        borderWidth: 1,
-        padding: 6,
+    sub_text: {
+        fontSize: 14,
+        fontFamily: 'inter',
+        color: '#5C6378',
+        lineHeight: 20,
     },
-
-    password_container: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        backgroundColor: '#d4ccda',
-        borderRadius: 10,
-        borderWidth: 1,
+    sub_text_second: {
+        fontSize: 17,
+        fontFamily: 'inter',
+        color: '#2B2D42',
+        fontWeight: '800',
+        marginTop: 20,
     },
-
-    password_input: {
-        flex: 1,
-        padding: 6,
+    text_not_found: {
+        fontSize: 20,
+        fontFamily: 'inter',
+        color: '#2B2D42',
     },
-
-    eye_button: {
-        padding: 10,
+    center_card: {
+        borderRadius: 8,
+        backgroundColor: '#E6E6E6',
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        height: 57,
+        paddingHorizontal: 15,
     },
-
-    sub_title: {
-        fontSize: 16,
-        fontWeight: 'bold',
-        marginBottom: 8,
-        color: '#983ad6',
+    center_card_left: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 15,
     },
-
-    button: {
-        backgroundColor: '#d4ccda',
-        borderRadius: 10,
-        alignItems: 'center',
-        margin: 15,
-        padding: 6,
+    center_card_text: {
+        flexDirection: "column",
+        gap: 8,
     },
-
-    buttonText: {
-        color: '#983ad6',
-        fontSize: 18,
-        padding: 8,
+    center_card_title: {
+        fontSize: 15,
+        color: "#2B2D42",
+        fontFamily: 'inter',
     },
+    center_card_address: {
+        fontSize: 12,
+        fontFamily: 'inter',
+        color: "#5C6378",
+    },
+    button_container: {
+        justifyContent: 'flex-start',
+        gap: 20,
+    },
+    text_button: {
+        fontSize: 13,
+        fontFamily: 'inter',
+        color: '#5C6378'
+    }
 });

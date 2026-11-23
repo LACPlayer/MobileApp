@@ -1,23 +1,28 @@
 import { View, Text, StyleSheet, Pressable, Image } from 'react-native';
+import CustomButton from '@/components/button';
 import { router } from 'expo-router';
 
 export default function Index() {
     return (
         <View style={styles.container}>
-            <Image
-                source={require('@/assets/images/favicon.png')}
-                style={styles.logo}/>
-            <Text style={styles.title}>
-                Bienvenue sur LACPlayer !
-            </Text>
-            <View style={styles.buttons_container}>
-                <Pressable
-                    style={styles.button}
-                    onPress={() => router.push('/pairing')}
-                >
-                    <Text style={styles.buttonText}>Se connecter au média center</Text>
-                </Pressable>
-
+            <View style={styles.text_container}>
+                <Text style={styles.title}>
+                    Your media player
+                </Text>
+                <Text style={styles.sub_title}>
+                    Browse your collection, build a queue and control your media center. All from your phone
+                </Text>
+                <View style={styles.steps_container}>
+                    <Text>01  Connect on the same Wi-Fi</Text>
+                    <Text>02  Choose your media center</Text>
+                    <Text>03  Pair once. Press play</Text>
+                </View>
+            </View>
+            <View style={styles.button_container}>
+                <CustomButton text='Get Started' onPress={() => router.push('/pairing')} width={332}/>
+                <Text style={styles.text_button}>
+                    Make sure your media center is switched on
+                </Text>
             </View>
         </View>
     );
@@ -29,31 +34,41 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: '#f5f5f5',
+        padding: 35,
+        gap: 30,
+    },
+    text_container: {
+        justifyContent: 'flex-start',
+        gap: 15,
+    },
+    steps_container: {
+        gap: 15,
+        marginTop: 20,
+    },
+    steps: {
+        fontSize: 15,
+        fontFamily: 'inter',
+        color: '#2B2D42',
+        lineHeight: 22,
     },
     title: {
-        fontSize: 24,
+        fontSize: 52,
+        fontFamily: 'bebas neue',
         fontWeight: 'bold',
-        marginBottom: 12,
-        color: '#983ad6'
+        color: '#2B2D42'
     },
-    logo: {
-        marginBottom: 40,
-        width: 80,
-        height: 80,
-    },
-    button: {
-        backgroundColor: '#d4ccda',
-        borderRadius: 10,
-        alignItems: 'center',
-        margin: 15,
-        padding: 6,
-    },
-    buttonText: {
-        color: '#983ad6',
+    sub_title: {
         fontSize: 18,
-        padding: 8,
+        fontFamily: 'inter',
+        color: '#5C6378'
     },
-    buttons_container: {
-        margin: 12,
+    button_container: {
+        justifyContent: 'flex-start',
+        gap: 10,
+    },
+    text_button: {
+        fontSize: 13,
+        fontFamily: 'inter',
+        color: '#5C6378'
     }
 });

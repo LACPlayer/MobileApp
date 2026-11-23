@@ -1,13 +1,10 @@
 import { View, Text, StyleSheet } from 'react-native';
 
-export default function Index() {
+export default function Remote() {
     return (
         <View style={styles.container}>
         <Text style={styles.title}>
-            Vous êtes connecté !
-        </Text>
-        <Text>
-            Félicitations !
+            Télécommande
         </Text>
         </View>
     );
