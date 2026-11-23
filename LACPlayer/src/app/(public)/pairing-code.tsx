@@ -1,10 +1,11 @@
 import { View, Text, StyleSheet, Pressable, Image, TextInput, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState, useRef } from 'react';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import SerieIcon from "@/assets/images/serieIcon.svg";
 import CustomButton from '@/components/button';
 import CustomInputText from '@/components/inputText';
+import { MediaCenter } from '@/types/mediaCenter';
 
 export default function Pairing_Code() {
     const [code, setCode] = useState<string>('');
@@ -12,6 +13,8 @@ export default function Pairing_Code() {
     const [showScanner, setShowScanner] = useState(false);
     const [scanned, setScanned] = useState(false);
     const scanLock = useRef(false);
+    const { center } = useLocalSearchParams<{ center: string }>();
+    const selectedCenter: MediaCenter = JSON.parse(center);
 
     const openScanner = async () => {
         if (!permission?.granted) {
@@ -38,7 +41,7 @@ export default function Pairing_Code() {
                             </Text>
                         </Pressable>
                         <Text style={styles.title}>
-                            Pair with Living room
+                            Pair with {selectedCenter.name}
                         </Text>
                         <Text style={styles.description}>
                             {"On your TV, open Settings → Pair device.\nScan its QR code or enter the pairing code."}

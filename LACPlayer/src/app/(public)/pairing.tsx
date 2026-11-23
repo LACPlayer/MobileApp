@@ -27,7 +27,12 @@ export default function Pairing() {
 
     function handleSelectedDevice(center: MediaCenter) {
         setSelectedDevice(center);
-        router.push('/pairing-code');
+        router.push({
+            pathname: '/pairing-code',
+            params: {
+                center: JSON.stringify(center),
+            },
+        });
     }
 
     async function handleSearchAgain() {
