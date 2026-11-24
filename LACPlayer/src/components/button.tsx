@@ -9,6 +9,8 @@ interface CustomPressableProps {
     disabled?: boolean;
     style?: ViewStyle;
     width?: DimensionValue;
+    height?: DimensionValue;
+    fontSize?: number;
 }
 
 export default function CustomButton({
@@ -18,6 +20,8 @@ export default function CustomButton({
     disabled = false,
     style,
     width = '100%',
+    height = 60,
+    fontSize = 20,
     }: CustomPressableProps) {
         return (
             <Pressable
@@ -27,12 +31,13 @@ export default function CustomButton({
                 styles.button,
                 styles[type],
                 { width },
+                { height },
                 pressed && styles.pressed,
                 disabled && styles.disabled,
                 style,
             ]}
             >
-            <Text style={[styles.text, styles[`${type}Text`]]}>
+            <Text style={[styles.text, styles[`${type}Text`], {fontSize}]}>
                 {text}
             </Text>
             </Pressable>
@@ -44,7 +49,6 @@ const styles = StyleSheet.create({
         borderRadius: 7.5,
         alignItems: 'center',
         justifyContent: 'center',
-        minHeight: 60,
     },
 
     primary: {

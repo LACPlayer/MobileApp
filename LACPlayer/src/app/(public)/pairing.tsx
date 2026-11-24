@@ -77,7 +77,10 @@ export default function Pairing() {
                 {tempCenters.length > 0 ? (
                     tempCenters.map((center) => (
                         <Pressable 
-                            style={styles.center_card} 
+                            style={({ pressed }) => [
+                                styles.center_card,
+                                pressed && { opacity: 0.7 }
+                            ]}
                             key={center.name}
                             onPress={() => handleSelectedDevice(center)}
                         >
