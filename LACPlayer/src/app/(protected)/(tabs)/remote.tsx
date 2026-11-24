@@ -2,6 +2,7 @@ import { View, Text, StyleSheet, Image, Pressable, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomButton from '@/components/button';
 import { useState } from 'react';
+import { useMediaCenter } from '@/hooks/useMediaCenter';
 import PauseIcon from "@/assets/images/pauseIcon.svg";
 import PlayIcon from "@/assets/images/playIcon.svg";
 import Slider from '@react-native-community/slider';
@@ -18,11 +19,12 @@ export default function Remote() {
     const [progress, setProgress] = useState(0);
     const [volume, setVolume] = useState(0);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const { center, setCenter } = useMediaCenter();
 
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.top_container}>
-                <Text style={styles.top_container_text}>Living room · Connected</Text>
+                <Text style={styles.top_container_text}>{center?.name} · Connected</Text>
                 <View style={styles.top_container_body}>
                     <Text style={styles.top_container_body_title}>Blue Hours</Text>
                     <Image

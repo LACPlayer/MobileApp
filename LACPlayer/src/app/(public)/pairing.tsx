@@ -6,27 +6,30 @@ import { onDeviceFound, scanForDevices, stopScan } from '@/services/zeroConf';
 import SerieIcon from "@/assets/images/serieIcon.svg";
 import ArrowRightIcon from "@/assets/images/arrowRightIcon.svg";
 import CustomButton from '@/components/button';
+import { useMediaCenter } from '@/hooks/useMediaCenter';
 
 export default function Pairing() {
     const [devices, setDevices] = useState<MediaCenter[]>([]);
     const [isSearching, setIsSearching] = useState(false);
     const [selectedDevice, setSelectedDevice] = useState<MediaCenter>();
+    const { center, setCenter } = useMediaCenter();
 
-    const tempCenters = [
+    const tempCenters: MediaCenter[] = [
         {
             name: "Living Room",
             ip: "192.168.1.24",
-            port: "8081",
+            port: 8081,
         },
         {
             name: "Bedroom",
             ip: "192.168.1.38",
-            port: "8081",
+            port: 8081,
         }
     ]
 
     function handleSelectedDevice(center: MediaCenter) {
         setSelectedDevice(center);
+        setCenter(center);
         router.push({
             pathname: '/pairing-code',
             params: {
