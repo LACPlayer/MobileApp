@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#8D99AE',
     },
     tertiary: {
-        backgroundColor: '#A4A5B4',
+        backgroundColor: 'rgba(164, 165, 180, 0.29)',
     },
     text: {
         backgroundColor: 'transparent',

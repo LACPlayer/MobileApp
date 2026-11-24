@@ -68,6 +68,7 @@ export default function Pairing_Code() {
                                 text='Cancel' 
                                 onPress={() => setShowScanner(false)}
                                 width={322}
+                                type='tertiary'
                                 style={{marginVertical: 20}}
                             />
                         </>
