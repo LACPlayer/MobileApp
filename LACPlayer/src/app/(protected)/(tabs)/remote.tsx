@@ -4,10 +4,18 @@ import CustomButton from '@/components/button';
 import { useState } from 'react';
 import PauseIcon from "@/assets/images/pauseIcon.svg";
 import PlayIcon from "@/assets/images/playIcon.svg";
+import Slider from '@react-native-community/slider';
+import ArrowUpIcon from "@/assets/images/arrowUpIcon.svg";
+import ArrowDownIcon from "@/assets/images/arrowDownIcon.svg";
+import ArrowLeftIcon from "@/assets/images/arrowLeftIcon.svg";
+import ArrowRightIcon from "@/assets/images/arrowRightIcon.svg";
+import SubtitleIcon from "@/assets/images/subtitleIcon.svg";
 
 export default function Remote() {
     const [play, setPlay] = useState(false);
     const [subTitles, setSubTitles] = useState(false);
+    const [progress, setProgress] = useState(0);
+    const [volume, setVolume] = useState(0);
 
     function handleSubTitles() {
         if (subTitles) {
@@ -29,18 +37,55 @@ export default function Remote() {
                         resizeMode="cover"
                     />
                     <View>
-                        <Text>barre de progression</Text>
+                        <Slider
+                            style={{ width: '100%', height: 40 }}
+                            minimumValue={0}
+                            maximumValue={100}
+                            value={progress}
+                            minimumTrackTintColor="#2B2D42"
+                            maximumTrackTintColor="#A4A5B4"
+                            thumbTintColor="#2B2D42"
+                            onValueChange={(value) => setProgress(value)}
+                            onSlidingComplete={(value) => console.log(value)}
+                        />
+                        <View style={{flexDirection: 'row', justifyContent: 'space-between',}}>
+                            <Text>2:14 + {progress}</Text>
+                            <Text>4:32</Text>
+                        </View>
                     </View>
                     <View style={styles.top_container_buttons}>
-                        <Pressable onPress={() => console.log('Pressed')}>
-                            <Text style={styles.button_backward}>-15</Text>
+                        <Pressable 
+                            onPress={() => console.log('-15')}
+                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+                        >
+                            {({ pressed }) => (
+                                <Text style={[
+                                    styles.button_backward,
+                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
+                                ]}>
+                                    -15
+                                </Text>
+                            )}
                         </Pressable>
-                        <Pressable onPress={() => console.log('Pressed')}>
-                            <Text style={styles.button_next}>{'<'}</Text>
+                        <Pressable 
+                            onPress={() => console.log('<')}
+                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+                        >
+                            {({ pressed }) => (
+                                <Text style={[
+                                    styles.button_next,
+                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
+                                ]}>
+                                    {"<"}
+                                </Text>
+                            )}
                         </Pressable>
                         <Pressable 
                             onPress={() => setPlay(!play)}
-                            style={styles.button_pause}
+                            style={({ pressed }) => [
+                                styles.button_pause,
+                                pressed && { backgroundColor: '#8D99AE' }
+                            ]}
                         >
                             {play ? (
                                 <PlayIcon width={24} height={24} color={'#FFFFFF'}/>
@@ -49,11 +94,31 @@ export default function Remote() {
                             )
                             }
                         </Pressable>
-                        <Pressable onPress={() => console.log('Pressed')}>
-                            <Text style={styles.button_next}>{'>'}</Text>
+                        <Pressable 
+                            onPress={() => console.log('>')}
+                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+                        >
+                            {({ pressed }) => (
+                                <Text style={[
+                                    styles.button_next,
+                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
+                                ]}>
+                                    {">"}
+                                </Text>
+                            )}
                         </Pressable>
-                        <Pressable onPress={() => console.log('Pressed')}>
-                            <Text style={styles.button_backward}>+15</Text>
+                        <Pressable 
+                            onPress={() => console.log('+15')}
+                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+                        >
+                            {({ pressed }) => (
+                                <Text style={[
+                                    styles.button_backward,
+                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
+                                ]}>
+                                    +15
+                                </Text>
+                            )}
                         </Pressable>
                     </View>
                 </View>
@@ -61,25 +126,98 @@ export default function Remote() {
             <Text style={styles.navigate_text}>
                 Navigate media center
             </Text>
-            <View>
-                <Text>Boutons de navigation</Text>
-                <View>
-                    <Text>ligne du milieu avec bouton left, ok, right</Text>
+            <View style={styles.navigation_pad}>
+                <View style={styles.navigation_row}>
+                    <View style={styles.empty_button} />
+                    <Pressable
+                        style={({ pressed }) => [
+                            styles.button_arrows,
+                            pressed && { backgroundColor: '#8D99AE' }
+                        ]}
+                        onPress={() => console.log('Up')}
+                    >
+                        <ArrowUpIcon width={32} height={32} color="#2B2D42" />
+                    </Pressable>
+                    <View style={styles.empty_button} />
+                </View>
+                <View style={styles.navigation_row}>
+                    <Pressable
+                        style={({ pressed }) => [
+                            styles.button_arrows,
+                            pressed && { backgroundColor: '#8D99AE' }
+                        ]}
+                        onPress={() => console.log('Left')}
+                    >
+                        <ArrowLeftIcon width={32} height={32} color="#2B2D42" />
+                    </Pressable>
+                    <Pressable
+                        style={({ pressed }) => [
+                            styles.button_ok,
+                            pressed && { backgroundColor: '#5C6378' }
+                        ]}
+                        onPress={() => console.log('OK')}
+                    >
+                        <Text style={styles.button_ok_text}>OK</Text>
+                    </Pressable>
+                    <Pressable
+                        style={({ pressed }) => [
+                            styles.button_arrows,
+                            pressed && { backgroundColor: '#8D99AE' }
+                        ]}
+                        onPress={() => console.log('Right')}
+                    >
+                        <ArrowRightIcon width={32} height={32} color="#2B2D42" />
+                    </Pressable>
+                </View>
+                <View style={styles.navigation_row}>
+                    <View style={styles.empty_button} />
+                    <Pressable
+                        style={({ pressed }) => [
+                            styles.button_arrows,
+                            pressed && { backgroundColor: '#8D99AE' }
+                        ]}
+                        onPress={() => console.log('Down')}
+                    >
+                        <ArrowDownIcon width={32} height={32} color="#2B2D42" />
+                    </Pressable>
+                    <View style={styles.empty_button} />
                 </View>
             </View>
-            <View>
-                <Text>Volume</Text>
+            <View style={{gap: 10, marginTop: -15,}}>
+                <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '80%'}}>
+                    <Text style={styles.volume_text}>Volume</Text>
+                    <Text style={styles.volume_text}>{Math.trunc(volume)}%</Text>
+                </View>
+                <View style={styles.volume_slider}>
+                    <Text style={styles.volume_control}>-</Text>
+                    <Slider
+                            style={{ width: 190, height: 40 }}
+                            minimumValue={0}
+                            maximumValue={100}
+                            value={volume}
+                            minimumTrackTintColor="#2B2D42"
+                            maximumTrackTintColor="#A4A5B4"
+                            thumbTintColor="#2B2D42"
+                            onValueChange={(value) => setVolume(value)}
+                            onSlidingComplete={(value) => console.log(value)}
+                        />
+                    <Text style={styles.volume_control}>+</Text>
+                </View>
             </View>
             <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '90%',}}>
                 <CustomButton
                     type='primary'
                     width={158}
+                    height={40}
+                    fontSize={14}
                     text={handleSubTitles()} 
                     onPress={() => setSubTitles(!subTitles)}
                 />
                 <CustomButton
                     type='primary'
                     width={158}
+                    height={40}
+                    fontSize={14}
                     text={"Audio: English"} 
                     onPress={() => console.log("Ajouter fonction")}
                 />
@@ -98,7 +236,6 @@ const styles = StyleSheet.create({
     },
     top_container: {
         backgroundColor: 'rgba(164, 165, 180, 0.29)',
-        height: 297,
         width: '90%',
         borderRadius: 12,
         paddingHorizontal: 20,
@@ -156,4 +293,64 @@ const styles = StyleSheet.create({
         fontFamily: 'inter',
         color: '#5C6378',
     },
+    volume_text: {
+        fontSize: 13,
+        fontFamily: 'inter',
+        color: '#5C6378',
+    },
+    volume_slider: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        width: '80%',
+        alignItems: 'center',
+        borderRadius: 8,
+        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        paddingHorizontal: 20,
+    },
+    volume_control: {
+        fontSize: 20,
+        fontFamily: 'inter',
+        color: '#2B2D42',
+        fontWeight: '500',
+    },
+    navigation_pad: {
+    alignItems: 'center',
+    gap: 5,
+},
+
+navigation_row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+},
+
+button_arrows: {
+    width: 65,
+    height: 55,
+    backgroundColor: '#A4A5B4',
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+},
+
+empty_button: {
+    width: 65,
+    height: 55,
+},
+
+button_ok: {
+    width: 65,
+    height: 55,
+    backgroundColor: '#2B2D42',
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+},
+
+button_ok_text: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
+},
 });
