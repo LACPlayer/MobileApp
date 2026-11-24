@@ -70,12 +70,20 @@ export default function Remote() {
             <View>
                 <Text>Volume</Text>
             </View>
-            <CustomButton
-                type='primary'
-                width={'80%'} 
-                text={handleSubTitles()} 
-                onPress={() => setSubTitles(!subTitles)}
-            />
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '90%',}}>
+                <CustomButton
+                    type='primary'
+                    width={158}
+                    text={handleSubTitles()} 
+                    onPress={() => setSubTitles(!subTitles)}
+                />
+                <CustomButton
+                    type='primary'
+                    width={158}
+                    text={"Audio: English"} 
+                    onPress={() => console.log("Ajouter fonction")}
+                />
+            </View>
         </SafeAreaView>
     );
 }
@@ -91,7 +99,7 @@ const styles = StyleSheet.create({
     top_container: {
         backgroundColor: 'rgba(164, 165, 180, 0.29)',
         height: 297,
-        width: '80%',
+        width: '90%',
         borderRadius: 12,
         paddingHorizontal: 20,
         paddingVertical: 12,
