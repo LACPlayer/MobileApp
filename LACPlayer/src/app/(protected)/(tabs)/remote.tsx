@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Image, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Image, Pressable, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomButton from '@/components/button';
 import { useState } from 'react';
@@ -13,17 +13,11 @@ import SubtitleIcon from "@/assets/images/subtitleIcon.svg";
 
 export default function Remote() {
     const [play, setPlay] = useState(false);
-    const [subTitles, setSubTitles] = useState(false);
+    const [subtitleSelected, setSubTitles] = useState("Off");
+    const [audioSelected, setAudio] = useState("English");
     const [progress, setProgress] = useState(0);
     const [volume, setVolume] = useState(0);
-
-    function handleSubTitles() {
-        if (subTitles) {
-            return "Subtitles: On"
-        } else {
-            return "Subtitles: Off"
-        }
-    }
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
     return (
         <SafeAreaView style={styles.container}>
@@ -210,18 +204,79 @@ export default function Remote() {
                     width={158}
                     height={40}
                     fontSize={14}
-                    text={handleSubTitles()} 
-                    onPress={() => setSubTitles(!subTitles)}
+                    text={"Subtitles: " + subtitleSelected} 
+                    onPress={() => setIsModalOpen(true)}
                 />
                 <CustomButton
                     type='primary'
                     width={158}
                     height={40}
                     fontSize={14}
-                    text={"Audio: English"} 
-                    onPress={() => console.log("Ajouter fonction")}
+                    text={"Audio: " + audioSelected} 
+                    onPress={() => setIsModalOpen(true)}
                 />
             </View>
+            <Modal
+                visible={isModalOpen}
+                transparent
+                animationType="fade"
+                onRequestClose={() => setIsModalOpen(false)}
+            >
+                <View style={styles.overlay}>
+                    <Pressable
+                        style={StyleSheet.absoluteFill}
+                        onPress={() => setIsModalOpen(false)}
+                    />
+                    <View style={styles.modal_container}>
+                        <View style={{gap: 20}}>
+                            <Text style={styles.top_container_body_title}>Subtitles</Text>
+                            <View style={{gap: 10,}}>
+                                {["Off", "French", "English"].map((subtitle) => (
+                                    <Pressable 
+                                        onPress={() => setSubTitles(subtitle)}
+                                        style={() => [
+                                            styles.modal_select,
+                                            subtitleSelected === subtitle && { backgroundColor: '#5C6378'}
+                                        ]}
+                                    >
+                                        <Text 
+                                            style={[
+                                                styles.modal_text,
+                                                subtitleSelected === subtitle && { color: '#f3f3f3'}
+                                            ]}
+                                        >
+                                            {subtitle}
+                                        </Text>
+                                    </Pressable>
+                                ))}
+                            </View>
+                        </View>
+                        <View style={{gap: 20}}>
+                            <Text style={styles.top_container_body_title}>Audio</Text>
+                            <View style={{gap: 10}}>
+                                {["English", "French", "Spanish"].map((audio) => (
+                                    <Pressable
+                                        onPress={() => setAudio(audio)}
+                                        style={() => [
+                                            styles.modal_select,
+                                            audioSelected === audio && { backgroundColor: '#5C6378'}
+                                        ]}
+                                    >
+                                        <Text
+                                            style={[
+                                                styles.modal_text,
+                                                audioSelected === audio && { color: '#f3f3f3'}
+                                            ]}
+                                        >
+                                            {audio}
+                                        </Text>
+                                    </Pressable>
+                                ))}
+                            </View>
+                        </View>
+                    </View>
+                </View>
+            </Modal>
         </SafeAreaView>
     );
 }
@@ -314,43 +369,65 @@ const styles = StyleSheet.create({
         fontWeight: '500',
     },
     navigation_pad: {
-    alignItems: 'center',
-    gap: 5,
-},
-
-navigation_row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 5,
-},
-
-button_arrows: {
-    width: 65,
-    height: 55,
-    backgroundColor: '#A4A5B4',
-    borderRadius: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
-},
-
-empty_button: {
-    width: 65,
-    height: 55,
-},
-
-button_ok: {
-    width: 65,
-    height: 55,
-    backgroundColor: '#2B2D42',
-    borderRadius: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
-},
-
-button_ok_text: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
-},
+        alignItems: 'center',
+        gap: 5,
+    },
+    navigation_row: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 5,
+    },
+    button_arrows: {
+        width: 65,
+        height: 55,
+        backgroundColor: '#A4A5B4',
+        borderRadius: 10,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    empty_button: {
+        width: 65,
+        height: 55,
+    },
+    button_ok: {
+        width: 65,
+        height: 55,
+        backgroundColor: '#2B2D42',
+        borderRadius: 10,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    button_ok_text: {
+        color: '#FFFFFF',
+        fontSize: 16,
+        fontWeight: '600',
+    },
+    overlay: {
+        flex: 1,
+        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 15,
+    },
+    modal_container: {
+        backgroundColor: '#f3f3f3',
+        width: '80%',
+        borderRadius: 8,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        padding: 40,
+    },
+    modal_text: {
+        color: '#2B2D42',
+        fontSize: 14,
+        fontWeight: '600',
+        textAlign: 'center',
+    },
+    modal_select: {
+        width: 80,
+        height: 40,
+        borderRadius: 8,
+        justifyContent: 'center',
+    },
 });
