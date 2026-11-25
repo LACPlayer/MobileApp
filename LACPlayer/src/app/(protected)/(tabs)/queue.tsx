@@ -1,34 +1,29 @@
-import { View, Text, StyleSheet, Image, Pressable, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
-import CancelIcon from "@/assets/images/cancelIcon.svg";
-import MoveIcon from "@/assets/images/moveIcon.svg";
-
-const mediaList = [
-        {
-            title: "Blue Hours",
-            time: "4:32",
-        },
-        {
-            title: "Night Drive",
-            time: "3:46",
-        },
-        {
-            title: "Quiet Tide",
-            time: "5:08",
-        },
-        {
-            title: "Echoes",
-            time: "4:11",
-        },
-    ];
+import QueueItem from '@/components/queueItem';
 
 export default function Queue() {
-    const [mediaSelected, setMediaSelected] = useState(mediaList[0]);
-
-    function checkFirstPlace(media1, media2) {
-        return media1.title === media2.title && media1.time === media2.time;
-    }
+    const [mediaList, setMediaList] = useState<{title: string, time: string}[]>(
+        [
+            {
+                title: "Blue Hours",
+                time: "4:32",
+            },
+            {
+                title: "Night Drive",
+                time: "3:46",
+            },
+            {
+                title: "Quiet Tide",
+                time: "5:08",
+            },
+            {
+                title: "Echoes",
+                time: "4:11",
+            },
+        ]
+    );
 
     return (
         <SafeAreaView style={styles.screen}>
@@ -46,55 +41,12 @@ export default function Queue() {
                 showsVerticalScrollIndicator={false}
             >
                 {mediaList.map((media) => (
-                    <View 
-                        key={media.title} 
-                        style={[
-                            styles.card_container,
-                            checkFirstPlace(media, mediaList[0]) && {backgroundColor: '#2B2D42'},
-                        ]}
-                    >
-                        <View style={styles.card_container_left}>
-                            <Image
-                                source={require('@/assets/images/icon.png')}
-                                style={styles.image}
-                                resizeMode="cover"
-                            />
-                            <View style={styles.card_text_container}>
-                                <Text 
-                                    style={[
-                                        styles.card_title,
-                                        checkFirstPlace(media, mediaList[0]) && {color: '#FFFFFF'},
-                                    ]}
-                                >
-                                    {media.title}
-                                </Text>
-                                <Text 
-                                    style={[
-                                        styles.card_time,
-                                        checkFirstPlace(media, mediaList[0]) && {color: '#FFFFFF'},
-                                    ]}
-                                >
-                                    {media.time}
-                                </Text>
-                            </View>
-                        </View>
-                        <View style={styles.icons_container}>
-                            <Pressable>
-                                <MoveIcon 
-                                    width={25} 
-                                    height={25} 
-                                    color={checkFirstPlace(media, mediaList[0]) ? '#FFFFFF' : '#2B2D42'}
-                                />
-                            </Pressable>
-                            <Pressable>
-                                <CancelIcon 
-                                    width={25} 
-                                    height={25} 
-                                    color={checkFirstPlace(media, mediaList[0]) ? '#FFFFFF' : '#2B2D42'}
-                                />
-                            </Pressable>
-                        </View>
-                    </View>
+                    <QueueItem
+                        key={media.title}
+                        media={media}
+                        firstItem={mediaList[0]}
+                        setMediaList={setMediaList}
+                    />
                 ))}
                 <View style={styles.text_container}>
                     <Text style={styles.dark_text}>
@@ -146,40 +98,4 @@ const styles = StyleSheet.create({
     text_container: {
         gap: 20,
     },
-    image: {
-        width: 56,
-        height: 56,
-        borderRadius: 5,
-    },
-    card_container: {
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        width: '100%',
-        borderRadius: 8,
-        padding: 10,
-    },
-    icons_container: {
-        flexDirection: 'row',
-        gap: 10,
-        alignItems: 'center',
-        paddingRight: 15,
-    },
-    card_container_left: {
-        flexDirection: 'row',
-        gap: 15,
-    },
-    card_title: {
-        fontSize: 16,
-        fontFamily: 'inter',
-        color: '#2B2D42'
-    },
-    card_time: {
-        fontSize: 13,
-        fontFamily: 'inter',
-        color: '#5C6378'
-    },
-    card_text_container: {
-        gap: 10,
-    }
 });
