@@ -24,6 +24,21 @@ export default function Queue() {
             },
         ]
     );
+    const [currentIndex, setCurrentIndex] = useState<number | null>(null);
+    const [previousIndex, setPreviousIndex] = useState<number | null>(null);
+    const [currentTranslationY, setCurrentTranslationY] = useState(0);
+
+    function moveQueueItem(previousIndex: number, nextIndex: number) {
+        if (previousIndex !== nextIndex) {
+            setMediaList(previous => {
+                const temp = [...previous];
+                const tempItem = temp[previousIndex];
+                temp.splice(previousIndex, 1);
+                temp.splice(nextIndex, 0, tempItem);
+                return temp;
+            })
+        }
+    };
 
     return (
         <SafeAreaView style={styles.screen}>
@@ -40,12 +55,21 @@ export default function Queue() {
                 contentContainerStyle={styles.container_content}
                 showsVerticalScrollIndicator={false}
             >
-                {mediaList.map((media) => (
+                {mediaList.map((media, index) => (
                     <QueueItem
                         key={media.title}
                         media={media}
                         firstItem={mediaList[0]}
                         setMediaList={setMediaList}
+                        index={index}
+                        currentIndex={currentIndex}
+                        setCurrentIndex={setCurrentIndex}
+                        previousIndex={previousIndex}
+                        setPreviousIndex={setPreviousIndex}
+                        currentTranslationY={currentTranslationY}
+                        setCurrentTranslationY={setCurrentTranslationY}
+                        listLength={mediaList.length}
+                        moveQueueItem={moveQueueItem}
                     />
                 ))}
                 <View style={styles.text_container}>

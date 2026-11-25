@@ -1,6 +1,8 @@
 import { View, Text, Image, Pressable, StyleSheet } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { Dispatch, SetStateAction } from 'react';
+import { scheduleOnRN } from 'react-native-worklets';
+import Animated, { useSharedValue, useAnimatedStyle } from 'react-native-reanimated';
 import CancelIcon from "@/assets/images/cancelIcon.svg";
 import MoveIcon from "@/assets/images/moveIcon.svg";
 
@@ -8,81 +10,135 @@ interface QueueItemProps {
     media: {title: string, time: string};
     firstItem: {title: string, time: string};
     setMediaList: Dispatch<SetStateAction<{ title: string; time: string }[]>>;
+    index: number;
+    currentIndex: number | null;
+    setCurrentIndex: Dispatch<SetStateAction<number | null>>;
+    previousIndex: number | null;
+    setPreviousIndex: Dispatch<SetStateAction<number | null>>;
+    currentTranslationY: number;
+    setCurrentTranslationY: Dispatch<SetStateAction<number>>;
+    listLength: number;
+    moveQueueItem: (previousIndex: number, nextIndex: number) => void;
 }
 
 export default function QueueItem({
     media,
     firstItem,
     setMediaList,
+    index,
+    currentIndex,
+    setCurrentIndex,
+    previousIndex,
+    setPreviousIndex,
+    currentTranslationY,
+    setCurrentTranslationY,
+    listLength,
+    moveQueueItem,
     }: QueueItemProps) {
 
-    function compareMedias(media1, media2) {
-        return media1.title === media2.title && media1.time === media2.time;
-    }
-
-    const panGesture = usePanGesture({
-        onUpdate: (event) => {
-            console.log(event.translationX);
-            console.log(event.translationY);
+        function compareMedias(media1, media2) {
+            return media1.title === media2.title && media1.time === media2.time;
         }
-    })
 
-    return (
-        <View 
-            style={[
-                styles.card_container,
-                compareMedias(media, firstItem) && {backgroundColor: '#2B2D42'},
-            ]}
-        >
-            <View style={styles.card_container_left}>
-                <Image
-                    source={require('@/assets/images/icon.png')}
-                    style={styles.image}
-                    resizeMode="cover"
-                />
-                <View style={styles.card_text_container}>
-                    <Text 
-                        style={[
-                            styles.card_title,
-                            compareMedias(media, firstItem) && {color: '#FFFFFF'},
-                        ]}
-                    >
-                        {media.title}
-                    </Text>
-                    <Text 
-                        style={[
-                            styles.card_time,
-                            compareMedias(media, firstItem) && {color: '#FFFFFF'},
-                        ]}
-                    >
-                        {media.time}
-                    </Text>
+        const translationY = useSharedValue(0);
+        const ITEM_HEIGHT = 105;
+        const newIndex = useSharedValue(index);
+        const siblingTranslationY = useSharedValue(0);
+        if (previousIndex !== null && currentIndex !== null) {
+            if (index > previousIndex && index <= currentIndex)
+                siblingTranslationY.value = -ITEM_HEIGHT;
+            else if (index >= currentIndex && index < previousIndex)
+                siblingTranslationY.value = ITEM_HEIGHT;
+            else
+                siblingTranslationY.value = 0;
+        } else
+            siblingTranslationY.value = 0;
+
+        const animatedStyle = useAnimatedStyle(() => ({
+            transform: [{ translateY: translationY.value + siblingTranslationY.value }],
+        }));
+
+        const panGesture = usePanGesture({
+            onUpdate: (event) => {
+                translationY.value = event.translationY;
+                const diffIndex = Math.round(translationY.value / ITEM_HEIGHT);
+                newIndex.value = index + diffIndex;
+                if (newIndex.value < 0)
+                    newIndex.value = 0;
+                else if (newIndex.value > listLength - 1)
+                    newIndex.value = listLength - 1;
+                scheduleOnRN(setCurrentIndex, newIndex.value);
+            },
+            onBegin: () => {
+                scheduleOnRN(setCurrentIndex, index);
+                scheduleOnRN(setPreviousIndex, index);
+            },
+            onFinalize: () => {
+                translationY.value = 0;
+                scheduleOnRN(setCurrentIndex, null);
+                scheduleOnRN(moveQueueItem, index, newIndex.value);
+                newIndex.value = index;
+                scheduleOnRN(setPreviousIndex, null);
+            }
+        })
+
+        return (
+            <Animated.View 
+                style={[
+                    styles.card_container,
+                    animatedStyle,
+                    compareMedias(media, firstItem) && {backgroundColor: '#2B2D42'},
+                ]}
+            >
+                <View style={styles.card_container_left}>
+                    <Image
+                        source={require('@/assets/images/icon.png')}
+                        style={styles.image}
+                        resizeMode="cover"
+                    />
+                    <View style={styles.card_text_container}>
+                        <Text 
+                            style={[
+                                styles.card_title,
+                                compareMedias(media, firstItem) && {color: '#FFFFFF'},
+                            ]}
+                        >
+                            {media.title}
+                        </Text>
+                        <Text 
+                            style={[
+                                styles.card_time,
+                                compareMedias(media, firstItem) && {color: '#FFFFFF'},
+                            ]}
+                        >
+                            {media.time}
+                        </Text>
+                    </View>
                 </View>
-            </View>
-            <View style={styles.icons_container}>
-                <GestureDetector gesture={panGesture}>
-                    <Pressable>
-                        <MoveIcon 
+                <View style={styles.icons_container}>
+                    <GestureDetector gesture={panGesture}>
+                        <Pressable>
+                            <MoveIcon 
+                                width={25} 
+                                height={25} 
+                                color={compareMedias(media, firstItem) ? '#FFFFFF' : '#2B2D42'}
+                            />
+                        </Pressable>
+                    </GestureDetector>
+                    <Pressable 
+                        onPress={() => setMediaList((previous) => 
+                            previous.filter((currentMedia) => !compareMedias(currentMedia, media))
+                        )}
+                    >
+                        <CancelIcon 
                             width={25} 
                             height={25} 
                             color={compareMedias(media, firstItem) ? '#FFFFFF' : '#2B2D42'}
                         />
                     </Pressable>
-                </GestureDetector>
-                <Pressable 
-                    onPress={() => setMediaList((previous) => 
-                        previous.filter((currentMedia) => !compareMedias(currentMedia, media))
-                    )}
-                >
-                    <CancelIcon 
-                        width={25} 
-                        height={25} 
-                        color={compareMedias(media, firstItem) ? '#FFFFFF' : '#2B2D42'}
-                    />
-                </Pressable>
-            </View>
-        </View>
-    )
+                </View>
+            </Animated.View>
+        )
 }
 
 const styles = StyleSheet.create({
