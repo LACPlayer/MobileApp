@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Image, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Image, Pressable, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import CancelIcon from "@/assets/images/cancelIcon.svg";
@@ -40,7 +40,11 @@ export default function Queue() {
                     Living room · 4 tracks · 17 min
                 </Text>
             </View>
-            <View style={styles.container}>
+            <ScrollView 
+                style={styles.container}
+                contentContainerStyle={styles.container_content}
+                showsVerticalScrollIndicator={false}
+            >
                 {mediaList.map((media) => (
                     <View 
                         key={media.title} 
@@ -100,7 +104,7 @@ export default function Queue() {
                         Drag ↕ to reorder. Tap × to remove an item. Your queue stays in sync with Living room.
                     </Text>
                 </View>
-            </View>
+            </ScrollView>
         </SafeAreaView>
     );
 }
@@ -117,8 +121,11 @@ const styles = StyleSheet.create({
     },
     container: {
         flex: 1,
+    },
+    container_content: {
         alignItems: 'center',
         gap: 20,
+        paddingBottom: 20,
     },
     title: {
         fontSize: 32,
