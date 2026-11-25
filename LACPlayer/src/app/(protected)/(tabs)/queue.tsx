@@ -1,11 +1,10 @@
 import { View, Text, StyleSheet, Image, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from 'react';
 import CancelIcon from "@/assets/images/cancelIcon.svg";
 import MoveIcon from "@/assets/images/moveIcon.svg";
 
-export default function Queue() {
-
-    const mediaList = [
+const mediaList = [
         {
             title: "Blue Hours",
             time: "4:32",
@@ -24,6 +23,13 @@ export default function Queue() {
         },
     ];
 
+export default function Queue() {
+    const [mediaSelected, setMediaSelected] = useState(mediaList[0]);
+
+    function checkFirstPlace(media1, media2) {
+        return media1.title === media2.title && media1.time === media2.time;
+    }
+
     return (
         <SafeAreaView style={styles.screen}>
             <View style={styles.header}>
@@ -36,7 +42,13 @@ export default function Queue() {
             </View>
             <View style={styles.container}>
                 {mediaList.map((media) => (
-                    <View key={media.title} style={styles.card_container}>
+                    <View 
+                        key={media.title} 
+                        style={[
+                            styles.card_container,
+                            checkFirstPlace(media, mediaList[0]) && {backgroundColor: '#2B2D42'},
+                        ]}
+                    >
                         <View style={styles.card_container_left}>
                             <Image
                                 source={require('@/assets/images/icon.png')}
@@ -44,16 +56,38 @@ export default function Queue() {
                                 resizeMode="cover"
                             />
                             <View style={styles.card_text_container}>
-                                <Text style={styles.card_title}>{media.title}</Text>
-                                <Text style={styles.card_time}>{media.time}</Text>
+                                <Text 
+                                    style={[
+                                        styles.card_title,
+                                        checkFirstPlace(media, mediaList[0]) && {color: '#FFFFFF'},
+                                    ]}
+                                >
+                                    {media.title}
+                                </Text>
+                                <Text 
+                                    style={[
+                                        styles.card_time,
+                                        checkFirstPlace(media, mediaList[0]) && {color: '#FFFFFF'},
+                                    ]}
+                                >
+                                    {media.time}
+                                </Text>
                             </View>
                         </View>
                         <View style={styles.icons_container}>
                             <Pressable>
-                                <MoveIcon width={25} height={25} color={'#2B2D42'}/>
+                                <MoveIcon 
+                                    width={25} 
+                                    height={25} 
+                                    color={checkFirstPlace(media, mediaList[0]) ? '#FFFFFF' : '#2B2D42'}
+                                />
                             </Pressable>
                             <Pressable>
-                                <CancelIcon width={25} height={25} color={'#2B2D42'}/>
+                                <CancelIcon 
+                                    width={25} 
+                                    height={25} 
+                                    color={checkFirstPlace(media, mediaList[0]) ? '#FFFFFF' : '#2B2D42'}
+                                />
                             </Pressable>
                         </View>
                     </View>
