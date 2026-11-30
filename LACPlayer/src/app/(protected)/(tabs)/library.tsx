@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     },
     header: {
         gap: 10,
-        marginBottom: 30,
+        marginBottom: 20,
     },
     container: {
         flex: 1,
@@ -115,16 +115,6 @@ const styles = StyleSheet.create({
         fontSize: 14,
         fontFamily: 'inter',
         color: '#5C6378'
-    },
-    add_button: {
-        position: 'absolute',
-        right: 20,
-        width: 36,
-        height: 36,
-        borderRadius: 18,
-        backgroundColor: 'rgb(3, 98, 240)',
-        justifyContent: 'center',
-        alignItems: 'center',
     },
     button_text: {
         color: '#FFFFFF',
