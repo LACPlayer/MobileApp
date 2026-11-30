@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: '#f5f5f5',
-        padding: 50,
+        padding: 30,
     },
     text_container: {
         justifyContent: 'flex-start',
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     },
     back_button_text: {
         fontSize: 15,
-        fontWeight: 'bold',
+        fontWeight: '500',
         fontFamily: 'inter',
         color: '#2B2D42',
         marginTop: 10,

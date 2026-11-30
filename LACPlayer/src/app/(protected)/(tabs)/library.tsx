@@ -2,6 +2,7 @@ import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
+import { router } from 'expo-router';
 import MediaDetails from '@/components/cards/media-details';
 import MediaCard from '@/components/cards/media-card';
 import libraryData from '@/assets/data/library-mock.json';
@@ -109,16 +110,15 @@ export default function Library() {
                     <MediaCard
                         key={media.id}
                         media={media}
-                        onPress={() => setSelectedMedia(media)}
+                        onPress={() => router.push({
+                            pathname: '/media',
+                            params: {
+                                media: JSON.stringify(media),
+                            },
+                        })}
                     />
                 ))}
             </ScrollView>
-
-            <MediaDetails
-                media={selectedMedia}
-                visible={selectedMedia !== null}
-                onClose={() => setSelectedMedia(null)}
-            />
         </SafeAreaView>
     );
 }
