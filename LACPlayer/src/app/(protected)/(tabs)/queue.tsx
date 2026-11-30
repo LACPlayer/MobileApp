@@ -49,7 +49,7 @@ export default function Queue() {
                     Queue
                 </Text>
                 <Text style={styles.light_text}>
-                    {center?.name} · 4 tracks · 17 min
+                    {center?.name} · {mediaList.length} tracks · 17 min
                 </Text>
             </View>
             <ScrollView 
