@@ -2,6 +2,7 @@ import { TextInput, Text, StyleSheet, ViewStyle, DimensionValue, View } from 're
 
 interface CustomInputTextProps {
     text: string;
+    isText?: boolean,
     onChangeText: (text: string) => void;
     placeholder: string;
     width?: DimensionValue;
@@ -10,7 +11,8 @@ interface CustomInputTextProps {
 }
 
 export default function CustomInputText({
-    text,
+    text = "",
+    isText = true,
     onChangeText,
     placeholder = '000 000',
     width = '100%',
@@ -19,9 +21,9 @@ export default function CustomInputText({
     }: CustomInputTextProps) {
         return (
             <View style={[styles.input_text, { width }]}>
-                <Text style={styles.text}>
+                {isText && <Text style={styles.text}>
                     {text}
-                </Text>
+                </Text>}
                 <TextInput
                     style={[styles.input, { width }, style]}
                     value={value}

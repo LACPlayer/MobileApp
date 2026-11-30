@@ -1,12 +1,17 @@
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
+import { useMediaCenter } from '@/hooks/useMediaCenter';
 import MediaDetails from '@/components/cards/media-details';
 import MediaCard from '@/components/cards/media-card';
 import libraryData from '@/assets/data/library-mock.json';
+import CustomInputText from '@/components/inputText';
 
 export default function Library() {
     const [selectedMedia, setSelectedMedia] = useState(null);
+    const [searchValue, setSearchValue] = useState<string>('');
+    const [filterValue, setFilterValue] = useState<string | null>(null);
+    const { center } = useMediaCenter();
 
     const allMedia = [
         ...libraryData.movies,
@@ -15,33 +20,53 @@ export default function Library() {
         ...libraryData.music,
     ];
 
-    const calculateProgressPercentage = (progressSeconds: number, durationMinutes: number) => {
-        if (!durationMinutes || durationMinutes <= 0) return 0;
-        
-        const durationSeconds = durationMinutes * 60;
-        const percentage = (progressSeconds / durationSeconds) * 100;
-        
-        // S'assure que le résultat reste compris entre 0 et 100
-        return Math.min(Math.max(Math.round(percentage), 0), 100);
-    };
+    const filterOptions = ["Music", "Movies", "Series", "Podcasts"];
+
+    function handleFilterSelection(option: string) {
+        if (filterValue === '') {
+            setFilterValue(option);
+        } else {
+            (filterValue === option) ? setFilterValue(null) : setFilterValue(option);
+        }
+    }
 
     return (
-        <SafeAreaView style={styles.container}>
+        <SafeAreaView style={styles.screen}>
             <View style={styles.header}>
                 <Text style={styles.title}>
-                    Médiathèque
+                    Library
                 </Text>
-
-                <Pressable style={styles.add_button}>
-                    <Text style={styles.button_text}>+</Text>
-                </Pressable>
+                <Text style={styles.light_text}>
+                    {center?.name} · Connected
+                </Text>
+                <CustomInputText 
+                    isText={false} 
+                    placeholder='Search media...'
+                    onChangeText={setSearchValue}
+                    value={searchValue}
+                    text=''
+                />
+                <View style={styles.filter_container}>
+                    {filterOptions.map((option) => (
+                        <Pressable
+                            style={[
+                                styles.filter_buttons,
+                                filterValue === option && {backgroundColor: '#2B2D42'}
+                            ]}
+                            onPress={() => handleFilterSelection(option)}
+                        >
+                            <Text 
+                                style={[
+                                    styles.filter_text,
+                                    filterValue === option && {color: '#FFFFFF'}
+                                ]}
+                            >
+                                {option}
+                            </Text>
+                        </Pressable>
+                    ))}
+                </View>
             </View>
-            <Text>
-                Search bar
-            </Text>
-            <Text>
-                Filtres (musiques, films, podcasts...)
-            </Text>
             <ScrollView
                 style={styles.content_container}
                 contentContainerStyle={styles.cards}
@@ -65,24 +90,32 @@ export default function Library() {
 }
 
 const styles = StyleSheet.create({
+    screen: {
+        flex: 1,
+        backgroundColor: '#f5f5f5',
+        padding: 30,
+    },
+    header: {
+        gap: 10,
+        marginBottom: 30,
+    },
     container: {
         flex: 1,
         alignItems: 'center',
         backgroundColor: '#f5f5f5',
         gap: 10
     },
-    header: {
-        width: '100%',
-        height: 50,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-
     title: {
-        fontSize: 24,
+        fontSize: 32,
         fontWeight: 'bold',
+        fontFamily: 'bebas neue',
+        color: '#2B2D42'
     },
-
+    light_text: {
+        fontSize: 14,
+        fontFamily: 'inter',
+        color: '#5C6378'
+    },
     add_button: {
         position: 'absolute',
         right: 20,
@@ -112,5 +145,23 @@ const styles = StyleSheet.create({
         alignContent: 'flex-start',
         gap: 10,
         padding: 10,
+    },
+    filter_buttons: {
+        height: 44,
+        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: 6,
+        padding: 8,
+    },
+    filter_text: {
+        fontSize: 13,
+        fontFamily: 'inter',
+        color: '#2B2D42',
+        fontWeight: '500',
+    },
+    filter_container: {
+        flexDirection: 'row',
+        justifyContent: 'space-evenly'
     },
 });
