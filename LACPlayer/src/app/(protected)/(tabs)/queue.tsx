@@ -79,7 +79,7 @@ export default function Queue() {
                         Your next listen, lined up.
                     </Text>
                     <Text style={styles.light_text}>
-                        Drag ↕ to reorder. Tap × to remove an item. Your queue stays in sync with Living room.
+                        Drag {'\u2195\uFE0E'} to reorder. Tap × to remove an item. Your queue stays in sync with Living room.
                     </Text>
                 </View>
             </ScrollView>
