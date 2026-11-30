@@ -8,28 +8,33 @@ interface CustomLastwatchedProps {
     progress: number;
     width?: DimensionValue;
     style?: ViewStyle;
-    value: string;
+    isMovie: boolean;
 }
 
 export default function LastWatched({
     text = "",
+    isMovie = true,
     width = '100%',
     progressTime = 0,
     totalTime = 0,
     progress = 0,
     style,
-    value,
     }: CustomLastwatchedProps) {
         const percentage = Math.min(100, Math.max(0, progress));
 
         return (
             <View style={[styles.container, { width }]}>
                 <View style={styles.content}>
+                    {!isMovie && <Text style={styles.text}>
+                        Last watched
+                    </Text>}
                     <Text style={styles.title}>
                         {text}
                     </Text>
                     <Text style={styles.text}>
-                        {progressTime / 60} / {totalTime}min
+                        {percentage !== 100
+                            ? `${Math.round(progressTime / 60)} / ${totalTime}min`
+                            : `${totalTime}min · Finished`}
                     </Text>
                     <View style={styles.progressBar}>
                         <View style={[
