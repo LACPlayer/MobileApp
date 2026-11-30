@@ -6,11 +6,18 @@ import MediaDetails from '@/components/cards/media-details';
 import MediaCard from '@/components/cards/media-card';
 import libraryData from '@/assets/data/library-mock.json';
 import CustomInputText from '@/components/inputText';
+import { Media } from '@/types/media';
 
 export default function Library() {
     const [selectedMedia, setSelectedMedia] = useState(null);
     const [searchValue, setSearchValue] = useState<string>('');
     const [filterValue, setFilterValue] = useState<string | null>(null);
+    const [medias, setMedias] = useState<Media[] | null>([
+        ...libraryData.movies,
+        ...libraryData.series,
+        ...libraryData.podcasts,
+        ...libraryData.music,
+    ]);
     const { center } = useMediaCenter();
 
     const allMedia = [
@@ -23,11 +30,37 @@ export default function Library() {
     const filterOptions = ["Music", "Movies", "Series", "Podcasts"];
 
     function handleFilterSelection(option: string) {
-        if (filterValue === '') {
-            setFilterValue(option);
-        } else {
-            (filterValue === option) ? setFilterValue(null) : setFilterValue(option);
+        const newFilter = filterValue === option ? null : option;
+
+        setFilterValue(newFilter);
+        handleCardDisplay(newFilter);
+    }
+
+    function handleCardDisplay(filter: string | null) {
+        let allMedias = null;
+        switch (filter) {
+            case "Music":
+                allMedias = [...libraryData.music];
+                break;
+            case "Movies":
+                allMedias = [...libraryData.movies];
+                break;
+            case "Series":
+                allMedias = [...libraryData.series];
+                break;
+            case "Podcasts":
+                allMedias = [...libraryData.podcasts];
+                break;
+            case null:
+                allMedias = [
+                    ...libraryData.movies,
+                    ...libraryData.series,
+                    ...libraryData.podcasts,
+                    ...libraryData.music,
+                ];
+                break;
         }
+        setMedias(allMedias);
     }
 
     return (
@@ -54,6 +87,7 @@ export default function Library() {
                                 filterValue === option && {backgroundColor: '#2B2D42'}
                             ]}
                             onPress={() => handleFilterSelection(option)}
+                            key={option}
                         >
                             <Text 
                                 style={[
@@ -71,7 +105,7 @@ export default function Library() {
                 style={styles.content_container}
                 contentContainerStyle={styles.cards}
             >
-                {allMedia.map((media) => (
+                {medias?.map((media) => (
                     <MediaCard
                         key={media.id}
                         media={media}
