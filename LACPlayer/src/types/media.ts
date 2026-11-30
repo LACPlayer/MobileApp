@@ -60,6 +60,7 @@ export type Podcast = BaseMedia & {
 }
 
 export type Track = {
+    id: string;
     trackNumber: number;
     title: string;
     durationSeconds: number;
