@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
+import { useMediaCenter } from '@/hooks/useMediaCenter';
 import QueueItem from '@/components/queueItem';
 
 export default function Queue() {
@@ -27,6 +28,7 @@ export default function Queue() {
     const [currentIndex, setCurrentIndex] = useState<number | null>(null);
     const [previousIndex, setPreviousIndex] = useState<number | null>(null);
     const [currentTranslationY, setCurrentTranslationY] = useState(0);
+    const { center, setCenter } = useMediaCenter();
 
     function moveQueueItem(previousIndex: number, nextIndex: number) {
         if (previousIndex !== nextIndex) {
@@ -47,7 +49,7 @@ export default function Queue() {
                     Queue
                 </Text>
                 <Text style={styles.light_text}>
-                    Living room · 4 tracks · 17 min
+                    {center?.name} · 4 tracks · 17 min
                 </Text>
             </View>
             <ScrollView 
