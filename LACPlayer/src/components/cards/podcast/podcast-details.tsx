@@ -52,7 +52,7 @@ export default function PodcastDetails({
                     <Text style={styles.summary}>{media.description}</Text>
                     <LastWatched
                         text='S1 · Ep. 2 · Les traces'
-                        progressTime={18}
+                        progressTime={320}
                         totalTime={45}
                         progress={40}
                         isMovie={false}

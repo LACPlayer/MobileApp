@@ -56,7 +56,7 @@ export default function SerieDetails({
                     <Text style={styles.summary}>{media.summary}</Text>
                     <LastWatched
                         text='S1 · Ep. 2 · Les traces'
-                        progressTime={18}
+                        progressTime={520}
                         totalTime={45}
                         progress={40}
                         isMovie={false}

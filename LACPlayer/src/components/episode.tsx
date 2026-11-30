@@ -21,6 +21,16 @@ export default function Episode({
     }: CustomLastwatchedProps) {
         const percentage = Math.min(100, Math.max(0, progress));
 
+        function displayTime() {
+            if (percentage === 100) {
+                return `${totalTime} min · Finished`;
+            } else if (percentage === 0) {
+                return `${totalTime} min · Not started`;
+            } else {
+                return `${progressTime} / ${totalTime} min`
+            }
+        }
+
         return (
             <View style={[styles.container, { width }]}>
                 <View style={styles.content}>
@@ -28,9 +38,7 @@ export default function Episode({
                         {text}
                     </Text>
                     <Text style={styles.text}>
-                        {percentage !== 100
-                            ? `${Math.round(progressTime / 60)} / ${totalTime}min`
-                            : `${totalTime}min · Finished`}
+                        {displayTime()}
                     </Text>
                     <View style={styles.progressBar}>
                         <View style={[
