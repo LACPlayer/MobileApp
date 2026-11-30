@@ -127,14 +127,13 @@ const styles = StyleSheet.create({
         borderTopWidth: 1,
         borderTopColor: '#e9d8d8',
     },
-
     cards: {
         flexDirection: 'row',
         flexWrap: 'wrap',
         justifyContent: 'space-evenly',
         alignContent: 'flex-start',
         gap: 10,
-        padding: 10,
+        paddingVertical: 10,
     },
     filter_buttons: {
         height: 44,
