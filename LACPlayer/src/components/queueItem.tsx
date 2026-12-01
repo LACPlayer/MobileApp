@@ -9,30 +9,24 @@ import { MediaQueue } from '@/contexts/queueContext';
 
 interface QueueItemProps {
     media: MediaQueue;
-    firstItem: MediaQueue;
     setMediaList: Dispatch<SetStateAction<MediaQueue[]>>;
     index: number;
     currentIndex: number | null;
     setCurrentIndex: Dispatch<SetStateAction<number | null>>;
     previousIndex: number | null;
     setPreviousIndex: Dispatch<SetStateAction<number | null>>;
-    currentTranslationY: number;
-    setCurrentTranslationY: Dispatch<SetStateAction<number>>;
     listLength: number;
     moveQueueItem: (previousIndex: number, nextIndex: number) => void;
 }
 
 export default function QueueItem({
     media,
-    firstItem,
     setMediaList,
     index,
     currentIndex,
     setCurrentIndex,
     previousIndex,
     setPreviousIndex,
-    currentTranslationY,
-    setCurrentTranslationY,
     listLength,
     moveQueueItem,
     }: QueueItemProps) {
@@ -102,7 +96,7 @@ export default function QueueItem({
                 style={[
                     styles.card_container,
                     animatedStyle,
-                    compareMedias(media, firstItem) && {backgroundColor: '#2B2D42'},
+                    index === 0 && {backgroundColor: '#2B2D42'},
                 ]}
             >
                 <View style={styles.card_container_left}>
@@ -115,7 +109,7 @@ export default function QueueItem({
                         <Text 
                             style={[
                                 styles.card_title,
-                                compareMedias(media, firstItem) && {color: '#FFFFFF'},
+                                index === 0 && {color: '#FFFFFF'},
                             ]}
                         >
                             {media.title}
@@ -123,7 +117,7 @@ export default function QueueItem({
                         <Text 
                             style={[
                                 styles.card_time,
-                                compareMedias(media, firstItem) && {color: '#FFFFFF'},
+                                index === 0 && {color: '#FFFFFF'},
                             ]}
                         >
                             {media.durationSeconds !== undefined ? formatDuration(media.durationSeconds) : ''}
@@ -136,7 +130,7 @@ export default function QueueItem({
                             <MoveIcon 
                                 width={25} 
                                 height={25} 
-                                color={compareMedias(media, firstItem) ? '#FFFFFF' : '#2B2D42'}
+                                color={index === 0 ? '#FFFFFF' : '#2B2D42'}
                             />
                         </Pressable>
                     </GestureDetector>
@@ -148,7 +142,7 @@ export default function QueueItem({
                         <CancelIcon 
                             width={25} 
                             height={25} 
-                            color={compareMedias(media, firstItem) ? '#FFFFFF' : '#2B2D42'}
+                            color={index === 0 ? '#FFFFFF' : '#2B2D42'}
                         />
                     </Pressable>
                 </View>
