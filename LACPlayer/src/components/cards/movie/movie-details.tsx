@@ -13,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQueueContext } from '@/hooks/useQueue';
 import CustomButton from '@/components/button';
 import LastWatched from '@/components/lastWatched';
+import Toast from 'react-native-toast-message';
 
 type Props = {
     media: Movie | null;
@@ -29,6 +30,19 @@ export default function MovieDetails({
         if (media?.progressSeconds !== undefined && media.durationSeconds !== undefined)
             return (media.progressSeconds / media.durationSeconds) * 100;
         return 0;
+    }
+
+    function handleAddToQueue(media: Movie) {
+        setQueue((prevQueue) => [
+            ...(prevQueue ?? []),
+            media,
+        ]);
+        Toast.show({
+            type: 'success',
+            text1: 'Added to queue',
+            text2: `${media.title} was added to queue`,
+            position: 'bottom',
+        });
     }
 
     return (
@@ -66,12 +80,7 @@ export default function MovieDetails({
                             text='Add movie to queue'
                             fontSize={16}
                             height={50}
-                            onPress={() => {
-                                setQueue((prevQueue) => [
-                                    ...(prevQueue ?? []),
-                                    media,
-                                ]);
-                            }}
+                            onPress={() => handleAddToQueue(media)}
                             type='primary'
 
                         />

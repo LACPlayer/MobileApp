@@ -1,4 +1,4 @@
-import { Music, Podcast, Serie } from '@/types/media';
+import { Music, Podcast, Serie, Track } from '@/types/media';
 import {
     Modal,
     View,
@@ -13,6 +13,7 @@ import { router } from 'expo-router';
 import { useQueueContext } from '@/hooks/useQueue';
 import CustomButton from '@/components/button';
 import TrackCard from '@/components/track';
+import Toast from 'react-native-toast-message';
 
 type Props = {
     media: Music | null;
@@ -24,6 +25,19 @@ export default function MusicDetails({
     const { queue, setQueue } = useQueueContext();
 
     if (!media) return null;
+
+    function handleAddToQueue(media: Track) {
+        setQueue((prevQueue) => [
+            ...(prevQueue ?? []),
+            media,
+        ]);
+        Toast.show({
+            type: 'success',
+            text1: 'Added to queue',
+            text2: `${media.title} was added to queue`,
+            position: 'bottom',
+        });
+    }
 
     return (
         <SafeAreaView style={{flex: 1, backgroundColor: '#f5f5f5'}}>
@@ -75,12 +89,7 @@ export default function MusicDetails({
                                     key={track.id}
                                     text={"0" + (index + 1) + " · " + track.title}
                                     totalTime={track.durationSeconds / 60}
-                                    onAddToQueue={() => {
-                                        setQueue((prevQueue) => [
-                                            ...(prevQueue ?? []),
-                                            track,
-                                        ]);
-                                    }}
+                                    onAddToQueue={() => handleAddToQueue(track)}
                                 />
                         ))}
                     </View>

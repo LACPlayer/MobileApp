@@ -13,6 +13,7 @@ import { router } from 'expo-router';
 import { useQueueContext } from '@/hooks/useQueue';
 import LastWatched from '@/components/lastWatched';
 import EpisodeCard from '@/components/episode';
+import Toast from 'react-native-toast-message';
 
 type Props = {
     media: Podcast | null;
@@ -31,6 +32,19 @@ export default function PodcastDetails({
                     ? (episode.progressSeconds / episode.durationSeconds) * 100
                     : 0
         return 0;
+    }
+
+    function handleAddToQueue(media: PodcastEpisode) {
+        setQueue((prevQueue) => [
+            ...(prevQueue ?? []),
+            media,
+        ]);
+        Toast.show({
+            type: 'success',
+            text1: 'Added to queue',
+            text2: `${media.title} was added to queue`,
+            position: 'bottom',
+        });
     }
 
     return (
@@ -78,12 +92,7 @@ export default function PodcastDetails({
                                     progressTime={episode.progressSeconds !== undefined ? episode.progressSeconds / 60 : 0}
                                     totalTime={episode.durationSeconds / 60}
                                     progress={getProgress(episode)}
-                                    onAddToQueue={() => {
-                                        setQueue((prevQueue) => [
-                                            ...(prevQueue ?? []),
-                                            episode,
-                                        ]);
-                                    }}
+                                    onAddToQueue={() => handleAddToQueue(episode)}
                                 />
                         ))}
                     </View>

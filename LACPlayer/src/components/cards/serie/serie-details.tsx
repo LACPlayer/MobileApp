@@ -15,6 +15,7 @@ import { useQueueContext } from '@/hooks/useQueue';
 import LastWatched from '@/components/lastWatched';
 import CustomButton from '@/components/button';
 import EpisodeCard from '@/components/episode';
+import Toast from 'react-native-toast-message';
 
 type Props = {
     media: Serie | null;
@@ -33,6 +34,19 @@ export default function SerieDetails({
         if (episode?.progressSeconds !== undefined && episode.durationSeconds !== undefined)
             return (episode.progressSeconds / episode.durationSeconds) * 100;
         return 0;
+    }
+
+    function handleAddToQueue(media: Episode) {
+        setQueue((prevQueue) => [
+            ...(prevQueue ?? []),
+            media,
+        ]);
+        Toast.show({
+            type: 'success',
+            text1: 'Added to queue',
+            text2: `${media.title} was added to queue`,
+            position: 'bottom',
+        });
     }
 
     return (
@@ -90,12 +104,7 @@ export default function SerieDetails({
                                     progressTime={episode.progressSeconds !== undefined ? episode.progressSeconds / 60 : 0}
                                     totalTime={episode.durationSeconds !== undefined ? episode.durationSeconds / 60 : 0}
                                     progress={getProgress(episode)}
-                                    onAddToQueue={() => {
-                                        setQueue((prevQueue) => [
-                                            ...(prevQueue ?? []),
-                                            episode,
-                                        ]);
-                                    }}
+                                    onAddToQueue={() => handleAddToQueue(episode)}
                                 />
                         ))}
                     </View>
