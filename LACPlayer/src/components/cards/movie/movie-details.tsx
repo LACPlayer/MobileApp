@@ -34,7 +34,7 @@ export default function MovieDetails({
 
     function handleAddToQueue(media: Movie) {
         setQueue((prevQueue) => [
-            ...(prevQueue ?? []),
+            ...prevQueue,
             media,
         ]);
         Toast.show({

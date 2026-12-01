@@ -38,7 +38,7 @@ export default function SerieDetails({
 
     function handleAddToQueue(media: Episode) {
         setQueue((prevQueue) => [
-            ...(prevQueue ?? []),
+            ...prevQueue,
             media,
         ]);
         Toast.show({

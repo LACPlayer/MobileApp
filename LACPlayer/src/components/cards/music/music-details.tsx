@@ -28,13 +28,26 @@ export default function MusicDetails({
 
     function handleAddToQueue(media: Track) {
         setQueue((prevQueue) => [
-            ...(prevQueue ?? []),
+            ...prevQueue,
             media,
         ]);
         Toast.show({
             type: 'success',
             text1: 'Added to queue',
             text2: `${media.title} was added to queue`,
+            position: 'bottom',
+        });
+    }
+
+    function handleAddAlbumToQueue(tracks: Track[], title: string) {
+        setQueue((prevQueue) => [
+            ...prevQueue,
+            ...tracks,
+        ]);
+        Toast.show({
+            type: 'success',
+            text1: 'Added to queue',
+            text2: `${title} was added to queue`,
             position: 'bottom',
         });
     }
@@ -74,7 +87,7 @@ export default function MusicDetails({
                         />
                         <CustomButton
                             text='+ Queue album'
-                            onPress={() => console.log("Play album")}
+                            onPress={() => handleAddAlbumToQueue(media.tracks, media.title)}
                             fontSize={16}
                             width={'45%'}
                             type='tertiary'

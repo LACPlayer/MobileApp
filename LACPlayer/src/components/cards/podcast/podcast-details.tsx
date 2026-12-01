@@ -36,7 +36,7 @@ export default function PodcastDetails({
 
     function handleAddToQueue(media: PodcastEpisode) {
         setQueue((prevQueue) => [
-            ...(prevQueue ?? []),
+            ...prevQueue,
             media,
         ]);
         Toast.show({
