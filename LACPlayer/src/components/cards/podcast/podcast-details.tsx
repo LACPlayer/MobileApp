@@ -1,4 +1,4 @@
-import { Podcast, Serie } from '@/types/media';
+import { Podcast, PodcastEpisode } from '@/types/media';
 import {
     Modal,
     View,
@@ -10,8 +10,9 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
+import { useQueueContext } from '@/hooks/useQueue';
 import LastWatched from '@/components/lastWatched';
-import Episode from '@/components/episode';
+import EpisodeCard from '@/components/episode';
 
 type Props = {
     media: Podcast | null;
@@ -20,8 +21,17 @@ type Props = {
 export default function PodcastDetails({
     media,
 }: Props) {
+    const { queue, setQueue } = useQueueContext();
 
     if (!media) return null;
+
+    function getProgress(episode: PodcastEpisode) {
+        if (episode?.progressSeconds !== undefined && episode.durationSeconds !== undefined)
+            return episode.durationSeconds > 0
+                    ? (episode.progressSeconds / episode.durationSeconds) * 100
+                    : 0
+        return 0;
+    }
 
     return (
         <SafeAreaView style={{flex: 1, backgroundColor: '#f5f5f5'}}>
@@ -62,16 +72,18 @@ export default function PodcastDetails({
                     </View>
                     <View style={{gap: 20,}}>
                         {media.episodes.map((episode, index) => (
-                                <Episode
+                                <EpisodeCard
                                     key={episode.id}
                                     text={"0" + (index + 1) + " · " + episode.title}
-                                    progressTime={episode.progressSeconds / 60}
+                                    progressTime={episode.progressSeconds !== undefined ? episode.progressSeconds / 60 : 0}
                                     totalTime={episode.durationSeconds / 60}
-                                    progress={
-                                        episode.durationSeconds > 0
-                                            ? (episode.progressSeconds / episode.durationSeconds) * 100
-                                            : 0
-                                    }
+                                    progress={getProgress(episode)}
+                                    onAddToQueue={() => {
+                                        setQueue((prevQueue) => [
+                                            ...(prevQueue ?? []),
+                                            episode,
+                                        ]);
+                                    }}
                                 />
                         ))}
                     </View>

@@ -1,9 +1,11 @@
 import { Text, StyleSheet, ViewStyle, DimensionValue, View } from 'react-native';
 import CustomButton from '@/components/button';
 import CustomButtonIcon from './buttonIcon';
+import { Episode, PodcastEpisode } from '@/types/media';
 
 interface CustomLastwatchedProps {
     text: string;
+    onAddToQueue: () => void;
     progressTime: number;
     totalTime: number;
     progress: number;
@@ -11,9 +13,10 @@ interface CustomLastwatchedProps {
     style?: ViewStyle;
 }
 
-export default function Episode({
+export default function EpisodeCard({
     text = "",
     width = '100%',
+    onAddToQueue,
     progressTime = 0,
     totalTime = 0,
     progress = 0,
@@ -64,7 +67,7 @@ export default function Episode({
                         iconColor='#2B2D42'
                         iconHeight={20}
                         iconWidth={20}
-                        onPress={() => console.log("+ Queue ")}
+                        onPress={onAddToQueue}
                         type='tertiary'
                     />
                 </View>

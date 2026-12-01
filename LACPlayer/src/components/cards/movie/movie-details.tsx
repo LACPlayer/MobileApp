@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useQueueContext } from '@/hooks/useQueue';
 import CustomButton from '@/components/button';
 import LastWatched from '@/components/lastWatched';
 
@@ -20,9 +21,15 @@ type Props = {
 export default function MovieDetails({
     media,
 }: Props) {
+    const { queue, setQueue } = useQueueContext();
+
     if (!media) return null;
 
-    const progress = ((media.progressSeconds * 60) / media.durationMinutes) * 100;
+    function getProgress() {
+        if (media?.progressSeconds !== undefined && media.durationSeconds !== undefined)
+            return (media.progressSeconds / media.durationSeconds) * 100;
+        return 0;
+    }
 
     return (
         <SafeAreaView style={{flex: 1, backgroundColor: '#f5f5f5'}}>
@@ -42,23 +49,29 @@ export default function MovieDetails({
                     />
                     <View style={{gap: 10}}>
                         <Text style={styles.title}>{media.title}</Text>
-                        <Text style={styles.details}>Movie · {media.year} · {media.genres?.join(" · ")} · {media.durationMinutes !== undefined ? media.durationMinutes + "min" : ''}</Text>
+                        <Text style={styles.details}>Movie · {media.year} · {media.genres?.join(" · ")} · {media.durationSeconds !== undefined ? (media.durationSeconds / 60) + "min" : ''}</Text>
                     </View>
                     <Text style={styles.summary}>{media.summary}</Text>
                 </View>
                 <View style={{gap: 20, marginTop: 20,}}>
                     <LastWatched
                         text='Last watched'
-                        progressTime={media.progressSeconds}
-                        totalTime={media.durationMinutes}
-                        progress={progress}
+                        progressTime={media.progressSeconds !== undefined ? media.progressSeconds : 0}
+                        totalTime={media.durationSeconds !== undefined ? media.durationSeconds / 60 : 0}
+                        progress={getProgress()}
+                        isMovie={true}
                     />
                     <View style={{gap: 10,}}>
                         <CustomButton
                             text='Add movie to queue'
                             fontSize={16}
                             height={50}
-                            onPress={() => console.log("add movie to queue")}
+                            onPress={() => {
+                                setQueue((prevQueue) => [
+                                    ...(prevQueue ?? []),
+                                    media,
+                                ]);
+                            }}
                             type='primary'
 
                         />

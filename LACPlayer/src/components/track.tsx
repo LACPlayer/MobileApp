@@ -1,18 +1,21 @@
 import { Text, StyleSheet, ViewStyle, DimensionValue, View } from 'react-native';
 import CustomButton from '@/components/button';
 import CustomButtonIcon from './buttonIcon';
+import { Track } from '@/types/media';
 
 interface CustomLastwatchedProps {
     text: string;
     totalTime: number;
+    onAddToQueue: () => void;
     width?: DimensionValue;
     style?: ViewStyle;
 }
 
-export default function Track({
+export default function TrackCard({
     text = "",
     width = '100%',
     totalTime = 0,
+    onAddToQueue,
     style,
     }: CustomLastwatchedProps) {
 
@@ -47,7 +50,7 @@ export default function Track({
                         iconColor='#2B2D42'
                         iconHeight={20}
                         iconWidth={20}
-                        onPress={() => console.log("+ Queue album ")}
+                        onPress={onAddToQueue}
                         type='tertiary'
                     />
                 </View>

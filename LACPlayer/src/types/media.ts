@@ -10,7 +10,7 @@ export type Movie = BaseMedia & {
     type: 'movie';
     originalTitle?: string;
     year?: number;
-    durationMinutes?: number;
+    durationSeconds?: number;
     genres?: string[];
     summary?: string;
     rating?: number;
@@ -24,7 +24,7 @@ export type Movie = BaseMedia & {
 export type Episode = {
     episodeNumber: number;
     title?: string;
-    durationMinutes?: number;
+    durationSeconds?: number;
     summary?: string;
     progressSeconds?: number;
     file: string;

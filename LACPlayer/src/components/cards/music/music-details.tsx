@@ -10,8 +10,9 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
+import { useQueueContext } from '@/hooks/useQueue';
 import CustomButton from '@/components/button';
-import Track from '@/components/track';
+import TrackCard from '@/components/track';
 
 type Props = {
     media: Music | null;
@@ -20,10 +21,9 @@ type Props = {
 export default function MusicDetails({
     media,
 }: Props) {
+    const { queue, setQueue } = useQueueContext();
 
     if (!media) return null;
-
-    console.log('MEDIA COMPLET :', JSON.stringify(media, null, 2));
 
     return (
         <SafeAreaView style={{flex: 1, backgroundColor: '#f5f5f5'}}>
@@ -71,10 +71,16 @@ export default function MusicDetails({
                     </View>
                     <View style={{gap: 20,}}>
                         {media.tracks.map((track, index) => (
-                                <Track
+                                <TrackCard
                                     key={track.id}
                                     text={"0" + (index + 1) + " · " + track.title}
                                     totalTime={track.durationSeconds / 60}
+                                    onAddToQueue={() => {
+                                        setQueue((prevQueue) => [
+                                            ...(prevQueue ?? []),
+                                            track,
+                                        ]);
+                                    }}
                                 />
                         ))}
                     </View>

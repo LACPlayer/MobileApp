@@ -2,29 +2,13 @@ import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
+import { useQueueContext } from '@/hooks/useQueue';
 import QueueItem from '@/components/queueItem';
+import { MediaQueue } from '@/contexts/queueContext';
 
 export default function Queue() {
-    const [mediaList, setMediaList] = useState<{title: string, time: string}[]>(
-        [
-            {
-                title: "Blue Hours",
-                time: "4:32",
-            },
-            {
-                title: "Night Drive",
-                time: "3:46",
-            },
-            {
-                title: "Quiet Tide",
-                time: "5:08",
-            },
-            {
-                title: "Echoes",
-                time: "4:11",
-            },
-        ]
-    );
+    const { queue, setQueue } = useQueueContext();
+    const [mediaList, setMediaList] = useState<MediaQueue[]>(queue);
     const [currentIndex, setCurrentIndex] = useState<number | null>(null);
     const [previousIndex, setPreviousIndex] = useState<number | null>(null);
     const [currentTranslationY, setCurrentTranslationY] = useState(0);

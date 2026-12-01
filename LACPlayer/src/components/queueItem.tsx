@@ -5,11 +5,12 @@ import { scheduleOnRN } from 'react-native-worklets';
 import Animated, { useSharedValue, useAnimatedStyle } from 'react-native-reanimated';
 import CancelIcon from "@/assets/images/cancelIcon.svg";
 import MoveIcon from "@/assets/images/moveIcon.svg";
+import { MediaQueue } from '@/contexts/queueContext';
 
 interface QueueItemProps {
-    media: {title: string, time: string};
-    firstItem: {title: string, time: string};
-    setMediaList: Dispatch<SetStateAction<{ title: string; time: string }[]>>;
+    media: MediaQueue;
+    firstItem: MediaQueue;
+    setMediaList: Dispatch<SetStateAction<MediaQueue[]>>;
     index: number;
     currentIndex: number | null;
     setCurrentIndex: Dispatch<SetStateAction<number | null>>;
@@ -36,8 +37,8 @@ export default function QueueItem({
     moveQueueItem,
     }: QueueItemProps) {
 
-        function compareMedias(media1, media2) {
-            return media1.title === media2.title && media1.time === media2.time;
+        function compareMedias(media1: MediaQueue, media2: MediaQueue) {
+            return media1.title === media2.title && media1.durationSeconds === media2.durationSeconds;
         }
 
         const translationY = useSharedValue(0);
@@ -82,6 +83,20 @@ export default function QueueItem({
             }
         })
 
+        function formatDuration(totalSeconds: number): string {
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = Math.floor(totalSeconds % 60);
+
+            const format = (value: number) => value.toString().padStart(2, '0');
+
+            if (hours > 0) {
+                return `${hours}:${format(minutes)}:${format(seconds)}`;
+            }
+
+            return `${minutes}:${format(seconds)}`;
+        }
+
         return (
             <Animated.View 
                 style={[
@@ -111,7 +126,7 @@ export default function QueueItem({
                                 compareMedias(media, firstItem) && {color: '#FFFFFF'},
                             ]}
                         >
-                            {media.time}
+                            {media.durationSeconds !== undefined ? formatDuration(media.durationSeconds) : ''}
                         </Text>
                     </View>
                 </View>
