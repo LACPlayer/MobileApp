@@ -174,11 +174,14 @@ const styles = StyleSheet.create({
     card_container_left: {
         flexDirection: 'row',
         gap: 15,
+        flex: 1,
+        flexShrink: 1,
     },
     card_title: {
         fontSize: 16,
         fontFamily: 'inter',
-        color: '#2B2D42'
+        color: '#2B2D42',
+        flexWrap: 'wrap',
     },
     card_time: {
         fontSize: 13,
@@ -187,6 +190,8 @@ const styles = StyleSheet.create({
     },
     card_text_container: {
         gap: 10,
+        flex: 1,
+        flexShrink: 1,
     },
     image: {
         width: 56,
