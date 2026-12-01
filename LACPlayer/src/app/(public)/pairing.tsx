@@ -11,24 +11,9 @@ import { useMediaCenter } from '@/hooks/useMediaCenter';
 export default function Pairing() {
     const [devices, setDevices] = useState<MediaCenter[]>([]);
     const [isSearching, setIsSearching] = useState(false);
-    const [selectedDevice, setSelectedDevice] = useState<MediaCenter>();
     const { center, setCenter } = useMediaCenter();
 
-    const tempCenters: MediaCenter[] = [
-        {
-            name: "Living Room",
-            ip: "192.168.1.24",
-            port: 8081,
-        },
-        {
-            name: "Bedroom",
-            ip: "192.168.1.38",
-            port: 8081,
-        }
-    ]
-
     function handleSelectedDevice(center: MediaCenter) {
-        setSelectedDevice(center);
         setCenter(center);
         router.push({
             pathname: '/pairing-code',
@@ -40,19 +25,24 @@ export default function Pairing() {
 
     async function handleSearchAgain() {
         setIsSearching(true);
-        try {
-            setDevices([]);
-            stopScan();
-            await scanForDevices();
-        } catch (error) {
-            console.log("error when searching for media centers: ", error);
-        } finally {
-            setIsSearching(false);
-        }
+        setDevices([]);
+        stopScan();
+        scanForDevices();
+        await new Promise(resolve => setTimeout(resolve, 5000));
+        setIsSearching(false);
     }
 
     function getDevices(newDevice: MediaCenter) {
-        setDevices(previousDevices => [...previousDevices, newDevice])
+        setDevices(previousDevices => {
+            const alreadyExists = previousDevices.some(
+                device =>
+                    device.ip === newDevice.ip &&
+                    device.port === newDevice.port
+            );
+
+            if (alreadyExists) return previousDevices;
+            return [...previousDevices, newDevice];
+        });
     }
 
     useEffect(() => {
@@ -77,14 +67,14 @@ export default function Pairing() {
                 <Text style={styles.sub_text_second}>
                     Available media centers:
                 </Text>
-                {tempCenters.length > 0 ? (
-                    tempCenters.map((center) => (
+                {devices.length > 0 ? (
+                    devices.map((center) => (
                         <Pressable 
                             style={({ pressed }) => [
                                 styles.center_card,
                                 pressed && { opacity: 0.7 }
                             ]}
-                            key={center.name}
+                            key={`${center.ip}:${center.port}`}
                             onPress={() => handleSelectedDevice(center)}
                         >
                             <View style={styles.center_card_left}>
@@ -102,9 +92,9 @@ export default function Pairing() {
                         No media centers found
                     </Text>
                 )}
-                {tempCenters.length > 0 ? (
+                {devices.length > 0 ? (
                     <Text style={styles.sub_text}>
-                        {tempCenters.length + ' devices found on your network'}
+                        {devices.length + ' devices found on your network'}
                     </Text>
                 ) : (
                     <Text style={styles.sub_text}>
