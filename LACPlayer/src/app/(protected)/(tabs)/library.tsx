@@ -1,17 +1,21 @@
-import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
 import { router } from 'expo-router';
+import { Media } from '@/types/media';
 import MediaDetails from '@/components/cards/media-details';
 import MediaCard from '@/components/cards/media-card';
 import libraryData from '@/assets/data/library-mock.json';
 import CustomInputText from '@/components/inputText';
-import { Media } from '@/types/media';
+import ShareIcon from '@/assets/images/shareIcon.svg'
+import CustomButton from '@/components/button';
+import * as DocumentPicker from 'expo-document-picker';
 
 export default function Library() {
-    const [selectedMedia, setSelectedMedia] = useState(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
     const [searchValue, setSearchValue] = useState<string>('');
+    const [videoLink, setVideoLink] = useState<string>('');
     const [filterValue, setFilterValue] = useState<string | null>(null);
     const [medias, setMedias] = useState<Media[] | null>([
         ...libraryData.movies,
@@ -20,14 +24,6 @@ export default function Library() {
         ...libraryData.music,
     ]);
     const { center } = useMediaCenter();
-
-    const allMedia = [
-        ...libraryData.movies,
-        ...libraryData.series,
-        ...libraryData.podcasts,
-        ...libraryData.music,
-    ];
-
     const filterOptions = ["Music", "Movies", "Series", "Podcasts"];
 
     function handleFilterSelection(option: string) {
@@ -64,15 +60,36 @@ export default function Library() {
         setMedias(allMedias);
     }
 
+    async function handleUploadMusic() {
+        const result = await DocumentPicker.getDocumentAsync({
+            type: ["audio/mpeg", "audio/wav", "audio/aac", "audio/mp4", "audio/flac"],
+        })
+        console.log("Result from picker: ", result);
+    }
+
     return (
         <SafeAreaView style={styles.screen}>
             <View style={styles.header}>
-                <Text style={styles.title}>
-                    Library
-                </Text>
-                <Text style={styles.light_text}>
-                    {center?.name} · Connected
-                </Text>
+                <View style={{flexDirection: 'row', justifyContent: 'space-between',}}>
+                    <View>
+                        <Text style={styles.title}>
+                            Library
+                        </Text>
+                        <Text style={styles.light_text}>
+                            {center?.name} · Connected
+                        </Text>
+                    </View>
+                    <Pressable
+                        onPress={() => setIsModalOpen(true)}
+                        style={({ pressed }) => ({ opacity: pressed ? 0.5 : 1 })}
+                    >
+                        <ShareIcon
+                            width={32}
+                            height={32}
+                            color={'#2B2D42'}
+                        />
+                    </Pressable>
+                </View>
                 <CustomInputText 
                     isText={false} 
                     placeholder='Search media...'
@@ -119,6 +136,50 @@ export default function Library() {
                     />
                 ))}
             </ScrollView>
+            <Modal
+                visible={isModalOpen}
+                transparent
+                animationType="fade"
+                onRequestClose={() => setIsModalOpen(false)}
+            >
+                <View style={styles.overlay}>
+                    <Pressable
+                        style={StyleSheet.absoluteFill}
+                        onPress={() => setIsModalOpen(false)}
+                    />
+                    <View style={styles.modal_container}>
+                        <View style={{gap: 20}}>
+                            <Text style={[styles.title, {textAlign: 'center',}]}>Past link to video or choose music from device</Text>
+                            <CustomInputText
+                                isText={true} 
+                                placeholder='Past link to video...'
+                                onChangeText={setVideoLink}
+                                value={videoLink}
+                                text="Past link: "
+                            />
+                            <CustomButton
+                                text='Send link to center'
+                                height={50}
+                                fontSize={18}
+                                onPress={() => console.log("Send link to center")}
+                                type='primary'
+                            />
+                            <View style={styles.modal_or}>
+                                <View style={styles.modal_line}/>
+                                <Text style={[styles.light_text, {textAlign: 'center',}]}>Or</Text>
+                                <View style={styles.modal_line}/>
+                            </View>
+                            <CustomButton
+                                text='Upload music from file'
+                                height={50}
+                                fontSize={18}
+                                onPress={handleUploadMusic}
+                                type='secondary'
+                            />
+                        </View>
+                    </View>
+                </View>
+            </Modal>
         </SafeAreaView>
     );
 }
@@ -187,4 +248,35 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-evenly'
     },
+    overlay: {
+        flex: 1,
+        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 15,
+    },
+    modal_container: {
+        backgroundColor: '#f3f3f3',
+        borderRadius: 8,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        padding: 40,
+    },
+    modal_text: {
+        color: '#2B2D42',
+        fontSize: 14,
+        fontWeight: '600',
+        textAlign: 'center',
+    },
+    modal_line: {
+        flex: 1,
+        height: 1,
+        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+    },
+    modal_or: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        gap: 10,
+        alignItems: 'center',
+    }
 });
