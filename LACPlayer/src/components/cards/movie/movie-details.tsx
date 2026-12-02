@@ -8,190 +8,140 @@ import {
     Pressable,
     StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useQueueContext } from '@/hooks/useQueue';
+import CustomButton from '@/components/button';
+import LastWatched from '@/components/lastWatched';
+import Toast from 'react-native-toast-message';
 
 type Props = {
     media: Movie | null;
-    visible: boolean;
-    onClose: () => void;
 };
 
-export default function MovieDetials({
+export default function MovieDetails({
     media,
-    visible,
-    onClose,
 }: Props) {
+    const { queue, setQueue } = useQueueContext();
+
     if (!media) return null;
 
+    function getProgress() {
+        if (media?.progressSeconds !== undefined && media.durationSeconds !== undefined)
+            return (media.progressSeconds / media.durationSeconds) * 100;
+        return 0;
+    }
+
+    function handleAddToQueue(media: Movie) {
+        setQueue((prevQueue) => [
+            ...prevQueue,
+            media,
+        ]);
+        Toast.show({
+            type: 'success',
+            text1: 'Added to queue',
+            text2: `${media.title} was added to queue`,
+            position: 'bottom',
+        });
+    }
+
     return (
-        <Modal
-            visible={visible}
-            transparent
-            animationType="fade"
-            onRequestClose={onClose}
-        >
-            <View style={styles.overlay}>
-                <Pressable
-                    style={StyleSheet.absoluteFill}
-                    onPress={onClose}
-                />
-                <View style={styles.modal_container}>
-                    <ScrollView
-                        showsVerticalScrollIndicator={false}
-                    >
-                        <View style={styles.poster_container}>
-                            <Image
-                                source={
-                                    media.image
-                                        ? { uri: media.image }
-                                        : require('@/assets/images/icon.png')
-                                }
-                                style={styles.poster}
-                                resizeMode="cover"
-                            />
+        <SafeAreaView style={{flex: 1, backgroundColor: '#f5f5f5'}}>
+            <View style={styles.container}>    
+                <View style={styles.text_container}>
+                    <Pressable onPress={() => router.push("/library")}>
+                        <Text style={styles.back_button_text}>
+                            ‹  Library
+                        </Text>
+                    </Pressable>
+                </View>
+                <View style={styles.content}>
+                    <Image
+                        source={require('@/assets/images/icon.png')}
+                        style={styles.image}
+                        resizeMode="cover"
+                    />
+                    <View style={{gap: 10}}>
+                        <Text style={styles.title}>{media.title}</Text>
+                        <Text style={styles.details}>Movie · {media.year} · {media.genres?.join(" · ")} · {media.durationSeconds !== undefined ? (media.durationSeconds / 60) + "min" : ''}</Text>
+                    </View>
+                    <Text style={styles.summary}>{media.summary}</Text>
+                </View>
+                <View style={{gap: 20, marginTop: 20,}}>
+                    <LastWatched
+                        text='Last watched'
+                        progressTime={media.progressSeconds !== undefined ? media.progressSeconds : 0}
+                        totalTime={media.durationSeconds !== undefined ? media.durationSeconds / 60 : 0}
+                        progress={getProgress()}
+                        isMovie={true}
+                    />
+                    <View style={{gap: 10,}}>
+                        <CustomButton
+                            text='Add movie to queue'
+                            fontSize={16}
+                            height={50}
+                            onPress={() => handleAddToQueue(media)}
+                            type='primary'
 
-                            <Pressable
-                                style={styles.close_button}
-                                onPress={onClose}
-                            >
-                                <Text style={styles.close}>✕</Text>
-                            </Pressable>
-                        </View>
+                        />
+                        <CustomButton
+                            text='Restart movie'
+                            fontSize={16}
+                            height={50}
+                            onPress={() => console.log("Restart movie")}
+                            type='tertiary'
 
-                        <View style={styles.content}>
-                            <View style={styles.header}>
-                                <Text style={styles.title}>
-                                    {media.title}
-                                </Text>
-                                <View style={styles.episode_actions}>
-                                    <Pressable
-                                        style={styles.episode_button}
-                                        onPress={() => {}}
-                                    >
-                                        <Text style={styles.button_text}>+</Text>
-                                    </Pressable>
-                                    <Pressable
-                                        style={styles.episode_button}
-                                        onPress={() => {}}
-                                    >
-                                        <Text style={styles.button_text}>▶</Text>
-                                    </Pressable>
-                                </View>
-                            </View>
-
-                            <Text style={styles.metadata}>
-                                {[media.year, media.durationMinutes + "min", media.rating && `${media.rating}/10`]
-                                    .filter(Boolean)
-                                    .join(' • ')}
-                            </Text>
-
-                            <Text style={styles.genres}>
-                                {media.genres?.join(' • ')}
-                            </Text>
-
-                            <Text style={styles.section_title}>
-                                Résumé
-                            </Text>
-
-                            <Text style={styles.description}>
-                                {media.summary || "Aucun Résumé disponible."}
-                            </Text>
-                        </View>
-                    </ScrollView>
+                        />
+                    </View>
                 </View>
             </View>
-        </Modal>
+        </SafeAreaView>
     );
 }
 
 const styles = StyleSheet.create({
-    overlay: {
+    container: {
         flex: 1,
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 15,
+        backgroundColor: '#f5f5f5',
+        padding: 30,
     },
-    modal_container: {
+    text_container: {
+        justifyContent: 'flex-start',
+        marginBottom: 30,
         width: '100%',
-        maxHeight: '90%',
-        backgroundColor: '#252525',
-        borderRadius: 15,
-        overflow: 'hidden',
     },
-    poster: {
-        width: '100%',
-        height: 220,
+    back_button_text: {
+        fontSize: 15,
+        fontFamily: 'inter',
+        fontWeight: '500',
+        color: '#2B2D42',
+        marginTop: 10,
+        marginBottom: 10,
     },
     content: {
-        padding: 20,
-        gap: 12,
+        width: '100%',
+        gap: 15,
+        marginTop: -10,
     },
-    header: {
-        flexDirection: 'row',
-        gap: 10,
+    image: {
+        width: '100%',
+        height: 200,
+        borderRadius: 8,
     },
     title: {
-        color: '#FFFFFF',
-        fontSize: 22,
+        fontSize: 38,
         fontWeight: 'bold',
-        flex: 1,
+        fontFamily: 'bebas neue',
+        color: '#2B2D42'
     },
-    close: {
-        color: '#FFFFFF',
-        fontSize: 24,
-        padding: 5,
-    },
-    metadata: {
-        color: '#AAAAAA',
-        fontSize: 13,
-    },
-    genres: {
-        color: '#FFFFFF',
-        fontSize: 13,
-    },
-    section_title: {
-        color: '#FFFFFF',
-        fontSize: 18,
-        fontWeight: 'bold',
-        marginTop: 10,
-    },
-    description: {
-        color: '#CCCCCC',
+    details: {
         fontSize: 14,
-        lineHeight: 22,
+        fontFamily: 'inter',
+        color: '#5C6378'
     },
-    poster_container: {
-        position: 'relative',
-    },
-    close_button: {
-        position: 'absolute',
-        top: 15,
-        right: 15,
-        width: 36,
-        height: 36,
-        borderRadius: 18,
-        backgroundColor: 'rgba(0, 0, 0, 0.65)',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    episode_actions: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 10,
-    },
-
-    episode_button: {
-        width: 36,
-        height: 36,
-        borderRadius: 18,
-        backgroundColor: '#3a3a3a',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-
-    button_text: {
-        color: '#ffffff',
-        fontSize: 18,
-        fontWeight: 'bold',
-    },
+    summary: {
+        fontSize: 15,
+        fontFamily: 'inter',
+        color: '#5C6378'
+    }
 });

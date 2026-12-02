@@ -7,12 +7,11 @@ type Props = {
 };
 
 export default function SerieCard({ media, onPress }: Props) {
-    //const progress = media.durationMinutes ? (media.progressSeconds / (media.durationMinutes * 60)) * 100 : 0;
 
-    const getDateAndGenres = () => {
-        const allGenres = media.genres?.join(", ") ?? "";
+    const getGenres = () => {
+        const allGenres = media.genres?.join(" • ") ?? "";
 
-        return [media.year, allGenres].filter(Boolean).join(" • ");
+        return ["Series", allGenres].filter(Boolean).join(" • ");
     };
 
     return (
@@ -30,13 +29,12 @@ export default function SerieCard({ media, onPress }: Props) {
             </View>
             <View style={styles.info}>
                 <Text style={styles.title} numberOfLines={1}>
-                {media.title}
+                    {media.title}
                 </Text>
-                {(media.year || media.genres?.length) && (
-                    <Text style={styles.date} numberOfLines={1}>
-                        {getDateAndGenres()}
-                    </Text>
-                )}
+                <Text style={styles.genres} numberOfLines={1}>
+                    {getGenres()}
+                </Text>
+                
             </View>
         </Pressable>
     );
@@ -44,42 +42,31 @@ export default function SerieCard({ media, onPress }: Props) {
 
 const styles = StyleSheet.create({
     container: {
-        width: 165,
-        backgroundColor: '#252525',
+        width: 145,
         borderRadius: 10,
         overflow: 'hidden',
     },
     image: {
-        width: '100%',
-        height: 120,
+        width: 145,
+        height: 145,
+        borderRadius: 6,
         backgroundColor: '#333333',
     },
     image_container: {
         position: 'relative',
-    },
-    progress_background: {
-        position: 'absolute',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: 4,
-        backgroundColor: '#777777',
-    },
-    progress_bar: {
-        height: '100%',
-        backgroundColor: '#E50914',
     },
     info: {
         padding: 10,
         gap: 4,
     },
     title: {
-        color: '#FFFFFF',
+        color: '#2B2D42',
         fontSize: 14,
-        fontWeight: '600',
+        fontFamily: 'inter',
     },
-    date: {
-        color: '#AAAAAA',
-        fontSize: 12,
+    genres: {
+        color: '#5C6378',
+        fontSize: 10,
+        fontFamily: 'inter',
     },
 });

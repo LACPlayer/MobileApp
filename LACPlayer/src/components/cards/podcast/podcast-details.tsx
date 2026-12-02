@@ -1,120 +1,167 @@
-import { Podcast } from '@/types/media';
+import { Podcast, PodcastEpisode } from '@/types/media';
 import {
     Modal,
     View,
     Text,
     Image,
-    ScrollView,
     Pressable,
     StyleSheet,
+    ScrollView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
+import { useQueueContext } from '@/hooks/useQueue';
+import LastWatched from '@/components/lastWatched';
+import EpisodeCard from '@/components/episode';
+import Toast from 'react-native-toast-message';
 
 type Props = {
     media: Podcast | null;
-    visible: boolean;
-    onClose: () => void;
 };
 
 export default function PodcastDetails({
     media,
-    visible,
-    onClose,
 }: Props) {
+    const { queue, setQueue } = useQueueContext();
+
     if (!media) return null;
 
+    function getProgress(episode: PodcastEpisode) {
+        if (episode?.progressSeconds !== undefined && episode.durationSeconds !== undefined)
+            return episode.durationSeconds > 0
+                    ? (episode.progressSeconds / episode.durationSeconds) * 100
+                    : 0
+        return 0;
+    }
+
+    function handleAddToQueue(media: PodcastEpisode) {
+        setQueue((prevQueue) => [
+            ...prevQueue,
+            media,
+        ]);
+        Toast.show({
+            type: 'success',
+            text1: 'Added to queue',
+            text2: `${media.title} was added to queue`,
+            position: 'bottom',
+        });
+    }
+
     return (
-        <Modal
-            visible={visible}
-            transparent
-            animationType="fade"
-            onRequestClose={onClose}
-        >
-            <View style={styles.overlay}>
-                <Pressable
-                    style={StyleSheet.absoluteFill}
-                    onPress={onClose}
-                />
-                <View style={styles.modal_container}>
-                    <ScrollView
-                        showsVerticalScrollIndicator={false}
-                    >
-                        <View style={styles.poster_container}>
-                            <Image
-                                source={
-                                    media.image
-                                        ? { uri: media.image }
-                                        : require('@/assets/images/icon.png')
-                                }
-                                style={styles.poster}
-                                resizeMode="cover"
-                            />
-
-                            <Pressable
-                                style={styles.close_button}
-                                onPress={onClose}
-                            >
-                                <Text style={styles.close}>✕</Text>
-                            </Pressable>
-                        </View>
-
-                        <View style={styles.content}>
-                            <View style={styles.header}>
-                                <Text style={styles.title}>
-                                    {media.title}
-                                </Text>
-                            </View>
-
-                            <Text style={styles.metadata}>
-                                {media.publisher + " • Podcast"}
-                            </Text>
-
-                            <Text style={styles.section_title}>
-                                Résumé
-                            </Text>
-
-                            <Text style={styles.description}>
-                                {media.description || "Aucun Résumé disponible."}
-                            </Text>
-                            <View>
-                                {media.episodes?.map((episode) => (
-                                    <View key={episode.id} style={styles.episode_container}>
-                                        <View style={styles.episode_title_header}>
-                                            <Text style={styles.episode_title} numberOfLines={1}>
-                                                {episode.title}
-                                            </Text>
-
-                                            <Text style={styles.episode_duration}>
-                                                {Math.round(episode.durationSeconds / 60)} min
-                                            </Text>
-                                        </View>
-
-                                        <View style={styles.episode_actions}>
-                                            <Pressable
-                                                style={styles.episode_button}
-                                                onPress={() => {}}
-                                            >
-                                                <Text style={styles.button_text}>+</Text>
-                                            </Pressable>
-
-                                            <Pressable
-                                                style={styles.episode_button}
-                                                onPress={() => {}}
-                                            >
-                                                <Text style={styles.button_text}>▶</Text>
-                                            </Pressable>
-                                        </View>
-                                    </View>
-                                ))}
-                            </View>
-                        </View>
-                    </ScrollView>
+        <SafeAreaView style={{flex: 1, backgroundColor: '#f5f5f5'}}>
+            <View style={styles.container}>    
+                <View style={styles.text_container}>
+                    <Pressable onPress={() => router.push("/library")}>
+                        <Text style={styles.back_button_text}>
+                            ‹  Library
+                        </Text>
+                    </Pressable>
                 </View>
+                <ScrollView
+                    style={{ flex: 1 }}
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={styles.content}
+                >
+                    <View style={{flexDirection: 'row', gap: 20}}>
+                        <Image
+                            source={require('@/assets/images/icon.png')}
+                            style={styles.image}
+                            resizeMode="cover"
+                        />
+                        <View style={{ flex: 1, minWidth: 0, gap: 10 }}>
+                            <Text style={styles.title}>{media.title}</Text>
+                            <Text style={styles.details}>Podcast · {media.episodes.length} episodes</Text>
+                        </View>
+                    </View>
+                    <Text style={styles.summary}>{media.description}</Text>
+                    <LastWatched
+                        text='S1 · Ep. 2 · Les traces'
+                        progressTime={320}
+                        totalTime={45}
+                        progress={40}
+                        isMovie={false}
+                    />
+                    <View style={styles.season_picker}>
+                        <Text style={styles.episodes}>Episodes</Text>
+                    </View>
+                    <View style={{gap: 20,}}>
+                        {media.episodes.map((episode, index) => (
+                                <EpisodeCard
+                                    key={episode.id}
+                                    text={"0" + (index + 1) + " · " + episode.title}
+                                    progressTime={episode.progressSeconds !== undefined ? episode.progressSeconds / 60 : 0}
+                                    totalTime={episode.durationSeconds / 60}
+                                    progress={getProgress(episode)}
+                                    onAddToQueue={() => handleAddToQueue(episode)}
+                                />
+                        ))}
+                    </View>
+                </ScrollView>
             </View>
-        </Modal>
+        </SafeAreaView>
     );
 }
 
 const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#f5f5f5',
+        padding: 30,
+    },
+    text_container: {
+        justifyContent: 'flex-start',
+        marginBottom: 30,
+        width: '100%',
+    },
+    back_button_text: {
+        fontSize: 15,
+        fontFamily: 'inter',
+        fontWeight: '500',
+        color: '#2B2D42',
+        marginTop: 10,
+        marginBottom: 10,
+    },
+    content: {
+        gap: 30,
+        paddingBottom: 30,
+    },
+    image: {
+        width: 116,
+        height: 116,
+        borderRadius: 8,
+    },
+    title: {
+        fontSize: 34,
+        fontWeight: 'bold',
+        fontFamily: 'bebas neue',
+        color: '#2B2D42'
+    },
+    details: {
+        fontSize: 14,
+        fontFamily: 'inter',
+        color: '#5C6378',
+        flexWrap: 'wrap',
+    },
+    summary: {
+        fontSize: 15,
+        fontFamily: 'inter',
+        color: '#5C6378'
+    },
+    episodes: {
+        fontSize: 26,
+        fontWeight: 'bold',
+        fontFamily: 'bebas neue',
+        color: '#2B2D42'
+    },
+    season_picker: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+    picker: {
+        height: 50,
+        width: '100%',
+    },
     overlay: {
         flex: 1,
         backgroundColor: 'rgba(0, 0, 0, 0.8)',
@@ -123,116 +170,22 @@ const styles = StyleSheet.create({
         padding: 15,
     },
     modal_container: {
-        width: '100%',
-        maxHeight: '90%',
-        backgroundColor: '#252525',
-        borderRadius: 15,
-        overflow: 'hidden',
-    },
-    poster: {
-        width: '100%',
-        height: 220,
-    },
-    content: {
-        padding: 20,
-        gap: 12,
-    },
-    header: {
-        flexDirection: 'row',
-        gap: 10,
-    },
-    title: {
-        color: '#FFFFFF',
-        fontSize: 22,
-        fontWeight: 'bold',
-        flex: 1,
-    },
-    close: {
-        color: '#FFFFFF',
-        fontSize: 24,
-        padding: 5,
-    },
-    metadata: {
-        color: '#AAAAAA',
-        fontSize: 13,
-    },
-    genres: {
-        color: '#FFFFFF',
-        fontSize: 13,
-    },
-    section_title: {
-        color: '#FFFFFF',
-        fontSize: 18,
-        fontWeight: 'bold',
-        marginTop: 10,
-    },
-    description: {
-        color: '#CCCCCC',
-        fontSize: 14,
-        lineHeight: 22,
-    },
-    poster_container: {
-        position: 'relative',
-    },
-    close_button: {
-        position: 'absolute',
-        top: 15,
-        right: 15,
-        width: 36,
-        height: 36,
-        borderRadius: 18,
-        backgroundColor: 'rgba(0, 0, 0, 0.65)',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    episode_container: {
-        width: '100%',
-        height: 64,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        backgroundColor: '#777575',
-        paddingHorizontal: 12,
+        backgroundColor: '#f3f3f3',
         borderRadius: 8,
-        marginBottom: 8,
-    },
-
-    episode_title_header: {
-        flex: 1,
-        justifyContent: 'center',
-        marginRight: 12,
-        gap: 4,
-    },
-
-    episode_title: {
-        color: '#ffffff',
-        fontSize: 14,
-        fontWeight: 'bold',
-    },
-
-    episode_duration: {
-        color: '#DDDDDD',
-        fontSize: 12,
-    },
-
-    episode_actions: {
         flexDirection: 'row',
-        alignItems: 'center',
-        gap: 10,
+        justifyContent: 'space-between',
+        padding: 40,
     },
-
-    episode_button: {
-        width: 36,
-        height: 36,
-        borderRadius: 18,
-        backgroundColor: '#3a3a3a',
+    modal_text: {
+        color: '#2B2D42',
+        fontSize: 14,
+        fontWeight: '600',
+        textAlign: 'center',
+    },
+    modal_select: {
+        width: 80,
+        height: 40,
+        borderRadius: 8,
         justifyContent: 'center',
-        alignItems: 'center',
-    },
-
-    button_text: {
-        color: '#ffffff',
-        fontSize: 18,
-        fontWeight: 'bold',
     },
 });

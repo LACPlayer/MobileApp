@@ -1,0 +1,42 @@
+import { Media } from '@/types/media';
+import { MediaCenter } from '@/types/mediaCenter';
+import { useLocalSearchParams } from 'expo-router';
+import MovieDetails from '@/components/cards/movie/movie-details';
+import SerieDetails from '@/components/cards/serie/serie-details';
+import PodcastDetails from '@/components/cards/podcast/podcast-details';
+import MusicDetails from '@/components/cards/music/music-details';
+
+export default function MediaPage() {
+
+    const { media } = useLocalSearchParams<{ media: string }>();
+    const selectedMedia: Media = JSON.parse(media);
+
+    switch (selectedMedia.type) {
+        case 'movie':
+            return (
+                <MovieDetails
+                    media={selectedMedia}
+                />
+            );
+        case 'serie':
+            return (
+                <SerieDetails
+                    media={selectedMedia}
+                />
+            );
+        case 'podcast':
+            return (
+                <PodcastDetails
+                    media={selectedMedia}
+                />
+            );
+        case 'music':
+            return (
+                <MusicDetails
+                    media={selectedMedia}
+                />
+            );
+        default:
+            return null;
+    }
+}
