@@ -225,8 +225,9 @@ const styles = StyleSheet.create({
     cards: {
         flexDirection: 'row',
         flexWrap: 'wrap',
-        justifyContent: 'space-evenly',
+        justifyContent: 'center',
         alignContent: 'flex-start',
+        columnGap: 40,
         gap: 10,
         paddingVertical: 10,
     },
