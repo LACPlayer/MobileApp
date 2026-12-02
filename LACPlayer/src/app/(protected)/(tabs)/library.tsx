@@ -1,97 +1,215 @@
-import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
+import { useMediaCenter } from '@/hooks/useMediaCenter';
+import { router } from 'expo-router';
+import { Media } from '@/types/media';
 import MediaDetails from '@/components/cards/media-details';
 import MediaCard from '@/components/cards/media-card';
 import libraryData from '@/assets/data/library-mock.json';
+import CustomInputText from '@/components/inputText';
+import ShareIcon from '@/assets/images/shareIcon.svg'
+import CustomButton from '@/components/button';
+import * as DocumentPicker from 'expo-document-picker';
 
 export default function Library() {
-    const [selectedMedia, setSelectedMedia] = useState(null);
-
-    const allMedia = [
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [searchValue, setSearchValue] = useState<string>('');
+    const [videoLink, setVideoLink] = useState<string>('');
+    const [filterValue, setFilterValue] = useState<string | null>(null);
+    const [medias, setMedias] = useState<Media[] | null>([
         ...libraryData.movies,
         ...libraryData.series,
         ...libraryData.podcasts,
         ...libraryData.music,
-    ];
+    ]);
+    const { center } = useMediaCenter();
+    const filterOptions = ["Music", "Movies", "Series", "Podcasts"];
 
-    const calculateProgressPercentage = (progressSeconds: number, durationMinutes: number) => {
-        if (!durationMinutes || durationMinutes <= 0) return 0;
-        
-        const durationSeconds = durationMinutes * 60;
-        const percentage = (progressSeconds / durationSeconds) * 100;
-        
-        // S'assure que le résultat reste compris entre 0 et 100
-        return Math.min(Math.max(Math.round(percentage), 0), 100);
-    };
+    function handleFilterSelection(option: string) {
+        const newFilter = filterValue === option ? null : option;
+
+        setFilterValue(newFilter);
+        handleCardDisplay(newFilter);
+    }
+
+    function handleCardDisplay(filter: string | null) {
+        let allMedias = null;
+        switch (filter) {
+            case "Music":
+                allMedias = [...libraryData.music];
+                break;
+            case "Movies":
+                allMedias = [...libraryData.movies];
+                break;
+            case "Series":
+                allMedias = [...libraryData.series];
+                break;
+            case "Podcasts":
+                allMedias = [...libraryData.podcasts];
+                break;
+            case null:
+                allMedias = [
+                    ...libraryData.movies,
+                    ...libraryData.series,
+                    ...libraryData.podcasts,
+                    ...libraryData.music,
+                ];
+                break;
+        }
+        setMedias(allMedias);
+    }
+
+    async function handleUploadMusic() {
+        const result = await DocumentPicker.getDocumentAsync({
+            type: ["audio/mpeg", "audio/wav", "audio/aac", "audio/mp4", "audio/flac"],
+        })
+        console.log("Result from picker: ", result);
+    }
 
     return (
-        <SafeAreaView style={styles.container}>
+        <SafeAreaView style={styles.screen}>
             <View style={styles.header}>
-                <Text style={styles.title}>
-                    Médiathèque
-                </Text>
-
-                <Pressable style={styles.add_button}>
-                    <Text style={styles.button_text}>+</Text>
-                </Pressable>
+                <View style={{flexDirection: 'row', justifyContent: 'space-between',}}>
+                    <View>
+                        <Text style={styles.title}>
+                            Library
+                        </Text>
+                        <Text style={styles.light_text}>
+                            {center?.name} · Connected
+                        </Text>
+                    </View>
+                    <Pressable
+                        onPress={() => setIsModalOpen(true)}
+                        style={({ pressed }) => ({ opacity: pressed ? 0.5 : 1 })}
+                    >
+                        <ShareIcon
+                            width={32}
+                            height={32}
+                            color={'#2B2D42'}
+                        />
+                    </Pressable>
+                </View>
+                <CustomInputText 
+                    isText={false} 
+                    placeholder='Search media...'
+                    onChangeText={setSearchValue}
+                    value={searchValue}
+                    text=''
+                />
+                <View style={styles.filter_container}>
+                    {filterOptions.map((option) => (
+                        <Pressable
+                            style={[
+                                styles.filter_buttons,
+                                filterValue === option && {backgroundColor: '#2B2D42'}
+                            ]}
+                            onPress={() => handleFilterSelection(option)}
+                            key={option}
+                        >
+                            <Text 
+                                style={[
+                                    styles.filter_text,
+                                    filterValue === option && {color: '#FFFFFF'}
+                                ]}
+                            >
+                                {option}
+                            </Text>
+                        </Pressable>
+                    ))}
+                </View>
             </View>
-            <Text>
-                Search bar
-            </Text>
-            <Text>
-                Filtres (musiques, films, podcasts...)
-            </Text>
             <ScrollView
                 style={styles.content_container}
                 contentContainerStyle={styles.cards}
             >
-                {allMedia.map((media) => (
+                {medias?.map((media) => (
                     <MediaCard
                         key={media.id}
                         media={media}
-                        onPress={() => setSelectedMedia(media)}
+                        onPress={() => router.push({
+                            pathname: '/media',
+                            params: {
+                                media: JSON.stringify(media),
+                            },
+                        })}
                     />
                 ))}
             </ScrollView>
-
-            <MediaDetails
-                media={selectedMedia}
-                visible={selectedMedia !== null}
-                onClose={() => setSelectedMedia(null)}
-            />
+            <Modal
+                visible={isModalOpen}
+                transparent
+                animationType="fade"
+                onRequestClose={() => setIsModalOpen(false)}
+            >
+                <View style={styles.overlay}>
+                    <Pressable
+                        style={StyleSheet.absoluteFill}
+                        onPress={() => setIsModalOpen(false)}
+                    />
+                    <View style={styles.modal_container}>
+                        <View style={{gap: 20}}>
+                            <Text style={[styles.title, {textAlign: 'center',}]}>Past link to video or choose music from device</Text>
+                            <CustomInputText
+                                isText={true} 
+                                placeholder='Past link to video...'
+                                onChangeText={setVideoLink}
+                                value={videoLink}
+                                text="Past link: "
+                            />
+                            <CustomButton
+                                text='Send link to center'
+                                height={50}
+                                fontSize={18}
+                                onPress={() => console.log("Send link to center")}
+                                type='primary'
+                            />
+                            <View style={styles.modal_or}>
+                                <View style={styles.modal_line}/>
+                                <Text style={[styles.light_text, {textAlign: 'center',}]}>Or</Text>
+                                <View style={styles.modal_line}/>
+                            </View>
+                            <CustomButton
+                                text='Upload music from file'
+                                height={50}
+                                fontSize={18}
+                                onPress={handleUploadMusic}
+                                type='secondary'
+                            />
+                        </View>
+                    </View>
+                </View>
+            </Modal>
         </SafeAreaView>
     );
 }
 
 const styles = StyleSheet.create({
+    screen: {
+        flex: 1,
+        backgroundColor: '#f5f5f5',
+        padding: 30,
+    },
+    header: {
+        gap: 10,
+        marginBottom: 20,
+    },
     container: {
         flex: 1,
         alignItems: 'center',
         backgroundColor: '#f5f5f5',
         gap: 10
     },
-    header: {
-        width: '100%',
-        height: 50,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-
     title: {
-        fontSize: 24,
+        fontSize: 32,
         fontWeight: 'bold',
+        fontFamily: 'bebas neue',
+        color: '#2B2D42'
     },
-
-    add_button: {
-        position: 'absolute',
-        right: 20,
-        width: 36,
-        height: 36,
-        borderRadius: 18,
-        backgroundColor: 'rgb(3, 98, 240)',
-        justifyContent: 'center',
-        alignItems: 'center',
+    light_text: {
+        fontSize: 14,
+        fontFamily: 'inter',
+        color: '#5C6378'
     },
     button_text: {
         color: '#FFFFFF',
@@ -104,13 +222,61 @@ const styles = StyleSheet.create({
         borderTopWidth: 1,
         borderTopColor: '#e9d8d8',
     },
-
     cards: {
         flexDirection: 'row',
         flexWrap: 'wrap',
         justifyContent: 'space-evenly',
         alignContent: 'flex-start',
         gap: 10,
-        padding: 10,
+        paddingVertical: 10,
     },
+    filter_buttons: {
+        height: 44,
+        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: 6,
+        padding: 8,
+    },
+    filter_text: {
+        fontSize: 13,
+        fontFamily: 'inter',
+        color: '#2B2D42',
+        fontWeight: '500',
+    },
+    filter_container: {
+        flexDirection: 'row',
+        justifyContent: 'space-evenly'
+    },
+    overlay: {
+        flex: 1,
+        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 15,
+    },
+    modal_container: {
+        backgroundColor: '#f3f3f3',
+        borderRadius: 8,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        padding: 40,
+    },
+    modal_text: {
+        color: '#2B2D42',
+        fontSize: 14,
+        fontWeight: '600',
+        textAlign: 'center',
+    },
+    modal_line: {
+        flex: 1,
+        height: 1,
+        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+    },
+    modal_or: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        gap: 10,
+        alignItems: 'center',
+    }
 });

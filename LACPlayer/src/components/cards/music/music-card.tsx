@@ -25,8 +25,8 @@ export default function MusicCard({ media, onPress }: Props) {
                 <Text style={styles.title} numberOfLines={1}>
                 {media.title}
                 </Text>
-                    <Text style={styles.date} numberOfLines={1}>
-                        {media.artist}
+                    <Text style={styles.genres} numberOfLines={1}>
+                        {media.artist} • {media.tracks.length} tracks
                     </Text>
             </View>
         </Pressable>
@@ -35,42 +35,31 @@ export default function MusicCard({ media, onPress }: Props) {
 
 const styles = StyleSheet.create({
     container: {
-        width: 165,
-        backgroundColor: '#252525',
+        width: 145,
         borderRadius: 10,
         overflow: 'hidden',
     },
     image: {
-        width: '100%',
-        height: 120,
+        width: 145,
+        height: 145,
+        borderRadius: 6,
         backgroundColor: '#333333',
     },
     image_container: {
         position: 'relative',
-    },
-    progress_background: {
-        position: 'absolute',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: 4,
-        backgroundColor: '#777777',
-    },
-    progress_bar: {
-        height: '100%',
-        backgroundColor: '#E50914',
     },
     info: {
         padding: 10,
         gap: 4,
     },
     title: {
-        color: '#FFFFFF',
+        color: '#2B2D42',
         fontSize: 14,
-        fontWeight: '600',
+        fontFamily: 'inter',
     },
-    date: {
-        color: '#AAAAAA',
-        fontSize: 12,
+    genres: {
+        color: '#5C6378',
+        fontSize: 10,
+        fontFamily: 'inter',
     },
 });

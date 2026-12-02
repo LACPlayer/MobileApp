@@ -5,39 +5,34 @@ import { scheduleOnRN } from 'react-native-worklets';
 import Animated, { useSharedValue, useAnimatedStyle } from 'react-native-reanimated';
 import CancelIcon from "@/assets/images/cancelIcon.svg";
 import MoveIcon from "@/assets/images/moveIcon.svg";
+import { MediaQueue } from '@/contexts/queueContext';
 
 interface QueueItemProps {
-    media: {title: string, time: string};
-    firstItem: {title: string, time: string};
-    setMediaList: Dispatch<SetStateAction<{ title: string; time: string }[]>>;
+    media: MediaQueue;
+    setMediaList: Dispatch<SetStateAction<MediaQueue[]>>;
     index: number;
     currentIndex: number | null;
     setCurrentIndex: Dispatch<SetStateAction<number | null>>;
     previousIndex: number | null;
     setPreviousIndex: Dispatch<SetStateAction<number | null>>;
-    currentTranslationY: number;
-    setCurrentTranslationY: Dispatch<SetStateAction<number>>;
     listLength: number;
     moveQueueItem: (previousIndex: number, nextIndex: number) => void;
 }
 
 export default function QueueItem({
     media,
-    firstItem,
     setMediaList,
     index,
     currentIndex,
     setCurrentIndex,
     previousIndex,
     setPreviousIndex,
-    currentTranslationY,
-    setCurrentTranslationY,
     listLength,
     moveQueueItem,
     }: QueueItemProps) {
 
-        function compareMedias(media1, media2) {
-            return media1.title === media2.title && media1.time === media2.time;
+        function compareMedias(media1: MediaQueue, media2: MediaQueue) {
+            return media1.title === media2.title && media1.durationSeconds === media2.durationSeconds;
         }
 
         const translationY = useSharedValue(0);
@@ -82,12 +77,26 @@ export default function QueueItem({
             }
         })
 
+        function formatDuration(totalSeconds: number): string {
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = Math.floor(totalSeconds % 60);
+
+            const format = (value: number) => value.toString().padStart(2, '0');
+
+            if (hours > 0) {
+                return `${hours}:${format(minutes)}:${format(seconds)}`;
+            }
+
+            return `${minutes}:${format(seconds)}`;
+        }
+
         return (
             <Animated.View 
                 style={[
                     styles.card_container,
                     animatedStyle,
-                    compareMedias(media, firstItem) && {backgroundColor: '#2B2D42'},
+                    index === 0 && {backgroundColor: '#2B2D42'},
                 ]}
             >
                 <View style={styles.card_container_left}>
@@ -100,7 +109,7 @@ export default function QueueItem({
                         <Text 
                             style={[
                                 styles.card_title,
-                                compareMedias(media, firstItem) && {color: '#FFFFFF'},
+                                index === 0 && {color: '#FFFFFF'},
                             ]}
                         >
                             {media.title}
@@ -108,10 +117,10 @@ export default function QueueItem({
                         <Text 
                             style={[
                                 styles.card_time,
-                                compareMedias(media, firstItem) && {color: '#FFFFFF'},
+                                index === 0 && {color: '#FFFFFF'},
                             ]}
                         >
-                            {media.time}
+                            {media.durationSeconds !== undefined ? formatDuration(media.durationSeconds) : ''}
                         </Text>
                     </View>
                 </View>
@@ -121,7 +130,7 @@ export default function QueueItem({
                             <MoveIcon 
                                 width={25} 
                                 height={25} 
-                                color={compareMedias(media, firstItem) ? '#FFFFFF' : '#2B2D42'}
+                                color={index === 0 ? '#FFFFFF' : '#2B2D42'}
                             />
                         </Pressable>
                     </GestureDetector>
@@ -133,7 +142,7 @@ export default function QueueItem({
                         <CancelIcon 
                             width={25} 
                             height={25} 
-                            color={compareMedias(media, firstItem) ? '#FFFFFF' : '#2B2D42'}
+                            color={index === 0 ? '#FFFFFF' : '#2B2D42'}
                         />
                     </Pressable>
                 </View>
@@ -159,11 +168,14 @@ const styles = StyleSheet.create({
     card_container_left: {
         flexDirection: 'row',
         gap: 15,
+        flex: 1,
+        flexShrink: 1,
     },
     card_title: {
         fontSize: 16,
         fontFamily: 'inter',
-        color: '#2B2D42'
+        color: '#2B2D42',
+        flexWrap: 'wrap',
     },
     card_time: {
         fontSize: 13,
@@ -172,6 +184,8 @@ const styles = StyleSheet.create({
     },
     card_text_container: {
         gap: 10,
+        flex: 1,
+        flexShrink: 1,
     },
     image: {
         width: 56,
