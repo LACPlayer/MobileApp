@@ -235,6 +235,7 @@ export default function Remote() {
                             <View style={{gap: 10,}}>
                                 {["Off", "French", "English"].map((subtitle) => (
                                     <Pressable 
+                                        key={subtitle}
                                         onPress={() => setSubTitles(subtitle)}
                                         style={() => [
                                             styles.modal_select,
@@ -258,6 +259,7 @@ export default function Remote() {
                             <View style={{gap: 10}}>
                                 {["English", "French", "Spanish"].map((audio) => (
                                     <Pressable
+                                        key={audio}
                                         onPress={() => setAudio(audio)}
                                         style={() => [
                                             styles.modal_select,
