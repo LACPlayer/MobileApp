@@ -1,6 +1,5 @@
 import { Podcast, PodcastEpisode } from '@/types/media';
 import {
-    Modal,
     View,
     Text,
     Image,
@@ -175,24 +174,5 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         padding: 15,
-    },
-    modal_container: {
-        backgroundColor: '#f3f3f3',
-        borderRadius: 8,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        padding: 40,
-    },
-    modal_text: {
-        color: '#2B2D42',
-        fontSize: 14,
-        fontWeight: '600',
-        textAlign: 'center',
-    },
-    modal_select: {
-        width: 80,
-        height: 40,
-        borderRadius: 8,
-        justifyContent: 'center',
     },
 });

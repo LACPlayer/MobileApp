@@ -1,6 +1,5 @@
 import { Movie } from '@/types/media';
 import {
-    Modal,
     View,
     Text,
     Image,
