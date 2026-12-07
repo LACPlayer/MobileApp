@@ -1,6 +1,5 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 import { useColorScheme } from 'react-native';
-
 import { Colors } from '@/constants/theme';
 
 export default function AppTabs() {
@@ -9,9 +8,17 @@ export default function AppTabs() {
 
   return (
     <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
+      tintColor="#FFFFFF"
+      iconColor={{
+        default: '#8D99AE',
+        selected: '#b39bdf',
+      }}
+      labelStyle={{
+        color: '#8D99AE',
+        selected: {
+          color: '#FFFFFF',
+        },
+      }}>
       <NativeTabs.Trigger name="live">
         <NativeTabs.Trigger.Label>Live</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
