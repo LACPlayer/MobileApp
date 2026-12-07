@@ -13,23 +13,31 @@ async function getAuthToken(): Promise<string | null> {
     return await SecureStore.getItemAsync("authToken");
 }
 
+type RequestOptions = {
+    requiresAuth?: boolean;
+    params?: Record<string, string | number>;
+};
 
 export async function request(
     endpoint: string,
-    params: Record<string, string | number> = {}
+    options: RequestOptions = {}
 ): Promise<any> {
-    const token = await getAuthToken();
-
-    if (!token) {
-        throw new Error("Aucun appareil n'est appairé au serveur.");
-    }
-
-    const queryParams = new URLSearchParams({
-        token,
-        ...Object.fromEntries(
+    const { requiresAuth = true, params = {} } = options;
+    const queryParams = new URLSearchParams(
+        Object.fromEntries(
             Object.entries(params).map(([key, value]) => [key, String(value)])
         )
-    });
+    );
+
+    if (requiresAuth) {
+        const token = await getAuthToken();
+
+        if (!token) {
+            throw new Error("Aucun appareil n'est appairé au serveur.");
+        }
+        queryParams.set("token", token);
+    }
+
     const response = await fetch(
         `${SERVER_URL}/${endpoint}?${queryParams.toString()}`
     );

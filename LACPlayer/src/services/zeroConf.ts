@@ -12,7 +12,6 @@ zeroconf.on('resolved', service => {
         name: service.name,
         ip: service.addresses[0],
         port: service.port,
-        token: null,
     };
     deviceCallback?.(media);
 });

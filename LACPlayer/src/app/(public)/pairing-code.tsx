@@ -7,12 +7,14 @@ import CustomButton from '@/components/button';
 import CustomInputText from '@/components/inputText';
 import { MediaCenter } from '@/types/mediaCenter';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
+import { addDevice } from '@/services/desktop-pairing';
 
 export default function Pairing_Code() {
     const [code, setCode] = useState<string>('');
     const [permission, requestPermission] = useCameraPermissions();
     const [showScanner, setShowScanner] = useState(false);
-    const [scanned, setScanned] = useState(false);
+    const [isPairing, setIsPairing] = useState(false);
+    const [error, setError] = useState<string | null>(null);
     const scanLock = useRef(false);
     const { center } = useLocalSearchParams<{ center: string }>();
     const selectedCenter: MediaCenter = JSON.parse(center);
@@ -25,9 +27,31 @@ export default function Pairing_Code() {
             if (!result.granted) return;
         }
         scanLock.current = false;
-        setScanned(false);
         setShowScanner(true);
     };
+
+    const handlePairing = async (invitationToken: string) => {
+        if (!invitationToken.trim() || isPairing) return;
+
+        setIsPairing(true);
+        setError(null);
+        try {
+            const result = await addDevice(invitationToken.trim());
+
+            if (result.code === 200 && result.authToken) {
+                setCenter(selectedCenter);
+                router.replace('/library');
+            } else {
+                setError("Invalid pairing code. Please try again.");
+            }
+        } catch (err) {
+            console.error("Pairing error:", err);
+            setError("Unable to pair with this media center.");
+        } finally {
+            setIsPairing(false);
+        }
+    };
+
     return (
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
             <KeyboardAvoidingView
@@ -58,12 +82,10 @@ export default function Pairing_Code() {
                                     barcodeTypes: ['qr'],
                                 }}
                                 onBarcodeScanned={({ data }) => {
-                                if (scanLock.current) return;
+                                    if (scanLock.current) return;
                                     scanLock.current = true;
-                                    setScanned(true);
-                                    console.log('QR Code :', data);
                                     setShowScanner(false);
-                                    router.push('/library');
+                                    handlePairing(data);
                                 }}
                             />
                             <CustomButton 
@@ -98,9 +120,14 @@ export default function Pairing_Code() {
                             placeholder='000 000'
                             width={322}
                         />
+                        {error && (
+                            <Text style={{ color: 'red', fontSize: 13 }}>
+                                {error}
+                            </Text>
+                        )}
                         <CustomButton 
-                            text='Pair media center' 
-                            onPress={() => router.push('/library')}
+                            text={isPairing ? 'Pairing...' : 'Pair media center'}
+                            onPress={() => handlePairing(code)}
                             width={322}
                         />
                     </View>
