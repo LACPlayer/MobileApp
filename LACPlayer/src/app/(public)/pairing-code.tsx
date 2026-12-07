@@ -35,7 +35,14 @@ export default function Pairing_Code() {
                 
                 <View style={styles.container}>    
                     <View style={styles.text_container}>
-                        <Pressable onPress={() => router.back()}>
+                        <Pressable 
+                            onPress={() => router.back()}
+                            style={{
+                                minWidth: 48,
+                                minHeight: 48,
+                                justifyContent: 'center',
+                            }}
+                        >
                             <Text style={styles.back_button_text}>
                                 ‹  Media centers
                             </Text>

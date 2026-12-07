@@ -51,7 +51,14 @@ export default function PodcastDetails({
         <SafeAreaView style={{flex: 1, backgroundColor: '#f5f5f5'}}>
             <View style={styles.container}>    
                 <View style={styles.text_container}>
-                    <Pressable onPress={() => router.push("/library")}>
+                    <Pressable 
+                        onPress={() => router.push("/library")}
+                        style={{
+                            minWidth: 48,
+                            minHeight: 48,
+                            justifyContent: 'center',
+                        }}
+                    >
                         <Text style={styles.back_button_text}>
                             ‹  Library
                         </Text>
