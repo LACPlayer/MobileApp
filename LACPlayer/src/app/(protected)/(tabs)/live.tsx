@@ -1,0 +1,223 @@
+import { View, Text, StyleSheet, Image, Pressable } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from 'react';
+import { useMediaCenter } from '@/hooks/useMediaCenter';
+import PauseIcon from "@/assets/images/pauseIcon.svg";
+import PlayIcon from "@/assets/images/playIcon.svg";
+import Slider from '@react-native-community/slider';
+import * as Haptics from 'expo-haptics';
+
+export default function Remote() {
+    const [play, setPlay] = useState(false);
+    const [progress, setProgress] = useState(0);
+    const { center } = useMediaCenter();
+
+    const lightHaptic = () => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+            .catch(() => {});
+    };
+
+    return (
+        <SafeAreaView style={styles.container}>
+            <View style={styles.top_container}>
+                <View style={styles.header}>
+                    <Text style={styles.title}>Listen live</Text>
+                    <Text style={styles.light_text}>{center?.name} · Connected</Text>
+                </View>
+                <View style={styles.top_container_body}>
+                    <Text style={styles.top_container_body_title}>Blue Hours</Text>
+                    <Image
+                        source={require('@/assets/images/icon.png')}
+                        style={styles.image}
+                        resizeMode="cover"
+                    />
+                    <View>
+                        <Slider
+                            style={{ width: '100%', height: 40 }}
+                            minimumValue={0}
+                            maximumValue={100}
+                            value={progress}
+                            minimumTrackTintColor="#2B2D42"
+                            maximumTrackTintColor="#A4A5B4"
+                            thumbTintColor="#2B2D42"
+                            onValueChange={(value) => setProgress(value)}
+                            onSlidingComplete={(value) => {
+                                lightHaptic()
+                                console.log(value);
+                            }}
+                        />
+                        <View style={{flexDirection: 'row', justifyContent: 'space-between',}}>
+                            <Text>2:14 + {progress}</Text>
+                            <Text>4:32</Text>
+                        </View>
+                    </View>
+                    <View style={styles.top_container_buttons}>
+                        <Pressable 
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('-15');
+                            }}
+                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+                        >
+                            {({ pressed }) => (
+                                <Text style={[
+                                    styles.button_backward,
+                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
+                                ]}>
+                                    -15
+                                </Text>
+                            )}
+                        </Pressable>
+                        <Pressable 
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('<');
+                            }}
+                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+                        >
+                            {({ pressed }) => (
+                                <Text style={[
+                                    styles.button_next,
+                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
+                                ]}>
+                                    {"<"}
+                                </Text>
+                            )}
+                        </Pressable>
+                        <Pressable 
+                            onPress={() => {
+                                lightHaptic();
+                                setPlay(!play)
+                            }}
+                            style={({ pressed }) => [
+                                styles.button_pause,
+                                pressed && { backgroundColor: '#8D99AE' }
+                            ]}
+                        >
+                            {play ? (
+                                <PlayIcon width={24} height={24} color={'#FFFFFF'}/>
+                            ): (
+                                <PauseIcon width={24} height={24} color={'#FFFFFF'}/>
+                            )
+                            }
+                        </Pressable>
+                        <Pressable 
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('>');
+                            }}
+                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+                        >
+                            {({ pressed }) => (
+                                <Text style={[
+                                    styles.button_next,
+                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
+                                ]}>
+                                    {">"}
+                                </Text>
+                            )}
+                        </Pressable>
+                        <Pressable 
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('+15');
+                            }}
+                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+                        >
+                            {({ pressed }) => (
+                                <Text style={[
+                                    styles.button_backward,
+                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
+                                ]}>
+                                    +15
+                                </Text>
+                            )}
+                        </Pressable>
+                    </View>
+                </View>
+            </View>
+            
+        </SafeAreaView>
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#f5f5f5',
+        padding: 30,
+    },
+    header: {
+        marginBottom: 20,
+    },
+    title: {
+        fontSize: 32,
+        fontWeight: 'bold',
+        fontFamily: 'bebas neue',
+        color: '#2B2D42',
+    },
+    light_text: {
+        fontSize: 14,
+        fontFamily: 'inter',
+        color: '#5C6378',
+    },
+    top_container: {
+        width: '100%',
+        borderRadius: 12,
+    },
+    top_container_text: {
+        fontSize: 12,
+        fontFamily: 'inter',
+        color: '#5C6378',
+        alignSelf: 'flex-start',
+    },
+    top_container_title: {
+        fontSize: 28,
+        fontFamily: 'inter',
+        color: '#2B2D42',
+        marginBottom: 5,
+        alignSelf: 'flex-start',
+        fontWeight: '500',
+    },
+    top_container_body: {
+        marginTop: 5,
+        gap: 10,
+    },
+    image: {
+        width: '100%',
+        height: 316,
+        borderRadius: 6,
+    },
+    top_container_body_title: {
+        fontSize: 24,
+        fontFamily: 'inter',
+        color: '#2B2D42',
+        textAlign: 'center',
+        fontWeight: '600',
+    },
+    top_container_buttons: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+    },
+    button_backward: {
+        fontSize: 15,
+        fontFamily: 'inter',
+        color: '#2B2D42',
+        fontWeight: '500',
+    },
+    button_next: {
+        fontSize: 36,
+        fontFamily: 'inter',
+        color: '#2B2D42',
+        fontWeight: '500',
+    },
+    button_pause: {
+        borderRadius: 30,
+        backgroundColor: '#2B2D42',
+        width: 60,
+        height: 60,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+});

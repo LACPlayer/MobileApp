@@ -3,8 +3,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomButton from '@/components/button';
 import { useState } from 'react';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
-import PauseIcon from "@/assets/images/pauseIcon.svg";
-import PlayIcon from "@/assets/images/playIcon.svg";
 import Slider from '@react-native-community/slider';
 import ArrowUpIcon from "@/assets/images/arrowUpIcon.svg";
 import ArrowDownIcon from "@/assets/images/arrowDownIcon.svg";
@@ -14,13 +12,11 @@ import CancelIcon from "@/assets/images/cancelIcon.svg";
 import * as Haptics from 'expo-haptics';
 
 export default function Remote() {
-    const [play, setPlay] = useState(false);
     const [subtitleSelected, setSubTitles] = useState("Off");
     const [audioSelected, setAudio] = useState("English");
-    const [progress, setProgress] = useState(0);
     const [volume, setVolume] = useState(0);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const { center, setCenter } = useMediaCenter();
+    const { center } = useMediaCenter();
 
     const lightHaptic = () => {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
@@ -34,119 +30,11 @@ export default function Remote() {
 
     return (
         <SafeAreaView style={styles.container}>
-            <View style={styles.top_container}>
-                <Text style={styles.top_container_text}>{center?.name} · Connected</Text>
-                <View style={styles.top_container_body}>
-                    <Text style={styles.top_container_body_title}>Blue Hours</Text>
-                    <Image
-                        source={require('@/assets/images/icon.png')}
-                        style={styles.image}
-                        resizeMode="cover"
-                    />
-                    <View>
-                        <Slider
-                            style={{ width: '100%', height: 40 }}
-                            minimumValue={0}
-                            maximumValue={100}
-                            value={progress}
-                            minimumTrackTintColor="#2B2D42"
-                            maximumTrackTintColor="#A4A5B4"
-                            thumbTintColor="#2B2D42"
-                            onValueChange={(value) => setProgress(value)}
-                            onSlidingComplete={(value) => {
-                                lightHaptic()
-                                console.log(value);
-                            }}
-                        />
-                        <View style={{flexDirection: 'row', justifyContent: 'space-between',}}>
-                            <Text>2:14 + {progress}</Text>
-                            <Text>4:32</Text>
-                        </View>
-                    </View>
-                    <View style={styles.top_container_buttons}>
-                        <Pressable 
-                            onPress={() => {
-                                lightHaptic();
-                                console.log('-15');
-                            }}
-                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
-                        >
-                            {({ pressed }) => (
-                                <Text style={[
-                                    styles.button_backward,
-                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
-                                ]}>
-                                    -15
-                                </Text>
-                            )}
-                        </Pressable>
-                        <Pressable 
-                            onPress={() => {
-                                lightHaptic();
-                                console.log('<');
-                            }}
-                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
-                        >
-                            {({ pressed }) => (
-                                <Text style={[
-                                    styles.button_next,
-                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
-                                ]}>
-                                    {"<"}
-                                </Text>
-                            )}
-                        </Pressable>
-                        <Pressable 
-                            onPress={() => {
-                                lightHaptic();
-                                setPlay(!play)
-                            }}
-                            style={({ pressed }) => [
-                                styles.button_pause,
-                                pressed && { backgroundColor: '#8D99AE' }
-                            ]}
-                        >
-                            {play ? (
-                                <PlayIcon width={24} height={24} color={'#FFFFFF'}/>
-                            ): (
-                                <PauseIcon width={24} height={24} color={'#FFFFFF'}/>
-                            )
-                            }
-                        </Pressable>
-                        <Pressable 
-                            onPress={() => {
-                                lightHaptic();
-                                console.log('>');
-                            }}
-                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
-                        >
-                            {({ pressed }) => (
-                                <Text style={[
-                                    styles.button_next,
-                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
-                                ]}>
-                                    {">"}
-                                </Text>
-                            )}
-                        </Pressable>
-                        <Pressable 
-                            onPress={() => {
-                                lightHaptic();
-                                console.log('+15');
-                            }}
-                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
-                        >
-                            {({ pressed }) => (
-                                <Text style={[
-                                    styles.button_backward,
-                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
-                                ]}>
-                                    +15
-                                </Text>
-                            )}
-                        </Pressable>
-                    </View>
-                </View>
+            <View style={styles.header}>
+                <Text style={styles.title}>Remote</Text>
+                <Text style={styles.light_text}>
+                    {center?.name} · Connected
+                </Text>
             </View>
             <Text style={styles.navigate_text}>
                 Navigate media center
@@ -372,28 +260,22 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         backgroundColor: '#f5f5f5',
         gap: 20,
+        padding: 30,
     },
-    top_container: {
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
-        width: '90%',
-        borderRadius: 12,
-        paddingHorizontal: 20,
-        paddingVertical: 12,
+    header: {
+        width: '100%',
+        marginBottom: 20,
     },
-    top_container_text: {
-        fontSize: 12,
+    title: {
+        fontSize: 32,
+        fontWeight: 'bold',
+        fontFamily: 'bebas neue',
+        color: '#2B2D42',
+    },
+    light_text: {
+        fontSize: 14,
         fontFamily: 'inter',
         color: '#5C6378',
-        marginBottom: 5,
-    },
-    top_container_body: {
-        marginTop: 5,
-        gap: 10,
-    },
-    image: {
-        width: '100%',
-        height: 117,
-        borderRadius: 6,
     },
     top_container_body_title: {
         fontSize: 18,
@@ -402,30 +284,11 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         fontWeight: '600',
     },
-    top_container_buttons: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-    },
     button_backward: {
         fontSize: 15,
         fontFamily: 'inter',
         color: '#2B2D42',
         fontWeight: '500',
-    },
-    button_next: {
-        fontSize: 36,
-        fontFamily: 'inter',
-        color: '#2B2D42',
-        fontWeight: '500',
-    },
-    button_pause: {
-        borderRadius: 30,
-        backgroundColor: '#2B2D42',
-        width: 60,
-        height: 60,
-        justifyContent: 'center',
-        alignItems: 'center',
     },
     navigate_text: {
         fontSize: 15,

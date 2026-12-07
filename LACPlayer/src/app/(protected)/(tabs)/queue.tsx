@@ -73,7 +73,6 @@ const styles = StyleSheet.create({
         padding: 30,
     },
     header: {
-        gap: 10,
         marginBottom: 30,
     },
     container: {
