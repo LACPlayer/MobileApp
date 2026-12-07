@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Pressable, Image, TextInput, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
+import { View, Text, StyleSheet, Pressable, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState, useRef } from 'react';
 import { CameraView, useCameraPermissions } from 'expo-camera';
@@ -6,6 +6,7 @@ import SerieIcon from "@/assets/images/serieIcon.svg";
 import CustomButton from '@/components/button';
 import CustomInputText from '@/components/inputText';
 import { MediaCenter } from '@/types/mediaCenter';
+import { useMediaCenter } from '@/hooks/useMediaCenter';
 
 export default function Pairing_Code() {
     const [code, setCode] = useState<string>('');
@@ -15,6 +16,7 @@ export default function Pairing_Code() {
     const scanLock = useRef(false);
     const { center } = useLocalSearchParams<{ center: string }>();
     const selectedCenter: MediaCenter = JSON.parse(center);
+    const { setCenter } = useMediaCenter();
 
     const openScanner = async () => {
         if (!permission?.granted) {

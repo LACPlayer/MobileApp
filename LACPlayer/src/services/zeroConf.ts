@@ -11,7 +11,8 @@ zeroconf.on('resolved', service => {
     const media: MediaCenter = {
         name: service.name,
         ip: service.addresses[0],
-        port: service.port
+        port: service.port,
+        token: null,
     };
     deviceCallback?.(media);
 });
