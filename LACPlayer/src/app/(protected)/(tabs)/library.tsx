@@ -8,7 +8,8 @@ import MediaDetails from '@/components/cards/media-details';
 import MediaCard from '@/components/cards/media-card';
 import libraryData from '@/assets/data/library-mock.json';
 import CustomInputText from '@/components/inputText';
-import ShareIcon from '@/assets/images/shareIcon.svg'
+import ShareIcon from '@/assets/images/shareIcon.svg';
+import CancelIcon from "@/assets/images/cancelIcon.svg";
 import CustomButton from '@/components/button';
 import * as DocumentPicker from 'expo-document-picker';
 
@@ -151,8 +152,22 @@ export default function Library() {
                         onPress={() => setIsModalOpen(false)}
                     />
                     <View style={styles.modal_container}>
+                        <View style={styles.modal_header}>
+                            <Pressable
+                                onPress={() => setIsModalOpen(false)}
+                                accessible={true}
+                                accessibilityRole="button"
+                                accessibilityLabel="Close"
+                                accessibilityHint="Closes the modal"
+                                style={styles.close_button}
+                            >
+                                <CancelIcon width={24} height={24} />
+                            </Pressable>
+                        </View>
                         <View style={{gap: 20}}>
-                            <Text style={[styles.title, {textAlign: 'center',}]}>Past link to video or choose music from device</Text>
+                            <Text style={[styles.title, {textAlign: 'center',}]}>
+                                Past link to video or choose music from device
+                            </Text>
                             <CustomInputText
                                 isText={true} 
                                 placeholder='Past link to video...'
@@ -261,9 +276,7 @@ const styles = StyleSheet.create({
     modal_container: {
         backgroundColor: '#f3f3f3',
         borderRadius: 8,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        padding: 40,
+        padding: 25,
     },
     modal_text: {
         color: '#2B2D42',
@@ -287,5 +300,17 @@ const styles = StyleSheet.create({
         height: 48,
         alignItems: 'center',
         justifyContent: 'center',
+    },
+    close_button: {
+        width: 48,
+        height: 48,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    modal_header: {
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+        width: '100%',
+        marginBottom: 10,
     },
 });

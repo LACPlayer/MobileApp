@@ -10,6 +10,7 @@ import ArrowUpIcon from "@/assets/images/arrowUpIcon.svg";
 import ArrowDownIcon from "@/assets/images/arrowDownIcon.svg";
 import ArrowLeftIcon from "@/assets/images/arrowLeftIcon.svg";
 import ArrowRightIcon from "@/assets/images/arrowRightIcon.svg";
+import CancelIcon from "@/assets/images/cancelIcon.svg";
 import * as Haptics from 'expo-haptics';
 
 export default function Remote() {
@@ -288,56 +289,73 @@ export default function Remote() {
                         }}
                     />
                     <View style={styles.modal_container}>
-                        <View style={{gap: 20}}>
-                            <Text style={styles.top_container_body_title}>Subtitles</Text>
-                            <View style={{gap: 10,}}>
-                                {["Off", "French", "English"].map((subtitle) => (
-                                    <Pressable 
-                                        onPress={() => {
-                                            lightHaptic();
-                                            setSubTitles(subtitle);
-                                        }}
-                                        style={() => [
-                                            styles.modal_select,
-                                            subtitleSelected === subtitle && { backgroundColor: '#5C6378'}
-                                        ]}
-                                    >
-                                        <Text 
-                                            style={[
-                                                styles.modal_text,
-                                                subtitleSelected === subtitle && { color: '#f3f3f3'}
-                                            ]}
-                                        >
-                                            {subtitle}
-                                        </Text>
-                                    </Pressable>
-                                ))}
-                            </View>
+                        <View style={styles.modal_header}>
+                            <Pressable
+                                onPress={() => {
+                                    lightHaptic();
+                                    setIsModalOpen(false);
+                                }}
+                                accessible={true}
+                                accessibilityRole="button"
+                                accessibilityLabel="Close"
+                                accessibilityHint="Closes the selection window"
+                                style={styles.close_button}
+                            >
+                                <CancelIcon width={24} height={24} />
+                            </Pressable>
                         </View>
-                        <View style={{gap: 20}}>
-                            <Text style={styles.top_container_body_title}>Audio</Text>
-                            <View style={{gap: 10}}>
-                                {["English", "French", "Spanish"].map((audio) => (
-                                    <Pressable
-                                        onPress={() => {
-                                            lightHaptic();
-                                            setAudio(audio);
-                                        }}
-                                        style={() => [
-                                            styles.modal_select,
-                                            audioSelected === audio && { backgroundColor: '#5C6378'}
-                                        ]}
-                                    >
-                                        <Text
-                                            style={[
-                                                styles.modal_text,
-                                                audioSelected === audio && { color: '#f3f3f3'}
+                        <View style={styles.modal_content}>
+                            <View style={{gap: 20}}>
+                                <Text style={styles.top_container_body_title}>Subtitles</Text>
+                                <View style={{gap: 10,}}>
+                                    {["Off", "French", "English"].map((subtitle) => (
+                                        <Pressable 
+                                            onPress={() => {
+                                                lightHaptic();
+                                                setSubTitles(subtitle);
+                                            }}
+                                            style={() => [
+                                                styles.modal_select,
+                                                subtitleSelected === subtitle && { backgroundColor: '#5C6378'}
                                             ]}
                                         >
-                                            {audio}
-                                        </Text>
-                                    </Pressable>
-                                ))}
+                                            <Text 
+                                                style={[
+                                                    styles.modal_text,
+                                                    subtitleSelected === subtitle && { color: '#f3f3f3'}
+                                                ]}
+                                            >
+                                                {subtitle}
+                                            </Text>
+                                        </Pressable>
+                                    ))}
+                                </View>
+                            </View>
+                            <View style={{gap: 20}}>
+                                <Text style={styles.top_container_body_title}>Audio</Text>
+                                <View style={{gap: 10}}>
+                                    {["English", "French", "Spanish"].map((audio) => (
+                                        <Pressable
+                                            onPress={() => {
+                                                lightHaptic();
+                                                setAudio(audio);
+                                            }}
+                                            style={() => [
+                                                styles.modal_select,
+                                                audioSelected === audio && { backgroundColor: '#5C6378'}
+                                            ]}
+                                        >
+                                            <Text
+                                                style={[
+                                                    styles.modal_text,
+                                                    audioSelected === audio && { color: '#f3f3f3'}
+                                                ]}
+                                            >
+                                                {audio}
+                                            </Text>
+                                        </Pressable>
+                                    ))}
+                                </View>
                             </View>
                         </View>
                     </View>
@@ -480,9 +498,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#f3f3f3',
         width: '80%',
         borderRadius: 8,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        padding: 40,
+        padding: 25,
     },
     modal_text: {
         color: '#2B2D42',
@@ -495,5 +511,22 @@ const styles = StyleSheet.create({
         height: 40,
         borderRadius: 8,
         justifyContent: 'center',
+    },
+    modal_header: {
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+        width: '100%',
+        marginBottom: 10,
+    },
+    close_button: {
+        width: 48,
+        height: 48,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    modal_content: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        gap: 20,
     },
 });

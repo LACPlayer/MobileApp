@@ -16,6 +16,7 @@ import LastWatched from '@/components/lastWatched';
 import CustomButton from '@/components/button';
 import EpisodeCard from '@/components/episode';
 import Toast from 'react-native-toast-message';
+import CancelIcon from "@/assets/images/cancelIcon.svg";
 
 type Props = {
     media: Serie | null;
@@ -129,7 +130,19 @@ export default function SerieDetails({
                         onPress={() => setIsModalOpen(false)}
                     />
                     <View style={styles.modal_container}>
-                        <View style={{gap: 20}}>
+                        <View style={styles.modal_header}>
+                            <Pressable
+                                onPress={() => setIsModalOpen(false)}
+                                accessible={true}
+                                accessibilityRole="button"
+                                accessibilityLabel="Close"
+                                accessibilityHint="Closes the season selection window"
+                                style={styles.close_button}
+                            >
+                                <CancelIcon width={24} height={24} />
+                            </Pressable>
+                        </View>
+                        <View style={{gap: 10, alignItems: 'center',}}>
                             <Text style={styles.title}>Seasons</Text>
                             {media.seasons?.map((season) => (
                                 <Pressable
@@ -228,9 +241,8 @@ const styles = StyleSheet.create({
     modal_container: {
         backgroundColor: '#f3f3f3',
         borderRadius: 8,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        padding: 40,
+        padding: 20,
+        width: '55%',
     },
     modal_text: {
         color: '#2B2D42',
@@ -243,5 +255,16 @@ const styles = StyleSheet.create({
         height: 40,
         borderRadius: 8,
         justifyContent: 'center',
+    },
+    modal_header: {
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+        width: '100%',
+    },
+    close_button: {
+        width: 48,
+        height: 48,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
 });
