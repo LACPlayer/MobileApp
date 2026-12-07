@@ -10,7 +10,7 @@ import ArrowUpIcon from "@/assets/images/arrowUpIcon.svg";
 import ArrowDownIcon from "@/assets/images/arrowDownIcon.svg";
 import ArrowLeftIcon from "@/assets/images/arrowLeftIcon.svg";
 import ArrowRightIcon from "@/assets/images/arrowRightIcon.svg";
-import SubtitleIcon from "@/assets/images/subtitleIcon.svg";
+import * as Haptics from 'expo-haptics';
 
 export default function Remote() {
     const [play, setPlay] = useState(false);
@@ -20,6 +20,16 @@ export default function Remote() {
     const [volume, setVolume] = useState(0);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const { center, setCenter } = useMediaCenter();
+
+    const lightHaptic = () => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+            .catch(() => {});
+    };
+
+    const mediumHaptic = () => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
+            .catch(() => {});
+    };
 
     return (
         <SafeAreaView style={styles.container}>
@@ -42,7 +52,10 @@ export default function Remote() {
                             maximumTrackTintColor="#A4A5B4"
                             thumbTintColor="#2B2D42"
                             onValueChange={(value) => setProgress(value)}
-                            onSlidingComplete={(value) => console.log(value)}
+                            onSlidingComplete={(value) => {
+                                lightHaptic()
+                                console.log(value);
+                            }}
                         />
                         <View style={{flexDirection: 'row', justifyContent: 'space-between',}}>
                             <Text>2:14 + {progress}</Text>
@@ -51,7 +64,10 @@ export default function Remote() {
                     </View>
                     <View style={styles.top_container_buttons}>
                         <Pressable 
-                            onPress={() => console.log('-15')}
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('-15');
+                            }}
                             style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
                         >
                             {({ pressed }) => (
@@ -64,7 +80,10 @@ export default function Remote() {
                             )}
                         </Pressable>
                         <Pressable 
-                            onPress={() => console.log('<')}
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('<');
+                            }}
                             style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
                         >
                             {({ pressed }) => (
@@ -77,7 +96,10 @@ export default function Remote() {
                             )}
                         </Pressable>
                         <Pressable 
-                            onPress={() => setPlay(!play)}
+                            onPress={() => {
+                                lightHaptic();
+                                setPlay(!play)
+                            }}
                             style={({ pressed }) => [
                                 styles.button_pause,
                                 pressed && { backgroundColor: '#8D99AE' }
@@ -91,7 +113,10 @@ export default function Remote() {
                             }
                         </Pressable>
                         <Pressable 
-                            onPress={() => console.log('>')}
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('>');
+                            }}
                             style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
                         >
                             {({ pressed }) => (
@@ -104,7 +129,10 @@ export default function Remote() {
                             )}
                         </Pressable>
                         <Pressable 
-                            onPress={() => console.log('+15')}
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('+15');
+                            }}
                             style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
                         >
                             {({ pressed }) => (
@@ -130,7 +158,10 @@ export default function Remote() {
                             styles.button_arrows,
                             pressed && { backgroundColor: '#8D99AE' }
                         ]}
-                        onPress={() => console.log('Up')}
+                        onPress={() => {
+                            lightHaptic();
+                            console.log('Up');
+                        }}
                     >
                         <ArrowUpIcon width={32} height={32} color="#2B2D42" />
                     </Pressable>
@@ -142,7 +173,10 @@ export default function Remote() {
                             styles.button_arrows,
                             pressed && { backgroundColor: '#8D99AE' }
                         ]}
-                        onPress={() => console.log('Left')}
+                        onPress={() => {
+                            lightHaptic();
+                            console.log('Left');
+                        }}
                     >
                         <ArrowLeftIcon width={32} height={32} color="#2B2D42" />
                     </Pressable>
@@ -151,7 +185,10 @@ export default function Remote() {
                             styles.button_ok,
                             pressed && { backgroundColor: '#5C6378' }
                         ]}
-                        onPress={() => console.log('OK')}
+                        onPress={() => {
+                            mediumHaptic();
+                            console.log('OK');
+                        }}
                     >
                         <Text style={styles.button_ok_text}>OK</Text>
                     </Pressable>
@@ -160,7 +197,10 @@ export default function Remote() {
                             styles.button_arrows,
                             pressed && { backgroundColor: '#8D99AE' }
                         ]}
-                        onPress={() => console.log('Right')}
+                        onPress={() => {
+                            lightHaptic();
+                            console.log('Right');
+                        }}
                     >
                         <ArrowRightIcon width={32} height={32} color="#2B2D42" />
                     </Pressable>
@@ -172,7 +212,10 @@ export default function Remote() {
                             styles.button_arrows,
                             pressed && { backgroundColor: '#8D99AE' }
                         ]}
-                        onPress={() => console.log('Down')}
+                        onPress={() => {
+                            lightHaptic();
+                            console.log('Down');
+                        }}
                     >
                         <ArrowDownIcon width={32} height={32} color="#2B2D42" />
                     </Pressable>
@@ -195,7 +238,10 @@ export default function Remote() {
                             maximumTrackTintColor="#A4A5B4"
                             thumbTintColor="#2B2D42"
                             onValueChange={(value) => setVolume(value)}
-                            onSlidingComplete={(value) => console.log(value)}
+                            onSlidingComplete={(value) => {
+                                lightHaptic();
+                                console.log(value);
+                            }}
                         />
                     <Text style={styles.volume_control}>+</Text>
                 </View>
@@ -204,30 +250,42 @@ export default function Remote() {
                 <CustomButton
                     type='primary'
                     width={158}
-                    height={40}
+                    height={48}
                     fontSize={14}
                     text={"Subtitles: " + subtitleSelected} 
-                    onPress={() => setIsModalOpen(true)}
+                    onPress={() => {
+                        lightHaptic();
+                        setIsModalOpen(true);
+                    }}
                 />
                 <CustomButton
                     type='primary'
                     width={158}
-                    height={40}
+                    height={48}
                     fontSize={14}
                     text={"Audio: " + audioSelected} 
-                    onPress={() => setIsModalOpen(true)}
+                    onPress={() => {
+                        lightHaptic();
+                        setIsModalOpen(true);
+                    }}
                 />
             </View>
             <Modal
                 visible={isModalOpen}
                 transparent
                 animationType="fade"
-                onRequestClose={() => setIsModalOpen(false)}
+                onRequestClose={() => {
+                    lightHaptic();
+                    setIsModalOpen(false);
+                }}
             >
                 <View style={styles.overlay}>
                     <Pressable
                         style={StyleSheet.absoluteFill}
-                        onPress={() => setIsModalOpen(false)}
+                        onPress={() => {
+                            lightHaptic();
+                            setIsModalOpen(false);
+                        }}
                     />
                     <View style={styles.modal_container}>
                         <View style={{gap: 20}}>
@@ -235,7 +293,10 @@ export default function Remote() {
                             <View style={{gap: 10,}}>
                                 {["Off", "French", "English"].map((subtitle) => (
                                     <Pressable 
-                                        onPress={() => setSubTitles(subtitle)}
+                                        onPress={() => {
+                                            lightHaptic();
+                                            setSubTitles(subtitle);
+                                        }}
                                         style={() => [
                                             styles.modal_select,
                                             subtitleSelected === subtitle && { backgroundColor: '#5C6378'}
@@ -258,7 +319,10 @@ export default function Remote() {
                             <View style={{gap: 10}}>
                                 {["English", "French", "Spanish"].map((audio) => (
                                     <Pressable
-                                        onPress={() => setAudio(audio)}
+                                        onPress={() => {
+                                            lightHaptic();
+                                            setAudio(audio);
+                                        }}
                                         style={() => [
                                             styles.modal_select,
                                             audioSelected === audio && { backgroundColor: '#5C6378'}

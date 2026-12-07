@@ -1,4 +1,5 @@
 import { Pressable, Text, StyleSheet, ViewStyle, DimensionValue } from 'react-native';
+import * as Haptics from 'expo-haptics';
 
 type ButtonType = 'primary' | 'secondary' | 'tertiary' | 'error';
 
@@ -25,7 +26,10 @@ export default function CustomButton({
     }: CustomPressableProps) {
         return (
             <Pressable
-            onPress={onPress}
+                onPress={() => { 
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); 
+                    onPress();
+                }}
             disabled={disabled}
             style={({ pressed }) => [
                 styles.button,
@@ -49,6 +53,7 @@ const styles = StyleSheet.create({
         borderRadius: 7.5,
         alignItems: 'center',
         justifyContent: 'center',
+        minHeight: 48,
     },
 
     primary: {
