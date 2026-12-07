@@ -81,7 +81,10 @@ export default function Library() {
                     </View>
                     <Pressable
                         onPress={() => setIsModalOpen(true)}
-                        style={({ pressed }) => ({ opacity: pressed ? 0.5 : 1 })}
+                        style={({ pressed }) => [
+                            styles.icon_button,
+                            { opacity: pressed ? 0.5 : 1 },
+                        ]}
                     >
                         <ShareIcon
                             width={32}
@@ -231,7 +234,7 @@ const styles = StyleSheet.create({
         paddingVertical: 10,
     },
     filter_buttons: {
-        height: 44,
+        height: 48,
         backgroundColor: 'rgba(164, 165, 180, 0.29)',
         alignItems: 'center',
         justifyContent: 'center',
@@ -278,5 +281,11 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         gap: 10,
         alignItems: 'center',
-    }
+    },
+    icon_button: {
+        width: 48,
+        height: 48,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
 });

@@ -126,7 +126,7 @@ export default function QueueItem({
                 </View>
                 <View style={styles.icons_container}>
                     <GestureDetector gesture={panGesture}>
-                        <Pressable>
+                        <Pressable style={styles.icon_button}>
                             <MoveIcon 
                                 width={25} 
                                 height={25} 
@@ -134,7 +134,8 @@ export default function QueueItem({
                             />
                         </Pressable>
                     </GestureDetector>
-                    <Pressable 
+                    <Pressable
+                        style={styles.icon_button}
                         onPress={() => setMediaList((previous) => 
                             previous.filter((currentMedia) => !compareMedias(currentMedia, media))
                         )}
@@ -164,6 +165,12 @@ const styles = StyleSheet.create({
         gap: 10,
         alignItems: 'center',
         paddingRight: 15,
+    },
+    icon_button: {
+        width: 48,
+        height: 48,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
     card_container_left: {
         flexDirection: 'row',
