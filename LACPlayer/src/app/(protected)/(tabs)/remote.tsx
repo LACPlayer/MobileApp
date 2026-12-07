@@ -36,128 +36,130 @@ export default function Remote() {
                     {center?.name} · Connected
                 </Text>
             </View>
-            <Text style={styles.navigate_text}>
-                Navigate media center
-            </Text>
-            <View style={styles.navigation_pad}>
-                <View style={styles.navigation_row}>
-                    <View style={styles.empty_button} />
-                    <Pressable
-                        style={({ pressed }) => [
-                            styles.button_arrows,
-                            pressed && { backgroundColor: '#8D99AE' }
-                        ]}
-                        onPress={() => {
-                            lightHaptic();
-                            console.log('Up');
-                        }}
-                    >
-                        <ArrowUpIcon width={32} height={32} color="#2B2D42" />
-                    </Pressable>
-                    <View style={styles.empty_button} />
-                </View>
-                <View style={styles.navigation_row}>
-                    <Pressable
-                        style={({ pressed }) => [
-                            styles.button_arrows,
-                            pressed && { backgroundColor: '#8D99AE' }
-                        ]}
-                        onPress={() => {
-                            lightHaptic();
-                            console.log('Left');
-                        }}
-                    >
-                        <ArrowLeftIcon width={32} height={32} color="#2B2D42" />
-                    </Pressable>
-                    <Pressable
-                        style={({ pressed }) => [
-                            styles.button_ok,
-                            pressed && { backgroundColor: '#5C6378' }
-                        ]}
-                        onPress={() => {
-                            mediumHaptic();
-                            console.log('OK');
-                        }}
-                    >
-                        <Text style={styles.button_ok_text}>OK</Text>
-                    </Pressable>
-                    <Pressable
-                        style={({ pressed }) => [
-                            styles.button_arrows,
-                            pressed && { backgroundColor: '#8D99AE' }
-                        ]}
-                        onPress={() => {
-                            lightHaptic();
-                            console.log('Right');
-                        }}
-                    >
-                        <ArrowRightIcon width={32} height={32} color="#2B2D42" />
-                    </Pressable>
-                </View>
-                <View style={styles.navigation_row}>
-                    <View style={styles.empty_button} />
-                    <Pressable
-                        style={({ pressed }) => [
-                            styles.button_arrows,
-                            pressed && { backgroundColor: '#8D99AE' }
-                        ]}
-                        onPress={() => {
-                            lightHaptic();
-                            console.log('Down');
-                        }}
-                    >
-                        <ArrowDownIcon width={32} height={32} color="#2B2D42" />
-                    </Pressable>
-                    <View style={styles.empty_button} />
-                </View>
-            </View>
-            <View style={{gap: 10, marginTop: -15,}}>
-                <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '80%'}}>
-                    <Text style={styles.volume_text}>Volume</Text>
-                    <Text style={styles.volume_text}>{Math.trunc(volume)}%</Text>
-                </View>
-                <View style={styles.volume_slider}>
-                    <Text style={styles.volume_control}>-</Text>
-                    <Slider
-                            style={{ width: 190, height: 40 }}
-                            minimumValue={0}
-                            maximumValue={100}
-                            value={volume}
-                            minimumTrackTintColor="#2B2D42"
-                            maximumTrackTintColor="#A4A5B4"
-                            thumbTintColor="#2B2D42"
-                            onValueChange={(value) => setVolume(value)}
-                            onSlidingComplete={(value) => {
+            <View style={styles.controls_container}>
+                <Text style={styles.navigate_text}>
+                    Navigate media center
+                </Text>
+                <View style={styles.navigation_pad}>
+                    <View style={styles.navigation_row}>
+                        <View style={styles.empty_button} />
+                        <Pressable
+                            style={({ pressed }) => [
+                                styles.button_arrows,
+                                pressed && { backgroundColor: '#8D99AE' }
+                            ]}
+                            onPress={() => {
                                 lightHaptic();
-                                console.log(value);
+                                console.log('Up');
                             }}
-                        />
-                    <Text style={styles.volume_control}>+</Text>
+                        >
+                            <ArrowUpIcon width={32} height={32} color="#2B2D42" />
+                        </Pressable>
+                        <View style={styles.empty_button} />
+                    </View>
+                    <View style={styles.navigation_row}>
+                        <Pressable
+                            style={({ pressed }) => [
+                                styles.button_arrows,
+                                pressed && { backgroundColor: '#8D99AE' }
+                            ]}
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('Left');
+                            }}
+                        >
+                            <ArrowLeftIcon width={32} height={32} color="#2B2D42" />
+                        </Pressable>
+                        <Pressable
+                            style={({ pressed }) => [
+                                styles.button_ok,
+                                pressed && { backgroundColor: '#5C6378' }
+                            ]}
+                            onPress={() => {
+                                mediumHaptic();
+                                console.log('OK');
+                            }}
+                        >
+                            <Text style={styles.button_ok_text}>OK</Text>
+                        </Pressable>
+                        <Pressable
+                            style={({ pressed }) => [
+                                styles.button_arrows,
+                                pressed && { backgroundColor: '#8D99AE' }
+                            ]}
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('Right');
+                            }}
+                        >
+                            <ArrowRightIcon width={32} height={32} color="#2B2D42" />
+                        </Pressable>
+                    </View>
+                    <View style={styles.navigation_row}>
+                        <View style={styles.empty_button} />
+                        <Pressable
+                            style={({ pressed }) => [
+                                styles.button_arrows,
+                                pressed && { backgroundColor: '#8D99AE' }
+                            ]}
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('Down');
+                            }}
+                        >
+                            <ArrowDownIcon width={32} height={32} color="#2B2D42" />
+                        </Pressable>
+                        <View style={styles.empty_button} />
+                    </View>
                 </View>
-            </View>
-            <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '90%',}}>
-                <CustomButton
-                    type='primary'
-                    width={158}
-                    height={48}
-                    fontSize={14}
-                    text={"Subtitles: " + subtitleSelected} 
-                    onPress={() => {
-                        lightHaptic();
-                        setIsModalOpen(true);
-                    }}
-                />
-                <CustomButton
-                    type='primary'
-                    width={158}
-                    height={48}
-                    fontSize={14}
-                    text={"Audio: " + audioSelected} 
-                    onPress={() => {
-                        lightHaptic();
-                        setIsModalOpen(true);
-                    }}
-                />
+                <View style={styles.volume_container}>
+                    <View style={styles.volume_labels}>
+                        <Text style={styles.volume_text}>Volume</Text>
+                        <Text style={styles.volume_text}>{Math.trunc(volume)}%</Text>
+                    </View>
+                    <View style={styles.volume_slider}>
+                        <Text style={styles.volume_control}>-</Text>
+                        <Slider
+                                style={{ width: 190, height: 40 }}
+                                minimumValue={0}
+                                maximumValue={100}
+                                value={volume}
+                                minimumTrackTintColor="#2B2D42"
+                                maximumTrackTintColor="#A4A5B4"
+                                thumbTintColor="#2B2D42"
+                                onValueChange={(value) => setVolume(value)}
+                                onSlidingComplete={(value) => {
+                                    lightHaptic();
+                                    console.log(value);
+                                }}
+                            />
+                        <Text style={styles.volume_control}>+</Text>
+                    </View>
+                </View>
+                <View style={styles.audio_buttons}>
+                    <CustomButton
+                        type='primary'
+                        width={158}
+                        height={48}
+                        fontSize={14}
+                        text={"Subtitles: " + subtitleSelected} 
+                        onPress={() => {
+                            lightHaptic();
+                            setIsModalOpen(true);
+                        }}
+                    />
+                    <CustomButton
+                        type='primary'
+                        width={158}
+                        height={48}
+                        fontSize={14}
+                        text={"Audio: " + audioSelected} 
+                        onPress={() => {
+                            lightHaptic();
+                            setIsModalOpen(true);
+                        }}
+                    />
+                </View>
             </View>
             <Modal
                 visible={isModalOpen}
@@ -256,10 +258,7 @@ export default function Remote() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        justifyContent: 'flex-start',
-        alignItems: 'center',
         backgroundColor: '#f5f5f5',
-        gap: 20,
         padding: 30,
     },
     header: {
@@ -290,20 +289,38 @@ const styles = StyleSheet.create({
         color: '#2B2D42',
         fontWeight: '500',
     },
+    controls_container: {
+        flex: 1,
+        width: '100%',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 25,
+    },
     navigate_text: {
         fontSize: 15,
         fontFamily: 'inter',
         color: '#5C6378',
+        textAlign: 'center',
+        marginBottom: 30,
     },
     volume_text: {
         fontSize: 13,
         fontFamily: 'inter',
         color: '#5C6378',
     },
+    volume_container: {
+        width: '100%',
+        gap: 10,
+    },
+    volume_labels: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        width: '100%',
+    },
     volume_slider: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        width: '80%',
+        width: '100%',
         alignItems: 'center',
         borderRadius: 8,
         backgroundColor: 'rgba(164, 165, 180, 0.29)',
@@ -316,10 +333,12 @@ const styles = StyleSheet.create({
         fontWeight: '500',
     },
     navigation_pad: {
+        width: '100%',
         alignItems: 'center',
         gap: 5,
     },
     navigation_row: {
+        width: '100%',
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
@@ -349,6 +368,13 @@ const styles = StyleSheet.create({
         color: '#FFFFFF',
         fontSize: 16,
         fontWeight: '600',
+    },
+    audio_buttons: {
+        width: '100%',
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        gap: 10,
     },
     overlay: {
         flex: 1,
