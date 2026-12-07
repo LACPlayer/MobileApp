@@ -120,7 +120,7 @@ export default function Remote() {
                     <View style={styles.volume_slider}>
                         <Text style={styles.volume_control}>-</Text>
                         <Slider
-                                style={{ width: 190, height: 40 }}
+                                style={{ width: 190, height: 48 }}
                                 minimumValue={0}
                                 maximumValue={100}
                                 value={volume}

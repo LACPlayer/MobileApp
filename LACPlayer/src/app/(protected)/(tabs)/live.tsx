@@ -57,7 +57,10 @@ export default function Remote() {
                                 lightHaptic();
                                 console.log('-15');
                             }}
-                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+                            style={({ pressed }) => [
+                                styles.button_touch,
+                                { opacity: pressed ? 0.7 : 1 },
+                            ]}
                         >
                             {({ pressed }) => (
                                 <Text style={[
@@ -73,7 +76,10 @@ export default function Remote() {
                                 lightHaptic();
                                 console.log('<');
                             }}
-                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+                            style={({ pressed }) => [
+                                styles.button_touch,
+                                { opacity: pressed ? 0.7 : 1 },
+                            ]}
                         >
                             {({ pressed }) => (
                                 <Text style={[
@@ -106,7 +112,10 @@ export default function Remote() {
                                 lightHaptic();
                                 console.log('>');
                             }}
-                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+                            style={({ pressed }) => [
+                                styles.button_touch,
+                                { opacity: pressed ? 0.7 : 1 },
+                            ]}
                         >
                             {({ pressed }) => (
                                 <Text style={[
@@ -122,7 +131,10 @@ export default function Remote() {
                                 lightHaptic();
                                 console.log('+15');
                             }}
-                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+                            style={({ pressed }) => [
+                                styles.button_touch,
+                                { opacity: pressed ? 0.7 : 1 },
+                            ]}
                         >
                             {({ pressed }) => (
                                 <Text style={[
@@ -217,6 +229,12 @@ const styles = StyleSheet.create({
         backgroundColor: '#2B2D42',
         width: 60,
         height: 60,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    button_touch: {
+        minWidth: 48,
+        minHeight: 48,
         justifyContent: 'center',
         alignItems: 'center',
     },
