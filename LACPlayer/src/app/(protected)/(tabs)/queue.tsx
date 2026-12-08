@@ -42,6 +42,9 @@ export default function Queue() {
                         pathname: "/(protected)/text-size-selection",
                         params: { returnTo: pathname },
                     })}
+                    accessible
+                    accessibilityRole="button"
+                    accessibilityLabel="Text display settings"
                     style={({ pressed }) => [
                         styles.icon_button,
                         { opacity: pressed ? 0.5 : 1 },
@@ -75,7 +78,8 @@ export default function Queue() {
                         Your next listen, lined up.
                     </AppText>
                     <AppText style={styles.light_text}>
-                        Drag {'\u2195\uFE0E'} to reorder. Tap × to remove an item. Your queue stays in sync with Living room.
+                        Use the arrows to reorder. Tap × to remove an item.
+                        You can also drag an item to move it.
                     </AppText>
                 </View>
             </ScrollView>

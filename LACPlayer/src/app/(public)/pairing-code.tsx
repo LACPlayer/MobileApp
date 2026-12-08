@@ -45,6 +45,10 @@ export default function Pairing_Code() {
             <View style={styles.text_container}>
                 <Pressable 
                     onPress={() => router.back()}
+                    accessible
+                    accessibilityRole="button"
+                    accessibilityLabel="Back to media centers"
+                    accessibilityHint="Returns to the media center list"
                     style={{
                         minWidth: 48,
                         minHeight: 48,
@@ -83,7 +87,7 @@ export default function Pairing_Code() {
                         text='Cancel' 
                         onPress={() => setShowScanner(false)}
                         width={322}
-                        type='tertiary'
+                        type='darkBlue'
                         style={{marginVertical: 20}}
                     />
                 </>
@@ -110,6 +114,8 @@ export default function Pairing_Code() {
                     onChangeText={setCode}
                     placeholder='000 000'
                     width={322}
+                    accessibilityLabel="6-digit pairing code"
+                    accessibilityHint="Enter the six-digit code displayed on your TV"
                 />
                 <CustomButton 
                     text='Pair media center' 

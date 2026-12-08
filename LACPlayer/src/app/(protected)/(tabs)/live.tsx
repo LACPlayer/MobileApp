@@ -35,6 +35,9 @@ export default function Live() {
                                 pathname: "/(protected)/text-size-selection",
                                 params: { returnTo: pathname },
                             })}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Text display settings"
                             style={({ pressed }) => [
                                 styles.icon_button,
                                 { opacity: pressed ? 0.5 : 1 },
@@ -56,6 +59,7 @@ export default function Live() {
                             value={progress}
                             onValueChange={setProgress}
                             bckColor='#7486A8'
+                            label='Listening progression'
                         />
                         <View style={{flexDirection: 'row', justifyContent: 'space-between',}}>
                             <AppText>2:14 + {progress}</AppText>
@@ -68,6 +72,9 @@ export default function Live() {
                                 lightHaptic();
                                 console.log('-15');
                             }}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Backwards 15 secondes"
                             style={({ pressed }) => [
                                 styles.button_touch,
                                 { opacity: pressed ? 0.7 : 1 },
@@ -87,6 +94,9 @@ export default function Live() {
                                 lightHaptic();
                                 console.log('<');
                             }}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Previous media"
                             style={({ pressed }) => [
                                 styles.button_touch,
                                 { opacity: pressed ? 0.7 : 1 },
@@ -106,6 +116,9 @@ export default function Live() {
                                 lightHaptic();
                                 setPlay(!play)
                             }}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel={play ? "Play" : "Pause"}
                             style={({ pressed }) => [
                                 styles.button_pause,
                                 pressed && { backgroundColor: '#8D99AE' }
@@ -123,6 +136,9 @@ export default function Live() {
                                 lightHaptic();
                                 console.log('>');
                             }}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Next media"
                             style={({ pressed }) => [
                                 styles.button_touch,
                                 { opacity: pressed ? 0.7 : 1 },
@@ -142,6 +158,9 @@ export default function Live() {
                                 lightHaptic();
                                 console.log('+15');
                             }}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Forward de 15 secondes"
                             style={({ pressed }) => [
                                 styles.button_touch,
                                 { opacity: pressed ? 0.7 : 1 },

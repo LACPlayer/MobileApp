@@ -44,6 +44,8 @@ export default function TrackCard({
                         iconWidth={20}
                         onPress={() => console.log("Resume album ")}
                         type='secondary'
+                        accessibilityLabel={`Play ${text}`}
+                        accessibilityHint="Start this track"
                     />
                     <CustomButtonIcon
                         width={50}
@@ -54,6 +56,8 @@ export default function TrackCard({
                         iconWidth={20}
                         onPress={onAddToQueue}
                         type='tertiary'
+                        accessibilityLabel={`Add ${text} to queue`}
+                        accessibilityHint="Add this track to queue"
                     />
                 </View>
             </View>

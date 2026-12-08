@@ -85,6 +85,9 @@ export default function Library() {
                     <View style={{flexDirection: 'row'}}>
                         <Pressable
                             onPress={() => setIsModalOpen(true)}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Share media"
                             style={({ pressed }) => [
                                 styles.icon_button,
                                 { opacity: pressed ? 0.5 : 1 },
@@ -101,6 +104,9 @@ export default function Library() {
                                 pathname: "/(protected)/text-size-selection",
                                 params: { returnTo: pathname },
                             })}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Text display settings"
                             style={({ pressed }) => [
                                 styles.icon_button,
                                 { opacity: pressed ? 0.5 : 1 },
@@ -129,6 +135,12 @@ export default function Library() {
                                 filterValue === option && {backgroundColor: '#2B2D42'}
                             ]}
                             onPress={() => handleFilterSelection(option)}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityState={{
+                                selected: filterValue === option,
+                            }}
+                            accessibilityLabel={option}
                             key={option}
                         >
                             <AppText 
@@ -169,6 +181,7 @@ export default function Library() {
                 <View style={styles.overlay}>
                     <Pressable
                         style={StyleSheet.absoluteFill}
+                        accessible={false}
                         onPress={() => setIsModalOpen(false)}
                     />
                     <View style={styles.modal_container}>
@@ -194,6 +207,8 @@ export default function Library() {
                                 onChangeText={setVideoLink}
                                 value={videoLink}
                                 text="Past link: "
+                                accessibilityLabel="Lien de la vidéo"
+                                accessibilityHint="Saisissez ou collez le lien de la vidéo à envoyer au centre multimédia"
                             />
                             <CustomButton
                                 text='Send link to center'

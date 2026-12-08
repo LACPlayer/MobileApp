@@ -8,6 +8,7 @@ interface AccessibleSliderProps {
     onValueChange: (value: number) => void;
     style?: ViewStyle;
     bckColor?: string;
+    label?: string;
 }
 
 export default function CustomSlider({
@@ -17,6 +18,7 @@ export default function CustomSlider({
     onValueChange,
     style,
     bckColor,
+    label = "Listening progression",
 }: AccessibleSliderProps) {
     const [sliderWidth, setSliderWidth] = useState(0);
     const [sliderX, setSliderX] = useState(0);
@@ -45,7 +47,7 @@ export default function CustomSlider({
             style={[styles.container, style]}
             accessible
             accessibilityRole="adjustable"
-            accessibilityLabel="Progression de lecture"
+            accessibilityLabel={label}
             accessibilityValue={{
                 min: minimumValue,
                 max: maximumValue,

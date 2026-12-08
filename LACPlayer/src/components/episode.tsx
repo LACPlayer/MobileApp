@@ -61,6 +61,8 @@ export default function EpisodeCard({
                         iconWidth={20}
                         onPress={() => console.log("Resume ")}
                         type='secondary'
+                        accessibilityLabel={`Play ${text}`}
+                        accessibilityHint="Play this episode"
                     />
                     <CustomButtonIcon
                         width={50}
@@ -71,6 +73,8 @@ export default function EpisodeCard({
                         iconWidth={20}
                         onPress={onAddToQueue}
                         type='tertiary'
+                        accessibilityLabel={`Add ${text} to queue`}
+                        accessibilityHint="Add this episode to queue"
                     />
                 </View>
             </View>

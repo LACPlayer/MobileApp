@@ -62,6 +62,10 @@ export default function SerieDetails({
                             minHeight: 48,
                             justifyContent: 'center',
                         }}
+                        accessible
+                        accessibilityRole="button"
+                        accessibilityLabel="Back to library"
+                        accessibilityHint="Returns to the media library"
                     >
                         <AppText style={styles.back_button_text}>
                             ‹  Library
@@ -127,6 +131,7 @@ export default function SerieDetails({
             >
                 <View style={styles.overlay}>
                     <Pressable
+                        accessible={false}
                         style={StyleSheet.absoluteFill}
                         onPress={() => setIsModalOpen(false)}
                     />
@@ -149,6 +154,12 @@ export default function SerieDetails({
                                 <Pressable
                                     key={season.seasonNumber}
                                     onPress={() => setSeasonSelected(season.seasonNumber)}
+                                    accessible
+                                    accessibilityRole="button"
+                                    accessibilityLabel={`Season ${season.seasonNumber}`}
+                                    accessibilityState={{
+                                        selected: seasonSelected === season.seasonNumber,
+                                    }}
                                     style={() => [
                                         styles.modal_select,
                                         seasonSelected === season.seasonNumber && { backgroundColor: '#5C6378'}

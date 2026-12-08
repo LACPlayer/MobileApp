@@ -53,6 +53,10 @@ export default function PodcastDetails({
                 <View style={styles.text_container}>
                     <Pressable 
                         onPress={() => router.push("/library")}
+                        accessible
+                        accessibilityRole="button"
+                        accessibilityLabel="Back to library"
+                        accessibilityHint="Returns to the media library"
                         style={{
                             minWidth: 48,
                             minHeight: 48,

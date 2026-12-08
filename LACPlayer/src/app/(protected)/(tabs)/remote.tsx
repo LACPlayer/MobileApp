@@ -47,6 +47,9 @@ export default function Remote() {
                             pathname: "/(protected)/text-size-selection",
                             params: { returnTo: pathname },
                         })}
+                        accessible
+                        accessibilityRole="button"
+                        accessibilityLabel="Text display settings"
                         style={({ pressed }) => [
                             styles.icon_button,
                             { opacity: pressed ? 0.5 : 1 },
@@ -68,6 +71,9 @@ export default function Remote() {
                                 styles.button_arrows,
                                 pressed && { backgroundColor: '#8D99AE' }
                             ]}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Navigate up"
                             onPress={() => {
                                 lightHaptic();
                                 console.log('Up');
@@ -83,6 +89,9 @@ export default function Remote() {
                                 styles.button_arrows,
                                 pressed && { backgroundColor: '#8D99AE' }
                             ]}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Navigate left"
                             onPress={() => {
                                 lightHaptic();
                                 console.log('Left');
@@ -95,6 +104,9 @@ export default function Remote() {
                                 styles.button_ok,
                                 pressed && { backgroundColor: '#5C6378' }
                             ]}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Validate"
                             onPress={() => {
                                 mediumHaptic();
                                 console.log('OK');
@@ -107,6 +119,9 @@ export default function Remote() {
                                 styles.button_arrows,
                                 pressed && { backgroundColor: '#8D99AE' }
                             ]}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Navigate right"
                             onPress={() => {
                                 lightHaptic();
                                 console.log('Right');
@@ -122,6 +137,9 @@ export default function Remote() {
                                 styles.button_arrows,
                                 pressed && { backgroundColor: '#8D99AE' }
                             ]}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Navigate down"
                             onPress={() => {
                                 lightHaptic();
                                 console.log('Down');
@@ -144,6 +162,7 @@ export default function Remote() {
                             onValueChange={setVolume}
                             style={{ flex: 1 }}
                             bckColor='#DCE5F2'
+                            label='Volume'
                         />
                         <AppText style={styles.volume_control}>+</AppText>
                     </View>
@@ -184,6 +203,7 @@ export default function Remote() {
             >
                 <View style={styles.overlay}>
                     <Pressable
+                        accessible={false}
                         style={StyleSheet.absoluteFill}
                         onPress={() => {
                             lightHaptic();
@@ -216,6 +236,10 @@ export default function Remote() {
                                                 lightHaptic();
                                                 setSubTitles(subtitle);
                                             }}
+                                            accessibilityRole="button"
+                                            accessibilityState={{
+                                                selected: subtitleSelected === subtitle,
+                                            }}
                                             style={() => [
                                                 styles.modal_select,
                                                 subtitleSelected === subtitle && { backgroundColor: '#5C6378'}
@@ -241,6 +265,10 @@ export default function Remote() {
                                             onPress={() => {
                                                 lightHaptic();
                                                 setAudio(audio);
+                                            }}
+                                            accessibilityRole="button"
+                                            accessibilityState={{
+                                                selected: audioSelected === audio,
                                             }}
                                             style={() => [
                                                 styles.modal_select,
@@ -410,7 +438,7 @@ const styles = StyleSheet.create({
     },
     modal_select: {
         width: 80,
-        height: 40,
+        minHeight: 48,
         borderRadius: 8,
         justifyContent: 'center',
     },

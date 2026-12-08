@@ -101,9 +101,13 @@ export default function Pairing() {
                                 ]}
                                 key={center.name}
                                 onPress={() => handleSelectedDevice(center)}
+                                accessible
+                                accessibilityRole="button"
+                                accessibilityLabel={`${center.name}, ${center.ip}`}
+                                accessibilityHint="Connect the app to this media center"
                             >
                                 <View style={styles.center_card_left}>
-                                    <SerieIcon width={28} height={28} color={'#FFFFFF'} />
+                                    <SerieIcon width={28} height={28} color={'#FFFFFF'} accessible={false} />
 
                                     <View style={styles.center_card_text}>
                                         <AppText style={styles.center_card_title}>
@@ -115,7 +119,7 @@ export default function Pairing() {
                                     </View>
                                 </View>
 
-                                <ArrowRightIcon width={28} height={28} color={'#FFFFFF'} />
+                                <ArrowRightIcon width={28} height={28} color={'#FFFFFF'} accessible={false} />
                             </Pressable>
                         ))
                     ) : (
@@ -138,7 +142,11 @@ export default function Pairing() {
 
                 <View style={styles.button_container}>
                     {isSearching ? (
-                        <ActivityIndicator size="large" />
+                        <ActivityIndicator
+                            size="large"
+                            accessible
+                            accessibilityLabel="Searching for media centers"
+                        />
                     ) : (
                         <CustomButton
                             text='Search again'

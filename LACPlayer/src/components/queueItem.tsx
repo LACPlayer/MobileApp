@@ -143,6 +143,10 @@ export default function QueueItem({
                         <Pressable
                             style={styles.icon_button}
                             onPress={handleMoveUp}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Move up"
+                            accessibilityHint="Move media one position up"
                         >
                             <ArrowQueueUp 
                                 width={25} 
@@ -153,6 +157,10 @@ export default function QueueItem({
                         <Pressable
                             style={styles.icon_button}
                             onPress={handleMoveDown}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Move down"
+                            accessibilityHint="Move media one position down"
                         >
                             <ArrowQueueDown 
                                 width={25} 
@@ -165,6 +173,10 @@ export default function QueueItem({
                             onPress={() => setMediaList((previous) => 
                                 previous.filter((currentMedia) => !compareMedias(currentMedia, media))
                             )}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel={`Remove ${media.title} from queue`}
+                            accessibilityHint="Remove this media from the queue"
                         >
                             <CancelIcon 
                                 width={25} 

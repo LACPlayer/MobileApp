@@ -9,6 +9,8 @@ interface CustomInputTextProps {
     width?: DimensionValue;
     style?: ViewStyle;
     value: string;
+    accessibilityLabel?: string;
+    accessibilityHint?: string;
 }
 
 export default function CustomInputText({
@@ -19,6 +21,8 @@ export default function CustomInputText({
     width = '100%',
     style,
     value,
+    accessibilityLabel,
+    accessibilityHint,
     }: CustomInputTextProps) {
         return (
             <View style={[styles.input_text, { width }]}>
@@ -33,6 +37,8 @@ export default function CustomInputText({
                     placeholderTextColor="#757E93"
                     keyboardType='default'
                     selectionColor="#2B2D42"
+                    accessibilityLabel={accessibilityLabel || text || placeholder}
+                    accessibilityHint={accessibilityHint}
                 />
             </View>
     );

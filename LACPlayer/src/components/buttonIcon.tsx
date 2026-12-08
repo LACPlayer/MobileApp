@@ -16,6 +16,8 @@ interface CustomPressableIconProps {
     iconColor: string;
     isAddQueueIcon?: boolean;
     isPlayIcon?: boolean;
+    accessibilityLabel: string;
+    accessibilityHint?: string;
 }
 
 export default function CustomButtonIcon({
@@ -30,6 +32,8 @@ export default function CustomButtonIcon({
     iconColor,
     isPlayIcon = false,
     isAddQueueIcon = false,
+    accessibilityLabel,
+    accessibilityHint,
     }: CustomPressableIconProps) {
         return (
             <Pressable
@@ -44,6 +48,11 @@ export default function CustomButtonIcon({
                 disabled && styles.disabled,
                 style,
             ]}
+            accessible
+            accessibilityRole="button"
+            accessibilityLabel={accessibilityLabel}
+            accessibilityHint={accessibilityHint}
+            accessibilityState={{ disabled }}
             >
             {isPlayIcon && (
                 <PlayIcon width={iconWidth} height={iconHeight} color={iconColor}/>

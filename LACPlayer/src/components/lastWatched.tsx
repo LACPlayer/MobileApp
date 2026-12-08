@@ -37,7 +37,18 @@ export default function LastWatched({
                             ? `${Math.round(progressTime / 60)} / ${totalTime}min`
                             : `${totalTime}min · Finished`}
                     </AppText>
-                    <View style={styles.progressBar}>
+                    <View
+                        style={styles.progressBar}
+                        accessible
+                        accessibilityRole="progressbar"
+                        accessibilityLabel="Listening progression"
+                        accessibilityValue={{
+                            min: 0,
+                            max: 100,
+                            now: Math.round(percentage),
+                            text: `${Math.round(percentage)} %`,
+                        }}
+                    >
                         <View style={[
                             styles.progressBar_pourcentage,
                             { width: `${percentage}%` },

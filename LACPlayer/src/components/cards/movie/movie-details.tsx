@@ -56,6 +56,10 @@ export default function MovieDetails({
                             minHeight: 48,
                             justifyContent: 'center',
                         }}
+                        accessible
+                        accessibilityRole="button"
+                        accessibilityLabel="Back to library"
+                        accessibilityHint="Returns to the media library"
                     >
                         <AppText style={styles.back_button_text}>
                             ‹  Library

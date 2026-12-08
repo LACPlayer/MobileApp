@@ -31,16 +31,19 @@ export default function CustomButton({
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); 
                     onPress();
                 }}
-            disabled={disabled}
-            style={({ pressed }) => [
-                styles.button,
-                styles[type],
-                { width },
-                { minHeight: height },
-                pressed && styles.pressed,
-                disabled && styles.disabled,
-                style,
-            ]}
+                disabled={disabled}
+                style={({ pressed }) => [
+                    styles.button,
+                    styles[type],
+                    { width },
+                    { minHeight: height },
+                    pressed && styles.pressed,
+                    disabled && styles.disabled,
+                    style,
+                ]}
+                accessible
+                accessibilityRole="button"
+                accessibilityState={{ disabled }}
             >
             <AppText style={[styles.text, styles[`${type}Text`], {fontSize}]}>
                 {text}
