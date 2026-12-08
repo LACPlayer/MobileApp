@@ -6,9 +6,9 @@ import { router, usePathname } from 'expo-router';
 import PauseIcon from "@/assets/images/pauseIcon.svg";
 import PlayIcon from "@/assets/images/playIcon.svg";
 import SettingsIcon from "@/assets/images/settingsIcon.svg";
-import Slider from '@react-native-community/slider';
 import * as Haptics from 'expo-haptics';
 import AppText from '@/components/AppText';
+import CustomSlider from '@/components/slider';
 
 export default function Live() {
     const [play, setPlay] = useState(false);
@@ -51,20 +51,10 @@ export default function Live() {
                         style={styles.image}
                         resizeMode="cover"
                     />
-                    <View>
-                        <Slider
-                            style={{ width: '100%', height: 40 }}
-                            minimumValue={0}
-                            maximumValue={100}
+                    <View style={{gap: 15, marginTop: 10,}}>
+                        <CustomSlider
                             value={progress}
-                            minimumTrackTintColor="#2B2D42"
-                            maximumTrackTintColor="#A4A5B4"
-                            thumbTintColor="#2B2D42"
-                            onValueChange={(value) => setProgress(value)}
-                            onSlidingComplete={(value) => {
-                                lightHaptic()
-                                console.log(value);
-                            }}
+                            onValueChange={setProgress}
                         />
                         <View style={{flexDirection: 'row', justifyContent: 'space-between',}}>
                             <AppText>2:14 + {progress}</AppText>

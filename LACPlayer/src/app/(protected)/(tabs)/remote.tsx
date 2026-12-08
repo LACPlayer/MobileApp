@@ -4,7 +4,6 @@ import CustomButton from '@/components/button';
 import { useState } from 'react';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
 import { router, usePathname } from 'expo-router';
-import Slider from '@react-native-community/slider';
 import ArrowUpIcon from "@/assets/images/arrowUpIcon.svg";
 import ArrowDownIcon from "@/assets/images/arrowDownIcon.svg";
 import ArrowLeftIcon from "@/assets/images/arrowLeftIcon.svg";
@@ -13,6 +12,7 @@ import CancelIcon from "@/assets/images/cancelIcon.svg";
 import SettingsIcon from "@/assets/images/settingsIcon.svg";
 import * as Haptics from 'expo-haptics';
 import AppText from '@/components/AppText';
+import CustomSlider from '@/components/slider';
 
 export default function Remote() {
     const [subtitleSelected, setSubTitles] = useState("Off");
@@ -139,20 +139,11 @@ export default function Remote() {
                     </View>
                     <View style={styles.volume_slider}>
                         <AppText style={styles.volume_control}>-</AppText>
-                        <Slider
-                                style={{ width: 190, height: 48 }}
-                                minimumValue={0}
-                                maximumValue={100}
-                                value={volume}
-                                minimumTrackTintColor="#2B2D42"
-                                maximumTrackTintColor="#A4A5B4"
-                                thumbTintColor="#2B2D42"
-                                onValueChange={(value) => setVolume(value)}
-                                onSlidingComplete={(value) => {
-                                    lightHaptic();
-                                    console.log(value);
-                                }}
-                            />
+                        <CustomSlider
+                            value={volume}
+                            onValueChange={setVolume}
+                            style={{ flex: 1 }}
+                        />
                         <AppText style={styles.volume_control}>+</AppText>
                     </View>
                 </View>
@@ -339,12 +330,13 @@ const styles = StyleSheet.create({
     },
     volume_slider: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
-        width: '100%',
         alignItems: 'center',
+        width: '100%',
+        gap: 20,
         borderRadius: 8,
         backgroundColor: 'rgba(164, 165, 180, 0.29)',
         paddingHorizontal: 20,
+        height: 48,
     },
     volume_control: {
         fontSize: 20,
