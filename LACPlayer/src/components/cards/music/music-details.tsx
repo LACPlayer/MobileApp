@@ -101,7 +101,7 @@ export default function MusicDetails({
                         />
                     </View>
                     <View style={styles.season_picker}>
-                        <AppText style={styles.episodes}>Episodes</AppText>
+                        <AppText style={styles.episodes}>Tracks</AppText>
                     </View>
                     <View style={{gap: 20,}}>
                         {media.tracks.map((track, index) => (
@@ -174,16 +174,5 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-    },
-    picker: {
-        height: 50,
-        width: '100%',
-    },
-    overlay: {
-        flex: 1,
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 15,
     },
 });
