@@ -90,13 +90,13 @@ export default function MusicDetails({
                             text='Play album'
                             onPress={() => console.log("Play album")}
                             fontSize={16}
-                            width={'45%'}
+                            width={'40%'}
                         />
                         <CustomButton
                             text='+ Queue album'
                             onPress={() => handleAddAlbumToQueue(media.tracks, media.title)}
                             fontSize={16}
-                            width={'45%'}
+                            width={'55%'}
                             type='tertiary'
                         />
                     </View>

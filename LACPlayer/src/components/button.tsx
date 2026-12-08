@@ -36,7 +36,7 @@ export default function CustomButton({
                 styles.button,
                 styles[type],
                 { width },
-                { height },
+                { minHeight: height },
                 pressed && styles.pressed,
                 disabled && styles.disabled,
                 style,
@@ -55,6 +55,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         minHeight: 48,
+        paddingVertical: 8,
+        paddingHorizontal: 10,
     },
 
     primary: {
