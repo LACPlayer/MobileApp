@@ -6,6 +6,7 @@ import Animated, { useSharedValue, useAnimatedStyle } from 'react-native-reanima
 import CancelIcon from "@/assets/images/cancelIcon.svg";
 import MoveIcon from "@/assets/images/moveIcon.svg";
 import { MediaQueue } from '@/contexts/queueContext';
+import AppText from './AppText';
 
 interface QueueItemProps {
     media: MediaQueue;
@@ -106,22 +107,22 @@ export default function QueueItem({
                         resizeMode="cover"
                     />
                     <View style={styles.card_text_container}>
-                        <Text 
+                        <AppText 
                             style={[
                                 styles.card_title,
                                 index === 0 && {color: '#FFFFFF'},
                             ]}
                         >
                             {media.title}
-                        </Text>
-                        <Text 
+                        </AppText>
+                        <AppText 
                             style={[
                                 styles.card_time,
                                 index === 0 && {color: '#FFFFFF'},
                             ]}
                         >
                             {media.durationSeconds !== undefined ? formatDuration(media.durationSeconds) : ''}
-                        </Text>
+                        </AppText>
                     </View>
                 </View>
                 <View style={styles.icons_container}>

@@ -1,5 +1,6 @@
 import { Text, StyleSheet, ViewStyle, DimensionValue, View } from 'react-native';
 import CustomButton from './button';
+import AppText from './AppText';
 
 interface CustomLastwatchedProps {
     text: string;
@@ -25,17 +26,17 @@ export default function LastWatched({
         return (
             <View style={[styles.container, { width }]}>
                 <View style={styles.content}>
-                    {!isMovie && <Text style={styles.text}>
+                    {!isMovie && <AppText style={styles.text}>
                         Last watched
-                    </Text>}
-                    <Text style={styles.title}>
+                    </AppText>}
+                    <AppText style={styles.title}>
                         {text}
-                    </Text>
-                    <Text style={styles.text}>
+                    </AppText>
+                    <AppText style={styles.text}>
                         {percentage !== 100
                             ? `${Math.round(progressTime / 60)} / ${totalTime}min`
                             : `${totalTime}min · Finished`}
-                    </Text>
+                    </AppText>
                     <View style={styles.progressBar}>
                         <View style={[
                             styles.progressBar_pourcentage,

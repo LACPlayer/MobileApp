@@ -2,16 +2,17 @@ import { View, Text, StyleSheet, ScrollView, Pressable, Modal } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
-import { router } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import { Media } from '@/types/media';
-import MediaDetails from '@/components/cards/media-details';
 import MediaCard from '@/components/cards/media-card';
 import libraryData from '@/assets/data/library-mock.json';
 import CustomInputText from '@/components/inputText';
 import ShareIcon from '@/assets/images/shareIcon.svg';
 import CancelIcon from "@/assets/images/cancelIcon.svg";
+import SettingsIcon from "@/assets/images/settingsIcon.svg";
 import CustomButton from '@/components/button';
 import * as DocumentPicker from 'expo-document-picker';
+import AppText from '@/components/AppText';
 
 export default function Library() {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -26,6 +27,7 @@ export default function Library() {
     ]);
     const { center } = useMediaCenter();
     const filterOptions = ["Music", "Movies", "Series", "Podcasts"];
+    const pathname = usePathname();
 
     function handleFilterSelection(option: string) {
         const newFilter = filterValue === option ? null : option;
@@ -73,26 +75,44 @@ export default function Library() {
             <View style={styles.header}>
                 <View style={{flexDirection: 'row', justifyContent: 'space-between',}}>
                     <View>
-                        <Text style={styles.title}>
+                        <AppText style={styles.title}>
                             Library
-                        </Text>
-                        <Text style={styles.light_text}>
+                        </AppText>
+                        <AppText style={styles.light_text}>
                             {center?.name} · Connected
-                        </Text>
+                        </AppText>
                     </View>
-                    <Pressable
-                        onPress={() => setIsModalOpen(true)}
-                        style={({ pressed }) => [
-                            styles.icon_button,
-                            { opacity: pressed ? 0.5 : 1 },
-                        ]}
-                    >
-                        <ShareIcon
-                            width={32}
-                            height={32}
-                            color={'#2B2D42'}
-                        />
-                    </Pressable>
+                    <View style={{flexDirection: 'row'}}>
+                        <Pressable
+                            onPress={() => setIsModalOpen(true)}
+                            style={({ pressed }) => [
+                                styles.icon_button,
+                                { opacity: pressed ? 0.5 : 1 },
+                            ]}
+                        >
+                            <ShareIcon
+                                width={32}
+                                height={32}
+                                color={'#2B2D42'}
+                            />
+                        </Pressable>
+                        <Pressable
+                            onPress={() => router.push({
+                                pathname: "/(protected)/text-size-selection",
+                                params: { returnTo: pathname },
+                            })}
+                            style={({ pressed }) => [
+                                styles.icon_button,
+                                { opacity: pressed ? 0.5 : 1 },
+                            ]}
+                        >
+                            <SettingsIcon
+                                width={32}
+                                height={32}
+                                color={'#2B2D42'}
+                            />
+                        </Pressable>
+                    </View>
                 </View>
                 <CustomInputText 
                     isText={false} 
@@ -111,14 +131,14 @@ export default function Library() {
                             onPress={() => handleFilterSelection(option)}
                             key={option}
                         >
-                            <Text 
+                            <AppText 
                                 style={[
                                     styles.filter_text,
                                     filterValue === option && {color: '#FFFFFF'}
                                 ]}
                             >
                                 {option}
-                            </Text>
+                            </AppText>
                         </Pressable>
                     ))}
                 </View>
@@ -165,9 +185,9 @@ export default function Library() {
                             </Pressable>
                         </View>
                         <View style={{gap: 20}}>
-                            <Text style={[styles.title, {textAlign: 'center',}]}>
+                            <AppText style={[styles.title, {textAlign: 'center',}]}>
                                 Past link to video or choose music from device
-                            </Text>
+                            </AppText>
                             <CustomInputText
                                 isText={true} 
                                 placeholder='Past link to video...'
@@ -184,7 +204,7 @@ export default function Library() {
                             />
                             <View style={styles.modal_or}>
                                 <View style={styles.modal_line}/>
-                                <Text style={[styles.light_text, {textAlign: 'center',}]}>Or</Text>
+                                <AppText style={[styles.light_text, {textAlign: 'center',}]}>Or</AppText>
                                 <View style={styles.modal_line}/>
                             </View>
                             <CustomButton

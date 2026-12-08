@@ -13,6 +13,7 @@ import { useQueueContext } from '@/hooks/useQueue';
 import CustomButton from '@/components/button';
 import TrackCard from '@/components/track';
 import Toast from 'react-native-toast-message';
+import AppText from '@/components/AppText';
 
 type Props = {
     media: Music | null;
@@ -63,9 +64,9 @@ export default function MusicDetails({
                             justifyContent: 'center',
                         }}
                     >
-                        <Text style={styles.back_button_text}>
+                        <AppText style={styles.back_button_text}>
                             ‹  Library
-                        </Text>
+                        </AppText>
                     </Pressable>
                 </View>
                 <ScrollView
@@ -80,8 +81,8 @@ export default function MusicDetails({
                             resizeMode="cover"
                         />
                         <View style={{ flex: 1, minWidth: 0, gap: 10 }}>
-                            <Text style={styles.title}>{media.title}</Text>
-                            <Text style={styles.details}>Album · {media.artist} · {media.year} · {media.tracks.length} tracks</Text>
+                            <AppText style={styles.title}>{media.title}</AppText>
+                            <AppText style={styles.details}>Album · {media.artist} · {media.year} · {media.tracks.length} tracks</AppText>
                         </View>
                     </View>
                     <View style={{flexDirection: 'row', justifyContent: 'space-between', gap: 10,}}>
@@ -100,7 +101,7 @@ export default function MusicDetails({
                         />
                     </View>
                     <View style={styles.season_picker}>
-                        <Text style={styles.episodes}>Episodes</Text>
+                        <AppText style={styles.episodes}>Episodes</AppText>
                     </View>
                     <View style={{gap: 20,}}>
                         {media.tracks.map((track, index) => (

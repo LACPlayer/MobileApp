@@ -17,6 +17,7 @@ import CustomButton from '@/components/button';
 import EpisodeCard from '@/components/episode';
 import Toast from 'react-native-toast-message';
 import CancelIcon from "@/assets/images/cancelIcon.svg";
+import AppText from '@/components/AppText';
 
 type Props = {
     media: Serie | null;
@@ -62,9 +63,9 @@ export default function SerieDetails({
                             justifyContent: 'center',
                         }}
                     >
-                        <Text style={styles.back_button_text}>
+                        <AppText style={styles.back_button_text}>
                             ‹  Library
-                        </Text>
+                        </AppText>
                     </Pressable>
                 </View>
                 <ScrollView
@@ -79,11 +80,11 @@ export default function SerieDetails({
                             resizeMode="cover"
                         />
                         <View style={{ flex: 1, minWidth: 0, gap: 10 }}>
-                            <Text style={styles.title}>{media.title}</Text>
-                            <Text style={styles.details}>Series · {media.year} · {media.genres?.join(" · ")}</Text>
+                            <AppText style={styles.title}>{media.title}</AppText>
+                            <AppText style={styles.details}>Series · {media.year} · {media.genres?.join(" · ")}</AppText>
                         </View>
                     </View>
-                    <Text style={styles.summary}>{media.summary}</Text>
+                    <AppText style={styles.summary}>{media.summary}</AppText>
                     <LastWatched
                         text='S1 · Ep. 2 · Les traces'
                         progressTime={520}
@@ -92,7 +93,7 @@ export default function SerieDetails({
                         isMovie={false}
                     />
                     <View style={styles.season_picker}>
-                        <Text style={styles.episodes}>Episodes</Text>
+                        <AppText style={styles.episodes}>Episodes</AppText>
                         <CustomButton
                             type='primary'
                             width={'40%'}
@@ -143,7 +144,7 @@ export default function SerieDetails({
                             </Pressable>
                         </View>
                         <View style={{gap: 10, alignItems: 'center',}}>
-                            <Text style={styles.title}>Seasons</Text>
+                            <AppText style={styles.title}>Seasons</AppText>
                             {media.seasons?.map((season) => (
                                 <Pressable
                                     key={season.seasonNumber}
@@ -153,14 +154,14 @@ export default function SerieDetails({
                                         seasonSelected === season.seasonNumber && { backgroundColor: '#5C6378'}
                                     ]}
                                 >
-                                    <Text 
+                                    <AppText 
                                         style={[
                                             styles.modal_text,
                                             seasonSelected === season.seasonNumber && { color: '#f3f3f3'}
                                         ]}
                                     >
                                         Season {season.seasonNumber}
-                                    </Text>
+                                    </AppText>
                                 </Pressable>
                             ))}
                         </View>

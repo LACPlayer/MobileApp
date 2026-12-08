@@ -1,5 +1,6 @@
 import { Pressable, Text, StyleSheet, ViewStyle, DimensionValue } from 'react-native';
 import * as Haptics from 'expo-haptics';
+import AppText from './AppText';
 
 type ButtonType = 'primary' | 'secondary' | 'tertiary' | 'error';
 
@@ -41,9 +42,9 @@ export default function CustomButton({
                 style,
             ]}
             >
-            <Text style={[styles.text, styles[`${type}Text`], {fontSize}]}>
+            <AppText style={[styles.text, styles[`${type}Text`], {fontSize}]}>
                 {text}
-            </Text>
+            </AppText>
             </Pressable>
     );
 }

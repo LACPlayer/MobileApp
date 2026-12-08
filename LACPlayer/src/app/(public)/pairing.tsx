@@ -7,6 +7,7 @@ import SerieIcon from "@/assets/images/serieIcon.svg";
 import ArrowRightIcon from "@/assets/images/arrowRightIcon.svg";
 import CustomButton from '@/components/button';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
+import AppText from '@/components/AppText';
 
 export default function Pairing() {
     const [devices, setDevices] = useState<MediaCenter[]>([]);
@@ -68,15 +69,15 @@ export default function Pairing() {
     return (
         <View style={styles.container}>
             <View style={styles.text_container}>
-                <Text style={styles.title}>
+                <AppText style={styles.title}>
                     Connect your media center
-                </Text>
-                <Text style={[styles.sub_text, { marginTop: -10 }]}>
+                </AppText>
+                <AppText style={[styles.sub_text, { marginTop: -10 }]}>
                     Keep both devices on the same Wi-Fi
-                </Text>
-                <Text style={styles.sub_text_second}>
+                </AppText>
+                <AppText style={styles.sub_text_second}>
                     Available media centers:
-                </Text>
+                </AppText>
                 {tempCenters.length > 0 ? (
                     tempCenters.map((center) => (
                         <Pressable 
@@ -90,27 +91,27 @@ export default function Pairing() {
                             <View style={styles.center_card_left}>
                                 <SerieIcon width={28} height={28} color={'#000000'} />
                                 <View style={styles.center_card_text}>
-                                    <Text style={styles.center_card_title}>{center.name}</Text>
-                                    <Text style={styles.center_card_address}>{center.ip}</Text>
+                                    <AppText style={styles.center_card_title}>{center.name}</AppText>
+                                    <AppText style={styles.center_card_address}>{center.ip}</AppText>
                                 </View>
                             </View>
                             <ArrowRightIcon width={28} height={28} />
                         </Pressable>
                     ))
                 ) : (
-                    <Text style={styles.text_not_found}>
+                    <AppText style={styles.text_not_found}>
                         No media centers found
-                    </Text>
+                    </AppText>
                 )}
                 {tempCenters.length > 0 ? (
-                    <Text style={styles.sub_text}>
+                    <AppText style={styles.sub_text}>
                         {tempCenters.length + ' devices found on your network'}
-                    </Text>
+                    </AppText>
                 ) : (
-                    <Text style={styles.sub_text}>
+                    <AppText style={styles.sub_text}>
                         Connect to the same Wi-Fi and make sure
                         your media center is switched on.
-                    </Text>
+                    </AppText>
                 )}
             </View>
             <View style={styles.button_container}>
@@ -119,10 +120,10 @@ export default function Pairing() {
                 ) : (
                     <CustomButton text='Search again' onPress={handleSearchAgain} width={290}/>
                 )}
-                <Text style={styles.text_button}>
+                <AppText style={styles.text_button}>
                     Not seeing your media center?
                     Check Wi-Fi and try searching again.
-                </Text>
+                </AppText>
             </View>
         </View>
     );

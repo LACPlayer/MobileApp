@@ -6,6 +6,7 @@ import SerieIcon from "@/assets/images/serieIcon.svg";
 import CustomButton from '@/components/button';
 import CustomInputText from '@/components/inputText';
 import { MediaCenter } from '@/types/mediaCenter';
+import AppText from '@/components/AppText';
 
 export default function Pairing_Code() {
     const [code, setCode] = useState<string>('');
@@ -43,16 +44,16 @@ export default function Pairing_Code() {
                                 justifyContent: 'center',
                             }}
                         >
-                            <Text style={styles.back_button_text}>
+                            <AppText style={styles.back_button_text}>
                                 ‹  Media centers
-                            </Text>
+                            </AppText>
                         </Pressable>
-                        <Text style={styles.title}>
+                        <AppText style={styles.title}>
                             Pair with {selectedCenter.name}
-                        </Text>
-                        <Text style={styles.description}>
+                        </AppText>
+                        <AppText style={styles.description}>
                             {"On your TV, open Settings → Pair device.\nScan its QR code or enter the pairing code."}
-                        </Text>
+                        </AppText>
                     </View>
                     {showScanner ? (
                         <>
@@ -83,9 +84,9 @@ export default function Pairing_Code() {
                         <>
                             <View style={styles.qr_box}>
                                 <SerieIcon width={48} height={48} color={'#f5f5f5'} />
-                                <Text style={styles.qr_box_text}>
+                                <AppText style={styles.qr_box_text}>
                                     Point your camera at the QR code on your TV
-                                </Text>
+                                </AppText>
                             </View>
                             <View style={{gap: 25, alignItems: 'center'}}>
                         <CustomButton 
@@ -93,9 +94,9 @@ export default function Pairing_Code() {
                             onPress={openScanner}
                             width={322}
                         />
-                        <Text style={styles.description_code}>
+                        <AppText style={styles.description_code}>
                             or enter a pairing code
-                        </Text>
+                        </AppText>
                         <CustomInputText
                             value={code}
                             text='6-digit pairing code'

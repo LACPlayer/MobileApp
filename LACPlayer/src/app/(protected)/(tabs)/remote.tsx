@@ -3,13 +3,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomButton from '@/components/button';
 import { useState } from 'react';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
+import { router, usePathname } from 'expo-router';
 import Slider from '@react-native-community/slider';
 import ArrowUpIcon from "@/assets/images/arrowUpIcon.svg";
 import ArrowDownIcon from "@/assets/images/arrowDownIcon.svg";
 import ArrowLeftIcon from "@/assets/images/arrowLeftIcon.svg";
 import ArrowRightIcon from "@/assets/images/arrowRightIcon.svg";
 import CancelIcon from "@/assets/images/cancelIcon.svg";
+import SettingsIcon from "@/assets/images/settingsIcon.svg";
 import * as Haptics from 'expo-haptics';
+import AppText from '@/components/AppText';
 
 export default function Remote() {
     const [subtitleSelected, setSubTitles] = useState("Off");
@@ -17,6 +20,7 @@ export default function Remote() {
     const [volume, setVolume] = useState(0);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const { center } = useMediaCenter();
+    const pathname = usePathname();
 
     const lightHaptic = () => {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
@@ -31,15 +35,31 @@ export default function Remote() {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.header}>
-                <Text style={styles.title}>Remote</Text>
-                <Text style={styles.light_text}>
-                    {center?.name} · Connected
-                </Text>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <View>
+                        <AppText style={styles.title}>Remote</AppText>
+                        <AppText style={styles.light_text}>
+                            {center?.name} · Connected
+                        </AppText>
+                    </View>
+                    <Pressable
+                        onPress={() => router.push({
+                            pathname: "/(protected)/text-size-selection",
+                            params: { returnTo: pathname },
+                        })}
+                        style={({ pressed }) => [
+                            styles.icon_button,
+                            { opacity: pressed ? 0.5 : 1 },
+                        ]}
+                    >
+                        <SettingsIcon width={32} height={32} color={'#2B2D42'} />
+                    </Pressable>
+                </View>
             </View>
             <View style={styles.controls_container}>
-                <Text style={styles.navigate_text}>
+                <AppText style={styles.navigate_text}>
                     Navigate media center
-                </Text>
+                </AppText>
                 <View style={styles.navigation_pad}>
                     <View style={styles.navigation_row}>
                         <View style={styles.empty_button} />
@@ -80,7 +100,7 @@ export default function Remote() {
                                 console.log('OK');
                             }}
                         >
-                            <Text style={styles.button_ok_text}>OK</Text>
+                            <AppText style={styles.button_ok_text}>OK</AppText>
                         </Pressable>
                         <Pressable
                             style={({ pressed }) => [
@@ -114,11 +134,11 @@ export default function Remote() {
                 </View>
                 <View style={styles.volume_container}>
                     <View style={styles.volume_labels}>
-                        <Text style={styles.volume_text}>Volume</Text>
-                        <Text style={styles.volume_text}>{Math.trunc(volume)}%</Text>
+                        <AppText style={styles.volume_text}>Volume</AppText>
+                        <AppText style={styles.volume_text}>{Math.trunc(volume)}%</AppText>
                     </View>
                     <View style={styles.volume_slider}>
-                        <Text style={styles.volume_control}>-</Text>
+                        <AppText style={styles.volume_control}>-</AppText>
                         <Slider
                                 style={{ width: 190, height: 48 }}
                                 minimumValue={0}
@@ -133,7 +153,7 @@ export default function Remote() {
                                     console.log(value);
                                 }}
                             />
-                        <Text style={styles.volume_control}>+</Text>
+                        <AppText style={styles.volume_control}>+</AppText>
                     </View>
                 </View>
                 <View style={styles.audio_buttons}>
@@ -191,12 +211,12 @@ export default function Remote() {
                                 accessibilityHint="Closes the selection window"
                                 style={styles.close_button}
                             >
-                                <CancelIcon width={24} height={24} />
+                                <CancelIcon width={24} height={24} color={'#2B2D42'} />
                             </Pressable>
                         </View>
                         <View style={styles.modal_content}>
                             <View style={{gap: 20}}>
-                                <Text style={styles.top_container_body_title}>Subtitles</Text>
+                                <AppText style={styles.top_container_body_title}>Subtitles</AppText>
                                 <View style={{gap: 10,}}>
                                     {["Off", "French", "English"].map((subtitle) => (
                                         <Pressable 
@@ -209,20 +229,20 @@ export default function Remote() {
                                                 subtitleSelected === subtitle && { backgroundColor: '#5C6378'}
                                             ]}
                                         >
-                                            <Text 
+                                            <AppText 
                                                 style={[
                                                     styles.modal_text,
                                                     subtitleSelected === subtitle && { color: '#f3f3f3'}
                                                 ]}
                                             >
                                                 {subtitle}
-                                            </Text>
+                                            </AppText>
                                         </Pressable>
                                     ))}
                                 </View>
                             </View>
                             <View style={{gap: 20}}>
-                                <Text style={styles.top_container_body_title}>Audio</Text>
+                                <AppText style={styles.top_container_body_title}>Audio</AppText>
                                 <View style={{gap: 10}}>
                                     {["English", "French", "Spanish"].map((audio) => (
                                         <Pressable
@@ -235,14 +255,14 @@ export default function Remote() {
                                                 audioSelected === audio && { backgroundColor: '#5C6378'}
                                             ]}
                                         >
-                                            <Text
+                                            <AppText
                                                 style={[
                                                     styles.modal_text,
                                                     audioSelected === audio && { color: '#f3f3f3'}
                                                 ]}
                                             >
                                                 {audio}
-                                            </Text>
+                                            </AppText>
                                         </Pressable>
                                     ))}
                                 </View>
@@ -417,5 +437,11 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         gap: 20,
+    },
+    icon_button: {
+        width: 48,
+        height: 48,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 });

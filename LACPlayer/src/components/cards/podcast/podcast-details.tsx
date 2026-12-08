@@ -13,6 +13,7 @@ import { useQueueContext } from '@/hooks/useQueue';
 import LastWatched from '@/components/lastWatched';
 import EpisodeCard from '@/components/episode';
 import Toast from 'react-native-toast-message';
+import AppText from '@/components/AppText';
 
 type Props = {
     media: Podcast | null;
@@ -58,9 +59,9 @@ export default function PodcastDetails({
                             justifyContent: 'center',
                         }}
                     >
-                        <Text style={styles.back_button_text}>
+                        <AppText style={styles.back_button_text}>
                             ‹  Library
-                        </Text>
+                        </AppText>
                     </Pressable>
                 </View>
                 <ScrollView
@@ -75,11 +76,11 @@ export default function PodcastDetails({
                             resizeMode="cover"
                         />
                         <View style={{ flex: 1, minWidth: 0, gap: 10 }}>
-                            <Text style={styles.title}>{media.title}</Text>
-                            <Text style={styles.details}>Podcast · {media.episodes.length} episodes</Text>
+                            <AppText style={styles.title}>{media.title}</AppText>
+                            <AppText style={styles.details}>Podcast · {media.episodes.length} episodes</AppText>
                         </View>
                     </View>
-                    <Text style={styles.summary}>{media.description}</Text>
+                    <AppText style={styles.summary}>{media.description}</AppText>
                     <LastWatched
                         text='S1 · Ep. 2 · Les traces'
                         progressTime={320}
@@ -88,7 +89,7 @@ export default function PodcastDetails({
                         isMovie={false}
                     />
                     <View style={styles.season_picker}>
-                        <Text style={styles.episodes}>Episodes</Text>
+                        <AppText style={styles.episodes}>Episodes</AppText>
                     </View>
                     <View style={{gap: 20,}}>
                         {media.episodes.map((episode, index) => (

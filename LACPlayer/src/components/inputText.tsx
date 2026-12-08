@@ -1,4 +1,5 @@
 import { TextInput, Text, StyleSheet, ViewStyle, DimensionValue, View } from 'react-native';
+import AppText from './AppText';
 
 interface CustomInputTextProps {
     text: string;
@@ -21,9 +22,9 @@ export default function CustomInputText({
     }: CustomInputTextProps) {
         return (
             <View style={[styles.input_text, { width }]}>
-                {isText && <Text style={styles.text}>
+                {isText && <AppText style={styles.text}>
                     {text}
-                </Text>}
+                </AppText>}
                 <TextInput
                     style={[styles.input, { width }, style]}
                     value={value}

@@ -1,16 +1,19 @@
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
 import { useQueueContext } from '@/hooks/useQueue';
+import { router, usePathname } from 'expo-router';
 import QueueItem from '@/components/queueItem';
-import { MediaQueue } from '@/contexts/queueContext';
+import SettingsIcon from "@/assets/images/settingsIcon.svg";
+import AppText from '@/components/AppText';
 
 export default function Queue() {
     const { queue, setQueue } = useQueueContext();
     const [currentIndex, setCurrentIndex] = useState<number | null>(null);
     const [previousIndex, setPreviousIndex] = useState<number | null>(null);
     const { center, setCenter } = useMediaCenter();
+    const pathname = usePathname();
 
     function moveQueueItem(previousIndex: number, nextIndex: number) {
         if (previousIndex !== nextIndex) {
@@ -27,13 +30,27 @@ export default function Queue() {
     return (
         <SafeAreaView style={styles.screen}>
             <View style={styles.header}>
-                <Text style={styles.title}>
-                    Queue
-                </Text>
-                <Text style={styles.light_text}>
-                    {center?.name} · {queue.length} tracks · 17 min
-                </Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                <View>
+                    <AppText style={styles.title}>Queue</AppText>
+                    <AppText style={styles.light_text}>
+                        {center?.name} · {queue.length} tracks · 17 min
+                    </AppText>
+                </View>
+                <Pressable
+                    onPress={() => router.push({
+                        pathname: "/(protected)/text-size-selection",
+                        params: { returnTo: pathname },
+                    })}
+                    style={({ pressed }) => [
+                        styles.icon_button,
+                        { opacity: pressed ? 0.5 : 1 },
+                    ]}
+                >
+                    <SettingsIcon width={32} height={32} color={'#2B2D42'} />
+                </Pressable>
             </View>
+        </View>
             <ScrollView 
                 style={styles.container}
                 contentContainerStyle={styles.container_content}
@@ -54,12 +71,12 @@ export default function Queue() {
                     />
                 ))}
                 <View style={styles.text_container}>
-                    <Text style={styles.dark_text}>
+                    <AppText style={styles.dark_text}>
                         Your next listen, lined up.
-                    </Text>
-                    <Text style={styles.light_text}>
+                    </AppText>
+                    <AppText style={styles.light_text}>
                         Drag {'\u2195\uFE0E'} to reorder. Tap × to remove an item. Your queue stays in sync with Living room.
-                    </Text>
+                    </AppText>
                 </View>
             </ScrollView>
         </SafeAreaView>
@@ -101,5 +118,11 @@ const styles = StyleSheet.create({
     },
     text_container: {
         gap: 20,
+    },
+    icon_button: {
+        width: 48,
+        height: 48,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 });

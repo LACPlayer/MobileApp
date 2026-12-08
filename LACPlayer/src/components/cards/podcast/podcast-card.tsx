@@ -1,5 +1,6 @@
 import { Podcast } from '@/types/media';
 import { Image, StyleSheet, Text, View, Pressable } from 'react-native';
+import AppText from '@/components/AppText';
 
 type Props = {
     media: Podcast
@@ -22,12 +23,12 @@ export default function PodcastCard({ media, onPress }: Props) {
                 />
             </View>
             <View style={styles.info}>
-                <Text style={styles.title} numberOfLines={1}>
+                <AppText style={styles.title} numberOfLines={1}>
                     {media.title}
-                </Text>
-                <Text style={styles.genres} numberOfLines={1}>
+                </AppText>
+                <AppText style={styles.genres} numberOfLines={1}>
                     {"Podcast • " + media.publisher}
-                </Text>
+                </AppText>
             </View>
         </Pressable>
     );

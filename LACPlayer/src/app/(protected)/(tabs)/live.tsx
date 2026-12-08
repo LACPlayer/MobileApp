@@ -2,15 +2,19 @@ import { View, Text, StyleSheet, Image, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
+import { router, usePathname } from 'expo-router';
 import PauseIcon from "@/assets/images/pauseIcon.svg";
 import PlayIcon from "@/assets/images/playIcon.svg";
+import SettingsIcon from "@/assets/images/settingsIcon.svg";
 import Slider from '@react-native-community/slider';
 import * as Haptics from 'expo-haptics';
+import AppText from '@/components/AppText';
 
-export default function Remote() {
+export default function Live() {
     const [play, setPlay] = useState(false);
     const [progress, setProgress] = useState(0);
     const { center } = useMediaCenter();
+    const pathname = usePathname();
 
     const lightHaptic = () => {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
@@ -21,11 +25,27 @@ export default function Remote() {
         <SafeAreaView style={styles.container}>
             <View style={styles.top_container}>
                 <View style={styles.header}>
-                    <Text style={styles.title}>Listen live</Text>
-                    <Text style={styles.light_text}>{center?.name} · Connected</Text>
+                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', }}>
+                        <View>
+                            <AppText style={styles.title}>Listen live</AppText>
+                            <AppText style={styles.light_text}>{center?.name} · Connected</AppText>
+                        </View>
+                        <Pressable
+                            onPress={() => router.push({
+                                pathname: "/(protected)/text-size-selection",
+                                params: { returnTo: pathname },
+                            })}
+                            style={({ pressed }) => [
+                                styles.icon_button,
+                                { opacity: pressed ? 0.5 : 1 },
+                            ]}
+                        >
+                            <SettingsIcon width={32} height={32} color={'#2B2D42'} />
+                        </Pressable>
+                    </View>
                 </View>
                 <View style={styles.top_container_body}>
-                    <Text style={styles.top_container_body_title}>Blue Hours</Text>
+                    <AppText style={styles.top_container_body_title}>Blue Hours</AppText>
                     <Image
                         source={require('@/assets/images/icon.png')}
                         style={styles.image}
@@ -47,8 +67,8 @@ export default function Remote() {
                             }}
                         />
                         <View style={{flexDirection: 'row', justifyContent: 'space-between',}}>
-                            <Text>2:14 + {progress}</Text>
-                            <Text>4:32</Text>
+                            <AppText>2:14 + {progress}</AppText>
+                            <AppText>4:32</AppText>
                         </View>
                     </View>
                     <View style={styles.top_container_buttons}>
@@ -63,12 +83,12 @@ export default function Remote() {
                             ]}
                         >
                             {({ pressed }) => (
-                                <Text style={[
+                                <AppText style={[
                                     styles.button_backward,
                                     { color: pressed ? '#8D99AE' : '#2B2D42' }
                                 ]}>
                                     -15
-                                </Text>
+                                </AppText>
                             )}
                         </Pressable>
                         <Pressable 
@@ -82,12 +102,12 @@ export default function Remote() {
                             ]}
                         >
                             {({ pressed }) => (
-                                <Text style={[
+                                <AppText style={[
                                     styles.button_next,
                                     { color: pressed ? '#8D99AE' : '#2B2D42' }
                                 ]}>
                                     {"<"}
-                                </Text>
+                                </AppText>
                             )}
                         </Pressable>
                         <Pressable 
@@ -118,12 +138,12 @@ export default function Remote() {
                             ]}
                         >
                             {({ pressed }) => (
-                                <Text style={[
+                                <AppText style={[
                                     styles.button_next,
                                     { color: pressed ? '#8D99AE' : '#2B2D42' }
                                 ]}>
                                     {">"}
-                                </Text>
+                                </AppText>
                             )}
                         </Pressable>
                         <Pressable 
@@ -137,12 +157,12 @@ export default function Remote() {
                             ]}
                         >
                             {({ pressed }) => (
-                                <Text style={[
+                                <AppText style={[
                                     styles.button_backward,
                                     { color: pressed ? '#8D99AE' : '#2B2D42' }
                                 ]}>
                                     +15
-                                </Text>
+                                </AppText>
                             )}
                         </Pressable>
                     </View>
@@ -237,5 +257,11 @@ const styles = StyleSheet.create({
         minHeight: 48,
         justifyContent: 'center',
         alignItems: 'center',
+    },
+    icon_button: {
+        width: 48,
+        height: 48,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 });

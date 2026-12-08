@@ -2,6 +2,7 @@ import { Text, StyleSheet, ViewStyle, DimensionValue, View } from 'react-native'
 import CustomButton from '@/components/button';
 import CustomButtonIcon from './buttonIcon';
 import { Track } from '@/types/media';
+import AppText from './AppText';
 
 interface CustomLastwatchedProps {
     text: string;
@@ -26,12 +27,12 @@ export default function TrackCard({
         return (
             <View style={[styles.container, { width }]}>
                 <View style={styles.content}>
-                    <Text style={styles.title}>
+                    <AppText style={styles.title}>
                         {text}
-                    </Text>
-                    <Text style={styles.text}>
+                    </AppText>
+                    <AppText style={styles.text}>
                         {displayTime()}
-                    </Text>
+                    </AppText>
                 </View>
                 <View style={styles.boutons_container}>
                     <CustomButtonIcon

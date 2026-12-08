@@ -13,6 +13,7 @@ import { useQueueContext } from '@/hooks/useQueue';
 import CustomButton from '@/components/button';
 import LastWatched from '@/components/lastWatched';
 import Toast from 'react-native-toast-message';
+import AppText from '@/components/AppText';
 
 type Props = {
     media: Movie | null;
@@ -56,9 +57,9 @@ export default function MovieDetails({
                             justifyContent: 'center',
                         }}
                     >
-                        <Text style={styles.back_button_text}>
+                        <AppText style={styles.back_button_text}>
                             ‹  Library
-                        </Text>
+                        </AppText>
                     </Pressable>
                 </View>
                 <View style={styles.content}>
@@ -68,10 +69,10 @@ export default function MovieDetails({
                         resizeMode="cover"
                     />
                     <View style={{gap: 10}}>
-                        <Text style={styles.title}>{media.title}</Text>
-                        <Text style={styles.details}>Movie · {media.year} · {media.genres?.join(" · ")} · {media.durationSeconds !== undefined ? (media.durationSeconds / 60) + "min" : ''}</Text>
+                        <AppText style={styles.title}>{media.title}</AppText>
+                        <AppText style={styles.details}>Movie · {media.year} · {media.genres?.join(" · ")} · {media.durationSeconds !== undefined ? (media.durationSeconds / 60) + "min" : ''}</AppText>
                     </View>
-                    <Text style={styles.summary}>{media.summary}</Text>
+                    <AppText style={styles.summary}>{media.summary}</AppText>
                 </View>
                 <View style={{gap: 20, marginTop: 20,}}>
                     <LastWatched
