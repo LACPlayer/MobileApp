@@ -5,6 +5,8 @@ import { scheduleOnRN } from 'react-native-worklets';
 import Animated, { useSharedValue, useAnimatedStyle } from 'react-native-reanimated';
 import CancelIcon from "@/assets/images/cancelIcon.svg";
 import MoveIcon from "@/assets/images/moveIcon.svg";
+import ArrowQueueDown from "@/assets/images/arrowQueueDown.svg";
+import ArrowQueueUp from "@/assets/images/arrowQueueUp.svg";
 import { MediaQueue } from '@/contexts/queueContext';
 import AppText from './AppText';
 
@@ -55,6 +57,7 @@ export default function QueueItem({
         }));
 
         const panGesture = usePanGesture({
+            activateAfterLongPress: 400,
             onUpdate: (event) => {
                 translationY.value = event.translationY;
                 const diffIndex = Math.round(translationY.value / ITEM_HEIGHT);
@@ -78,77 +81,100 @@ export default function QueueItem({
             }
         })
 
+        const handleMoveUp = () => {
+            if (index > 0) {
+                moveQueueItem(index, index - 1);
+            }
+        };
+
+        const handleMoveDown = () => {
+            if (index < listLength - 1) {
+                moveQueueItem(index, index + 1);
+            }
+        };
+
         function formatDuration(totalSeconds: number): string {
             const hours = Math.floor(totalSeconds / 3600);
             const minutes = Math.floor((totalSeconds % 3600) / 60);
             const seconds = Math.floor(totalSeconds % 60);
-
             const format = (value: number) => value.toString().padStart(2, '0');
 
             if (hours > 0) {
                 return `${hours}:${format(minutes)}:${format(seconds)}`;
             }
-
             return `${minutes}:${format(seconds)}`;
         }
 
         return (
-            <Animated.View 
-                style={[
-                    styles.card_container,
-                    animatedStyle,
-                    index === 0 && {backgroundColor: '#2B2D42'},
-                ]}
-            >
-                <View style={styles.card_container_left}>
-                    <Image
-                        source={require('@/assets/images/icon.png')}
-                        style={styles.image}
-                        resizeMode="cover"
-                    />
-                    <View style={styles.card_text_container}>
-                        <AppText 
-                            style={[
-                                styles.card_title,
-                                index === 0 && {color: '#FFFFFF'},
-                            ]}
-                        >
-                            {media.title}
-                        </AppText>
-                        <AppText 
-                            style={[
-                                styles.card_time,
-                                index === 0 && {color: '#FFFFFF'},
-                            ]}
-                        >
-                            {media.durationSeconds !== undefined ? formatDuration(media.durationSeconds) : ''}
-                        </AppText>
+            <GestureDetector gesture={panGesture}>
+                <Animated.View 
+                    style={[
+                        styles.card_container,
+                        animatedStyle,
+                        index === 0 && {backgroundColor: '#2B2D42'},
+                    ]}
+                >
+                    <View style={styles.card_container_left}>
+                        <Image
+                            source={require('@/assets/images/icon.png')}
+                            style={styles.image}
+                            resizeMode="cover"
+                        />
+                        <View style={styles.card_text_container}>
+                            <AppText 
+                                style={[
+                                    styles.card_title,
+                                    index === 0 && {color: '#FFFFFF'},
+                                ]}
+                            >
+                                {media.title}
+                            </AppText>
+                            <AppText 
+                                style={[
+                                    styles.card_time,
+                                    index === 0 && {color: '#FFFFFF'},
+                                ]}
+                            >
+                                {media.durationSeconds !== undefined ? formatDuration(media.durationSeconds) : ''}
+                            </AppText>
+                        </View>
                     </View>
-                </View>
-                <View style={styles.icons_container}>
-                    <GestureDetector gesture={panGesture}>
-                        <Pressable style={styles.icon_button}>
-                            <MoveIcon 
+                    <View style={styles.icons_container}>
+                        <Pressable
+                            style={styles.icon_button}
+                            onPress={handleMoveUp}
+                        >
+                            <ArrowQueueUp 
                                 width={25} 
                                 height={25} 
                                 color={index === 0 ? '#FFFFFF' : '#2B2D42'}
                             />
                         </Pressable>
-                    </GestureDetector>
-                    <Pressable
-                        style={styles.icon_button}
-                        onPress={() => setMediaList((previous) => 
-                            previous.filter((currentMedia) => !compareMedias(currentMedia, media))
-                        )}
-                    >
-                        <CancelIcon 
-                            width={25} 
-                            height={25} 
-                            color={index === 0 ? '#FFFFFF' : '#2B2D42'}
-                        />
-                    </Pressable>
-                </View>
-            </Animated.View>
+                        <Pressable
+                            style={styles.icon_button}
+                            onPress={handleMoveDown}
+                        >
+                            <ArrowQueueDown 
+                                width={25} 
+                                height={25} 
+                                color={index === 0 ? '#FFFFFF' : '#2B2D42'}
+                            />
+                        </Pressable>
+                        <Pressable
+                            style={styles.icon_button}
+                            onPress={() => setMediaList((previous) => 
+                                previous.filter((currentMedia) => !compareMedias(currentMedia, media))
+                            )}
+                        >
+                            <CancelIcon 
+                                width={25} 
+                                height={25} 
+                                color={index === 0 ? '#FFFFFF' : '#2B2D42'}
+                            />
+                        </Pressable>
+                    </View>
+                </Animated.View>
+            </GestureDetector>
         )
 }
 
@@ -163,9 +189,7 @@ const styles = StyleSheet.create({
     },
     icons_container: {
         flexDirection: 'row',
-        gap: 10,
         alignItems: 'center',
-        paddingRight: 15,
     },
     icon_button: {
         width: 48,
