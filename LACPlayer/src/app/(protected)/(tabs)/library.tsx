@@ -212,7 +212,7 @@ export default function Library() {
                                 height={50}
                                 fontSize={18}
                                 onPress={handleUploadMusic}
-                                type='secondary'
+                                type='darkBlue'
                             />
                         </View>
                     </View>
@@ -270,7 +270,7 @@ const styles = StyleSheet.create({
     },
     filter_buttons: {
         height: 48,
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        backgroundColor: '#606594',
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: 6,
@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
     filter_text: {
         fontSize: 13,
         fontFamily: 'inter',
-        color: '#2B2D42',
+        color: '#FFFFFF',
         fontWeight: '500',
     },
     filter_container: {

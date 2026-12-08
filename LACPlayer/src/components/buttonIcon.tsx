@@ -66,10 +66,10 @@ const styles = StyleSheet.create({
         backgroundColor: '#2B2D42',
     },
     secondary: {
-        backgroundColor: '#8D99AE',
+        backgroundColor: '#FFFFFF',
     },
     tertiary: {
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        backgroundColor: '#DCE5F2',
     },
     text: {
         backgroundColor: 'transparent',
@@ -81,10 +81,10 @@ const styles = StyleSheet.create({
         color: '#FFFFFF',
     },
     secondaryText: {
-        color: '#000000',
+        color: '#2B2D42',
     },
     tertiaryText: {
-        color: '#000000',
+        color: '#2B2D42',
     },
     errorText: {
         color: '#F3F3F3',

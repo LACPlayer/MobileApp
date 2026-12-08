@@ -97,7 +97,7 @@ export default function MusicDetails({
                             onPress={() => handleAddAlbumToQueue(media.tracks, media.title)}
                             fontSize={16}
                             width={'55%'}
-                            type='tertiary'
+                            type='darkBlue'
                         />
                     </View>
                     <View style={styles.season_picker}>

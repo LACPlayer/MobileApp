@@ -103,7 +103,7 @@ export default function Pairing() {
                                 onPress={() => handleSelectedDevice(center)}
                             >
                                 <View style={styles.center_card_left}>
-                                    <SerieIcon width={28} height={28} color={'#000000'} />
+                                    <SerieIcon width={28} height={28} color={'#FFFFFF'} />
 
                                     <View style={styles.center_card_text}>
                                         <AppText style={styles.center_card_title}>
@@ -115,7 +115,7 @@ export default function Pairing() {
                                     </View>
                                 </View>
 
-                                <ArrowRightIcon width={28} height={28} />
+                                <ArrowRightIcon width={28} height={28} color={'#FFFFFF'} />
                             </Pressable>
                         ))
                     ) : (
@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
         width: '100%',
         minHeight: 57,
         borderRadius: 8,
-        backgroundColor: '#E6E6E6',
+        backgroundColor: '#606594',
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -224,13 +224,13 @@ const styles = StyleSheet.create({
     },
     center_card_title: {
         fontSize: 15,
-        color: "#2B2D42",
+        color: "#FFFFFF",
         fontFamily: 'inter',
     },
     center_card_address: {
         fontSize: 12,
         fontFamily: 'inter',
-        color: "#5C6378",
+        color: "#E2E8F0",
     },
     button_container: {
         width: '100%',

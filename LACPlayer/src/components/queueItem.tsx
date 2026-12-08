@@ -147,7 +147,7 @@ export default function QueueItem({
                             <ArrowQueueUp 
                                 width={25} 
                                 height={25} 
-                                color={index === 0 ? '#FFFFFF' : '#2B2D42'}
+                                color={'#FFFFFF'}
                             />
                         </Pressable>
                         <Pressable
@@ -157,7 +157,7 @@ export default function QueueItem({
                             <ArrowQueueDown 
                                 width={25} 
                                 height={25} 
-                                color={index === 0 ? '#FFFFFF' : '#2B2D42'}
+                                color={'#FFFFFF'}
                             />
                         </Pressable>
                         <Pressable
@@ -169,7 +169,7 @@ export default function QueueItem({
                             <CancelIcon 
                                 width={25} 
                                 height={25} 
-                                color={index === 0 ? '#FFFFFF' : '#2B2D42'}
+                                color={'#FFFFFF'}
                             />
                         </Pressable>
                     </View>
@@ -180,7 +180,7 @@ export default function QueueItem({
 
 const styles = StyleSheet.create({
     card_container: {
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        backgroundColor: '#606594',
         flexDirection: 'row',
         justifyContent: 'space-between',
         width: '100%',
@@ -206,13 +206,13 @@ const styles = StyleSheet.create({
     card_title: {
         fontSize: 16,
         fontFamily: 'inter',
-        color: '#2B2D42',
+        color: '#FFFFFF',
         flexWrap: 'wrap',
     },
     card_time: {
         fontSize: 13,
         fontFamily: 'inter',
-        color: '#5C6378'
+        color: '#FFFFFF'
     },
     card_text_container: {
         gap: 10,

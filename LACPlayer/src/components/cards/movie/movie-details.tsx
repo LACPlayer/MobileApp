@@ -102,7 +102,7 @@ export default function MovieDetails({
                                 fontSize={16}
                                 height={50}
                                 onPress={() => console.log("Restart movie")}
-                                type='tertiary'
+                                type='darkBlue'
                             />
                         </View>
                     </View>

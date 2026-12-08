@@ -69,9 +69,9 @@ export default function TextSizeSelection() {
                     ))}
                 </View>
                 <View style={styles.preview_container}>
-                    <AppText style={styles.light_text}>PREVIEW</AppText>
-                    <Text style={[styles.size_title, {fontSize: 20 * sizeSelected.scale}]}>Your Media</Text>
-                    <Text style={[styles.size_title, {fontSize: 16 * sizeSelected.scale, fontWeight: '400'}]}>Your Media</Text>
+                    <AppText style={[styles.light_text, {color: '#E2E8F0'}]}>PREVIEW</AppText>
+                    <Text style={[styles.size_title, {fontSize: 20 * sizeSelected.scale, color: '#FFFFFF'}]}>Your Media</Text>
+                    <Text style={[styles.size_title, {fontSize: 16 * sizeSelected.scale, fontWeight: '400', color: '#FFFFFF'}]}>Your Media</Text>
                 </View>
                 <CustomButton
                     text='Save'
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
         fontWeight: '700',
     },
     preview_container: {
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        backgroundColor: '#606594',
         borderRadius: 8,
         padding: 10,
         gap: 10,
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
     filter_buttons: {
         flex: 1,
         height: 48,
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        backgroundColor: '#606594',
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: 6,
@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
     filter_text: {
         fontSize: 13,
         fontFamily: 'inter',
-        color: '#2B2D42',
+        color: '#FFFFFF',
         fontWeight: '500',
     },
 });

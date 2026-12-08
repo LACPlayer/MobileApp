@@ -55,6 +55,7 @@ export default function Live() {
                         <CustomSlider
                             value={progress}
                             onValueChange={setProgress}
+                            bckColor='#7486A8'
                         />
                         <View style={{flexDirection: 'row', justifyContent: 'space-between',}}>
                             <AppText>2:14 + {progress}</AppText>

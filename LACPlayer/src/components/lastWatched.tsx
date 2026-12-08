@@ -51,6 +51,7 @@ export default function LastWatched({
                         fontSize={14}
                         text='Resume'
                         onPress={() => console.log("Resume ")}
+                        type='tertiary'
                     />}
                 </View>
             </View>
@@ -59,7 +60,7 @@ export default function LastWatched({
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        backgroundColor: '#606594',
         borderRadius: 8,
         padding: 20,
         flexDirection: 'row',
@@ -74,35 +75,27 @@ const styles = StyleSheet.create({
     text: {
         fontSize: 13,
         fontFamily: 'inter',
-        color: '#5C6378',
+        color: '#E2E8F0',
         lineHeight: 21,
     },
     title: {
         fontSize: 14,
         fontWeight: '800',
         fontFamily: 'inter',
-        color: '#2B2D42',
-    },
-    input: {
-        height: 50,
-        backgroundColor: '#F3F3F3',
-        borderWidth: 1.5,
-        borderColor: '#8D99AE',
-        borderRadius: 13,
-        paddingHorizontal: 25,
-        fontSize: 16,
-        color: '#2B2D42',
+        color: '#FFFFFF',
     },
     progressBar: {
         width: '100%',
         height: 6,
-        backgroundColor: '#8D99AE',
+        backgroundColor: '#DCE5F2',
         borderRadius: 10,
         overflow: 'hidden',
     },
     progressBar_pourcentage: {
         height: '100%',
         backgroundColor: '#2B2D42',
+        borderColor: '#ffffff',
+        borderWidth: 1,
         borderRadius: 10,
     },
 });

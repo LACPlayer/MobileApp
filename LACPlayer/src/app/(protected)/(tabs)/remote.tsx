@@ -73,7 +73,7 @@ export default function Remote() {
                                 console.log('Up');
                             }}
                         >
-                            <ArrowUpIcon width={32} height={32} color="#2B2D42" />
+                            <ArrowUpIcon width={32} height={32} color="#FFFFFF" />
                         </Pressable>
                         <View style={styles.empty_button} />
                     </View>
@@ -88,7 +88,7 @@ export default function Remote() {
                                 console.log('Left');
                             }}
                         >
-                            <ArrowLeftIcon width={32} height={32} color="#2B2D42" />
+                            <ArrowLeftIcon width={32} height={32} color="#FFFFFF" />
                         </Pressable>
                         <Pressable
                             style={({ pressed }) => [
@@ -112,7 +112,7 @@ export default function Remote() {
                                 console.log('Right');
                             }}
                         >
-                            <ArrowRightIcon width={32} height={32} color="#2B2D42" />
+                            <ArrowRightIcon width={32} height={32} color="#FFFFFF" />
                         </Pressable>
                     </View>
                     <View style={styles.navigation_row}>
@@ -127,7 +127,7 @@ export default function Remote() {
                                 console.log('Down');
                             }}
                         >
-                            <ArrowDownIcon width={32} height={32} color="#2B2D42" />
+                            <ArrowDownIcon width={32} height={32} color="#FFFFFF" />
                         </Pressable>
                         <View style={styles.empty_button} />
                     </View>
@@ -143,6 +143,7 @@ export default function Remote() {
                             value={volume}
                             onValueChange={setVolume}
                             style={{ flex: 1 }}
+                            bckColor='#DCE5F2'
                         />
                         <AppText style={styles.volume_control}>+</AppText>
                     </View>
@@ -334,14 +335,14 @@ const styles = StyleSheet.create({
         width: '100%',
         gap: 20,
         borderRadius: 8,
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        backgroundColor: '#606594',
         paddingHorizontal: 20,
         height: 48,
     },
     volume_control: {
         fontSize: 20,
         fontFamily: 'inter',
-        color: '#2B2D42',
+        color: '#FFFFFF',
         fontWeight: '500',
     },
     navigation_pad: {
@@ -359,7 +360,7 @@ const styles = StyleSheet.create({
     button_arrows: {
         width: 65,
         height: 55,
-        backgroundColor: '#A4A5B4',
+        backgroundColor: '#606594',
         borderRadius: 10,
         justifyContent: 'center',
         alignItems: 'center',

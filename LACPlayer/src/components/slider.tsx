@@ -7,6 +7,7 @@ interface AccessibleSliderProps {
     maximumValue?: number;
     onValueChange: (value: number) => void;
     style?: ViewStyle;
+    bckColor?: string;
 }
 
 export default function CustomSlider({
@@ -15,6 +16,7 @@ export default function CustomSlider({
     maximumValue = 100,
     onValueChange,
     style,
+    bckColor,
 }: AccessibleSliderProps) {
     const [sliderWidth, setSliderWidth] = useState(0);
 
@@ -62,7 +64,7 @@ export default function CustomSlider({
             }}
         >
             <View 
-                style={styles.slider_bar}
+                style={[styles.slider_bar, {backgroundColor: bckColor,}]}
                 onLayout={(event) => {
                     setSliderWidth(event.nativeEvent.layout.width);
                 }}
@@ -93,7 +95,7 @@ export default function CustomSlider({
 const styles = StyleSheet.create({
     slider_bar: {
         height: 6,
-        backgroundColor: '#A4A5B4',
+        backgroundColor: '#DCE5F2',
         borderRadius: 3,
         justifyContent: 'center',
         position: 'relative',
@@ -102,6 +104,8 @@ const styles = StyleSheet.create({
     progress: {
         height: 6,
         backgroundColor: '#2B2D42',
+        borderWidth: 1,
+        borderColor: '#ffffff',
         borderRadius: 3,
     },
     button: {
