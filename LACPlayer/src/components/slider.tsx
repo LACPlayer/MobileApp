@@ -1,5 +1,5 @@
 import { View, Pressable, StyleSheet, ViewStyle } from 'react-native';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 interface AccessibleSliderProps {
     value: number;
@@ -19,6 +19,8 @@ export default function CustomSlider({
     bckColor,
 }: AccessibleSliderProps) {
     const [sliderWidth, setSliderWidth] = useState(0);
+    const [sliderX, setSliderX] = useState(0);
+    const sliderRef = useRef<React.ElementRef<typeof View>>(null);
 
     const handleIncrement = () => {
         onValueChange(Math.min(value + 1, maximumValue));
@@ -28,14 +30,15 @@ export default function CustomSlider({
         onValueChange(Math.max(value - 1, minimumValue));
     };
 
-    const handleTouch = (touchPosition: number) => {
+    const handleTouch = (pageX: number) => {
         if (sliderWidth === 0) return;
 
-        const percentage = Math.max(0, Math.min(1, touchPosition / sliderWidth));
+        const positionDansSlider = pageX - sliderX;
+        const percentage = Math.max(0, Math.min(1, positionDansSlider / sliderWidth));
         const newValue = minimumValue + percentage * (maximumValue - minimumValue);
 
         onValueChange(newValue);
-    }
+    };
 
     return (
         <Pressable
@@ -63,16 +66,20 @@ export default function CustomSlider({
                 }
             }}
         >
-            <View 
+            <View
+                ref={sliderRef}
                 style={[styles.slider_bar, {backgroundColor: bckColor,}]}
                 onLayout={(event) => {
                     setSliderWidth(event.nativeEvent.layout.width);
+                    sliderRef.current?.measureInWindow((x) => {
+                        setSliderX(x);
+                    });
                 }}
                 onTouchStart={(event) => {
-                    handleTouch(event.nativeEvent.locationX);
+                    handleTouch(event.nativeEvent.pageX);
                 }}
                 onTouchMove={(event) => {
-                    handleTouch(event.nativeEvent.locationX);
+                    handleTouch(event.nativeEvent.pageX);
                 }}
             >
                 <View

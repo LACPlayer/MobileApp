@@ -26,7 +26,12 @@ export default function RootLayout() {
       <TextContextProvider>
         <MediaCenterProvider>
           <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-            <Stack screenOptions={{ headerShown: false }} />
+            <Stack screenOptions={{ headerShown: false }}>
+                <Stack.Screen
+                    name="(protected)"
+                    options={{ gestureEnabled: false }}
+                />
+            </Stack>
             <Toast/>
           </ThemeProvider>
         </MediaCenterProvider>
