@@ -243,7 +243,9 @@ const styles = StyleSheet.create({
         backgroundColor: '#f3f3f3',
         borderRadius: 8,
         padding: 20,
-        width: '55%',
+        width: '85%',
+        maxWidth: 400,
+        maxHeight: '85%',
     },
     modal_text: {
         color: '#2B2D42',
@@ -252,10 +254,13 @@ const styles = StyleSheet.create({
         textAlign: 'center',
     },
     modal_select: {
-        width: 80,
-        height: 40,
+        minWidth: 120,
+        minHeight: 48,
+        paddingHorizontal: 12,
+        paddingVertical: 8,
         borderRadius: 8,
         justifyContent: 'center',
+        alignItems: 'center',
     },
     modal_header: {
         flexDirection: 'row',
