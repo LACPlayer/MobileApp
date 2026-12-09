@@ -105,6 +105,24 @@ export default function QueueItem({
             return `${minutes}:${format(seconds)}`;
         }
 
+        function formatAccessibleDuration(totalSeconds: number): string {
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = Math.floor(totalSeconds % 60);
+            const parts = [];
+
+            if (hours > 0) {
+                parts.push(`${hours} hours`);
+            }
+            if (minutes > 0) {
+                parts.push(`${minutes} minutes`);
+            }
+            if (seconds > 0 || parts.length === 0) {
+                parts.push(`${seconds} seconds`);
+            }
+            return parts.join(' and ');
+        }
+
         return (
             <GestureDetector gesture={panGesture}>
                 <Animated.View 
@@ -134,6 +152,11 @@ export default function QueueItem({
                                     styles.card_time,
                                     index === 0 && {color: '#FFFFFF'},
                                 ]}
+                                accessibilityLabel={
+                                    media.durationSeconds !== undefined
+                                        ? formatAccessibleDuration(media.durationSeconds)
+                                        : ''
+                                }
                             >
                                 {media.durationSeconds !== undefined ? formatDuration(media.durationSeconds) : ''}
                             </AppText>

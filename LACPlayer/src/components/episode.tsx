@@ -44,7 +44,18 @@ export default function EpisodeCard({
                     <AppText style={styles.text}>
                         {displayTime()}
                     </AppText>
-                    <View style={styles.progressBar}>
+                    <View 
+                        style={styles.progressBar}
+                        accessible={true}
+                        accessibilityRole="progressbar"
+                        accessibilityLabel="Episode playback progress"
+                        accessibilityValue={{
+                            min: 0,
+                            max: 100,
+                            now: Math.round(percentage),
+                            text: `${Math.round(percentage)}%`,
+                        }}
+                    >
                         <View style={[
                             styles.progressBar_pourcentage,
                             { width: `${percentage}%` },

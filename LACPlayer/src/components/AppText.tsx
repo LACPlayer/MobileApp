@@ -10,13 +10,17 @@ export default function AppText({
     weight = '400',
     color = '#2B2D42',
     style,
-    children
+    children,
+    ...props
     }: AppTextProps) {
         const { size } = useTextContext();
         const styles = StyleSheet.flatten(style);
 
         return (
-            <Text style={[style, {fontSize: (styles?.fontSize  ?? 16) * size},]}>
+            <Text
+                {...props}
+                style={[style, {fontSize: (styles?.fontSize  ?? 16) * size},]}
+            >
                 {children}
             </Text>
         );

@@ -30,7 +30,10 @@ export default function TrackCard({
                     <AppText style={styles.title}>
                         {text}
                     </AppText>
-                    <AppText style={styles.text}>
+                    <AppText 
+                        style={styles.text}
+                        accessibilityLabel={`${Math.floor(totalTime)} minutes and ${Math.round((totalTime % 1) * 100)} seconds`}
+                    >
                         {displayTime()}
                     </AppText>
                 </View>

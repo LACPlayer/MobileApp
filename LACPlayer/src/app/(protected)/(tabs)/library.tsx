@@ -207,8 +207,8 @@ export default function Library() {
                                 onChangeText={setVideoLink}
                                 value={videoLink}
                                 text="Past link: "
-                                accessibilityLabel="Lien de la vidéo"
-                                accessibilityHint="Saisissez ou collez le lien de la vidéo à envoyer au centre multimédia"
+                                accessibilityLabel="Video link"
+                                accessibilityHint="Enter or paste the video link to send it to the media center"
                             />
                             <CustomButton
                                 text='Send link to center'

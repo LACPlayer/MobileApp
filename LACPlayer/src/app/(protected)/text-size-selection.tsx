@@ -56,6 +56,11 @@ export default function TextSizeSelection() {
                             ]}
                             onPress={() => setSizeSelected(size)}
                             key={size.scale}
+                            accessible={true}
+                            accessibilityRole="button"
+                            accessibilityLabel={`${size.label} text size`}
+                            accessibilityHint={`Select ${size.label} text size`}
+                            accessibilityState={{ selected: sizeSelected.label === size.label }}
                         >
                             <AppText
                                 style={[
