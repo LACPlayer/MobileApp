@@ -2,6 +2,7 @@ import { Text, StyleSheet, ViewStyle, DimensionValue, View } from 'react-native'
 import CustomButton from '@/components/button';
 import CustomButtonIcon from './buttonIcon';
 import { Track } from '@/types/media';
+import AppText from './AppText';
 
 interface CustomLastwatchedProps {
     text: string;
@@ -26,22 +27,28 @@ export default function TrackCard({
         return (
             <View style={[styles.container, { width }]}>
                 <View style={styles.content}>
-                    <Text style={styles.title}>
+                    <AppText style={styles.title}>
                         {text}
-                    </Text>
-                    <Text style={styles.text}>
+                    </AppText>
+                    <AppText 
+                        style={styles.text}
+                        accessibilityLabel={`${Math.floor(totalTime)} minutes and ${Math.round((totalTime % 1) * 100)} seconds`}
+                    >
                         {displayTime()}
-                    </Text>
+                    </AppText>
                 </View>
                 <View style={styles.boutons_container}>
                     <CustomButtonIcon
                         width={50}
                         height={48}
                         isPlayIcon={true}
-                        iconColor='#f2f2f2'
+                        iconColor='#2B2D42'
                         iconHeight={20}
                         iconWidth={20}
                         onPress={() => console.log("Resume album ")}
+                        type='secondary'
+                        accessibilityLabel={`Play ${text}`}
+                        accessibilityHint="Start this track"
                     />
                     <CustomButtonIcon
                         width={50}
@@ -52,6 +59,8 @@ export default function TrackCard({
                         iconWidth={20}
                         onPress={onAddToQueue}
                         type='tertiary'
+                        accessibilityLabel={`Add ${text} to queue`}
+                        accessibilityHint="Add this track to queue"
                     />
                 </View>
             </View>
@@ -60,7 +69,7 @@ export default function TrackCard({
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        backgroundColor: '#606594',
         borderRadius: 8,
         padding: 20,
         flexDirection: 'row',
@@ -75,24 +84,14 @@ const styles = StyleSheet.create({
     text: {
         fontSize: 13,
         fontFamily: 'inter',
-        color: '#5C6378',
+        color: '#E2E8F0',
         lineHeight: 21,
     },
     title: {
         fontSize: 14,
         fontWeight: '800',
         fontFamily: 'inter',
-        color: '#2B2D42',
-    },
-    input: {
-        height: 50,
-        backgroundColor: '#F3F3F3',
-        borderWidth: 1.5,
-        borderColor: '#8D99AE',
-        borderRadius: 13,
-        paddingHorizontal: 25,
-        fontSize: 16,
-        color: '#2B2D42',
+        color: '#FFFFFF',
     },
     boutons_container: {
         flexDirection: 'row',

@@ -2,15 +2,17 @@ import { View, Text, StyleSheet, ScrollView, Pressable, Modal } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
-import { router } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import { Media } from '@/types/media';
-import MediaDetails from '@/components/cards/media-details';
 import MediaCard from '@/components/cards/media-card';
 import libraryData from '@/assets/data/library-mock.json';
 import CustomInputText from '@/components/inputText';
-import ShareIcon from '@/assets/images/shareIcon.svg'
+import ShareIcon from '@/assets/images/shareIcon.svg';
+import CancelIcon from "@/assets/images/cancelIcon.svg";
+import SettingsIcon from "@/assets/images/settingsIcon.svg";
 import CustomButton from '@/components/button';
 import * as DocumentPicker from 'expo-document-picker';
+import AppText from '@/components/AppText';
 
 export default function Library() {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -25,6 +27,7 @@ export default function Library() {
     ]);
     const { center } = useMediaCenter();
     const filterOptions = ["Music", "Movies", "Series", "Podcasts"];
+    const pathname = usePathname();
 
     function handleFilterSelection(option: string) {
         const newFilter = filterValue === option ? null : option;
@@ -72,23 +75,50 @@ export default function Library() {
             <View style={styles.header}>
                 <View style={{flexDirection: 'row', justifyContent: 'space-between',}}>
                     <View>
-                        <Text style={styles.title}>
+                        <AppText style={styles.title}>
                             Library
-                        </Text>
-                        <Text style={styles.light_text}>
+                        </AppText>
+                        <AppText style={styles.light_text}>
                             {center?.name} · Connected
-                        </Text>
+                        </AppText>
                     </View>
-                    <Pressable
-                        onPress={() => setIsModalOpen(true)}
-                        style={({ pressed }) => ({ opacity: pressed ? 0.5 : 1 })}
-                    >
-                        <ShareIcon
-                            width={32}
-                            height={32}
-                            color={'#2B2D42'}
-                        />
-                    </Pressable>
+                    <View style={{flexDirection: 'row'}}>
+                        <Pressable
+                            onPress={() => setIsModalOpen(true)}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Share media"
+                            style={({ pressed }) => [
+                                styles.icon_button,
+                                { opacity: pressed ? 0.5 : 1 },
+                            ]}
+                        >
+                            <ShareIcon
+                                width={32}
+                                height={32}
+                                color={'#2B2D42'}
+                            />
+                        </Pressable>
+                        <Pressable
+                            onPress={() => router.push({
+                                pathname: "/(protected)/text-size-selection",
+                                params: { returnTo: pathname },
+                            })}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Text display settings"
+                            style={({ pressed }) => [
+                                styles.icon_button,
+                                { opacity: pressed ? 0.5 : 1 },
+                            ]}
+                        >
+                            <SettingsIcon
+                                width={32}
+                                height={32}
+                                color={'#2B2D42'}
+                            />
+                        </Pressable>
+                    </View>
                 </View>
                 <CustomInputText 
                     isText={false} 
@@ -105,16 +135,22 @@ export default function Library() {
                                 filterValue === option && {backgroundColor: '#2B2D42'}
                             ]}
                             onPress={() => handleFilterSelection(option)}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityState={{
+                                selected: filterValue === option,
+                            }}
+                            accessibilityLabel={option}
                             key={option}
                         >
-                            <Text 
+                            <AppText 
                                 style={[
                                     styles.filter_text,
                                     filterValue === option && {color: '#FFFFFF'}
                                 ]}
                             >
                                 {option}
-                            </Text>
+                            </AppText>
                         </Pressable>
                     ))}
                 </View>
@@ -145,17 +181,34 @@ export default function Library() {
                 <View style={styles.overlay}>
                     <Pressable
                         style={StyleSheet.absoluteFill}
+                        accessible={false}
                         onPress={() => setIsModalOpen(false)}
                     />
                     <View style={styles.modal_container}>
+                        <View style={styles.modal_header}>
+                            <Pressable
+                                onPress={() => setIsModalOpen(false)}
+                                accessible={true}
+                                accessibilityRole="button"
+                                accessibilityLabel="Close"
+                                accessibilityHint="Closes the modal"
+                                style={styles.close_button}
+                            >
+                                <CancelIcon width={24} height={24} />
+                            </Pressable>
+                        </View>
                         <View style={{gap: 20}}>
-                            <Text style={[styles.title, {textAlign: 'center',}]}>Past link to video or choose music from device</Text>
+                            <AppText style={[styles.title, {textAlign: 'center',}]}>
+                                Past link to video or choose music from device
+                            </AppText>
                             <CustomInputText
                                 isText={true} 
                                 placeholder='Past link to video...'
                                 onChangeText={setVideoLink}
                                 value={videoLink}
                                 text="Past link: "
+                                accessibilityLabel="Video link"
+                                accessibilityHint="Enter or paste the video link to send it to the media center"
                             />
                             <CustomButton
                                 text='Send link to center'
@@ -166,7 +219,7 @@ export default function Library() {
                             />
                             <View style={styles.modal_or}>
                                 <View style={styles.modal_line}/>
-                                <Text style={[styles.light_text, {textAlign: 'center',}]}>Or</Text>
+                                <AppText style={[styles.light_text, {textAlign: 'center',}]}>Or</AppText>
                                 <View style={styles.modal_line}/>
                             </View>
                             <CustomButton
@@ -174,7 +227,7 @@ export default function Library() {
                                 height={50}
                                 fontSize={18}
                                 onPress={handleUploadMusic}
-                                type='secondary'
+                                type='darkBlue'
                             />
                         </View>
                     </View>
@@ -231,8 +284,8 @@ const styles = StyleSheet.create({
         paddingVertical: 10,
     },
     filter_buttons: {
-        height: 44,
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        height: 48,
+        backgroundColor: '#606594',
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: 6,
@@ -241,7 +294,7 @@ const styles = StyleSheet.create({
     filter_text: {
         fontSize: 13,
         fontFamily: 'inter',
-        color: '#2B2D42',
+        color: '#FFFFFF',
         fontWeight: '500',
     },
     filter_container: {
@@ -258,9 +311,7 @@ const styles = StyleSheet.create({
     modal_container: {
         backgroundColor: '#f3f3f3',
         borderRadius: 8,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        padding: 40,
+        padding: 25,
     },
     modal_text: {
         color: '#2B2D42',
@@ -278,5 +329,23 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         gap: 10,
         alignItems: 'center',
-    }
+    },
+    icon_button: {
+        width: 48,
+        height: 48,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    close_button: {
+        width: 48,
+        height: 48,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    modal_header: {
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+        width: '100%',
+        marginBottom: 10,
+    },
 });

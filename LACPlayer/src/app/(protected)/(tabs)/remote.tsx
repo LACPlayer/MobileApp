@@ -3,277 +3,289 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomButton from '@/components/button';
 import { useState } from 'react';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
-import PauseIcon from "@/assets/images/pauseIcon.svg";
-import PlayIcon from "@/assets/images/playIcon.svg";
-import Slider from '@react-native-community/slider';
+import { router, usePathname } from 'expo-router';
 import ArrowUpIcon from "@/assets/images/arrowUpIcon.svg";
 import ArrowDownIcon from "@/assets/images/arrowDownIcon.svg";
 import ArrowLeftIcon from "@/assets/images/arrowLeftIcon.svg";
 import ArrowRightIcon from "@/assets/images/arrowRightIcon.svg";
-import SubtitleIcon from "@/assets/images/subtitleIcon.svg";
+import CancelIcon from "@/assets/images/cancelIcon.svg";
+import SettingsIcon from "@/assets/images/settingsIcon.svg";
+import * as Haptics from 'expo-haptics';
+import AppText from '@/components/AppText';
+import CustomSlider from '@/components/slider';
 
 export default function Remote() {
-    const [play, setPlay] = useState(false);
     const [subtitleSelected, setSubTitles] = useState("Off");
     const [audioSelected, setAudio] = useState("English");
-    const [progress, setProgress] = useState(0);
     const [volume, setVolume] = useState(0);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const { center, setCenter } = useMediaCenter();
+    const { center } = useMediaCenter();
+    const pathname = usePathname();
+
+    const lightHaptic = () => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+            .catch(() => {});
+    };
+
+    const mediumHaptic = () => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
+            .catch(() => {});
+    };
 
     return (
         <SafeAreaView style={styles.container}>
-            <View style={styles.top_container}>
-                <Text style={styles.top_container_text}>{center?.name} · Connected</Text>
-                <View style={styles.top_container_body}>
-                    <Text style={styles.top_container_body_title}>Blue Hours</Text>
-                    <Image
-                        source={require('@/assets/images/icon.png')}
-                        style={styles.image}
-                        resizeMode="cover"
-                    />
+            <View style={styles.header}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                     <View>
-                        <Slider
-                            style={{ width: '100%', height: 40 }}
-                            minimumValue={0}
-                            maximumValue={100}
-                            value={progress}
-                            minimumTrackTintColor="#2B2D42"
-                            maximumTrackTintColor="#A4A5B4"
-                            thumbTintColor="#2B2D42"
-                            onValueChange={(value) => setProgress(value)}
-                            onSlidingComplete={(value) => console.log(value)}
-                        />
-                        <View style={{flexDirection: 'row', justifyContent: 'space-between',}}>
-                            <Text>2:14 + {progress}</Text>
-                            <Text>4:32</Text>
-                        </View>
+                        <AppText style={styles.title}>Remote</AppText>
+                        <AppText style={styles.light_text}>
+                            {center?.name} · Connected
+                        </AppText>
                     </View>
-                    <View style={styles.top_container_buttons}>
-                        <Pressable 
-                            onPress={() => console.log('-15')}
-                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
-                        >
-                            {({ pressed }) => (
-                                <Text style={[
-                                    styles.button_backward,
-                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
-                                ]}>
-                                    -15
-                                </Text>
-                            )}
-                        </Pressable>
-                        <Pressable 
-                            onPress={() => console.log('<')}
-                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
-                        >
-                            {({ pressed }) => (
-                                <Text style={[
-                                    styles.button_next,
-                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
-                                ]}>
-                                    {"<"}
-                                </Text>
-                            )}
-                        </Pressable>
-                        <Pressable 
-                            onPress={() => setPlay(!play)}
+                    <Pressable
+                        onPress={() => router.push({
+                            pathname: "/(protected)/text-size-selection",
+                            params: { returnTo: pathname },
+                        })}
+                        accessible
+                        accessibilityRole="button"
+                        accessibilityLabel="Text display settings"
+                        style={({ pressed }) => [
+                            styles.icon_button,
+                            { opacity: pressed ? 0.5 : 1 },
+                        ]}
+                    >
+                        <SettingsIcon width={32} height={32} color={'#2B2D42'} />
+                    </Pressable>
+                </View>
+            </View>
+            <View style={styles.controls_container}>
+                <AppText style={styles.navigate_text}>
+                    Navigate media center
+                </AppText>
+                <View style={styles.navigation_pad}>
+                    <View style={styles.navigation_row}>
+                        <View style={styles.empty_button} />
+                        <Pressable
                             style={({ pressed }) => [
-                                styles.button_pause,
+                                styles.button_arrows,
                                 pressed && { backgroundColor: '#8D99AE' }
                             ]}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Navigate up"
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('Up');
+                            }}
                         >
-                            {play ? (
-                                <PlayIcon width={24} height={24} color={'#FFFFFF'}/>
-                            ): (
-                                <PauseIcon width={24} height={24} color={'#FFFFFF'}/>
-                            )
-                            }
+                            <ArrowUpIcon width={32} height={32} color="#FFFFFF" />
                         </Pressable>
-                        <Pressable 
-                            onPress={() => console.log('>')}
-                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+                        <View style={styles.empty_button} />
+                    </View>
+                    <View style={styles.navigation_row}>
+                        <Pressable
+                            style={({ pressed }) => [
+                                styles.button_arrows,
+                                pressed && { backgroundColor: '#8D99AE' }
+                            ]}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Navigate left"
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('Left');
+                            }}
                         >
-                            {({ pressed }) => (
-                                <Text style={[
-                                    styles.button_next,
-                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
-                                ]}>
-                                    {">"}
-                                </Text>
-                            )}
+                            <ArrowLeftIcon width={32} height={32} color="#FFFFFF" />
                         </Pressable>
-                        <Pressable 
-                            onPress={() => console.log('+15')}
-                            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+                        <Pressable
+                            style={({ pressed }) => [
+                                styles.button_ok,
+                                pressed && { backgroundColor: '#5C6378' }
+                            ]}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Validate"
+                            onPress={() => {
+                                mediumHaptic();
+                                console.log('OK');
+                            }}
                         >
-                            {({ pressed }) => (
-                                <Text style={[
-                                    styles.button_backward,
-                                    { color: pressed ? '#8D99AE' : '#2B2D42' }
-                                ]}>
-                                    +15
-                                </Text>
-                            )}
+                            <AppText style={styles.button_ok_text}>OK</AppText>
+                        </Pressable>
+                        <Pressable
+                            style={({ pressed }) => [
+                                styles.button_arrows,
+                                pressed && { backgroundColor: '#8D99AE' }
+                            ]}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Navigate right"
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('Right');
+                            }}
+                        >
+                            <ArrowRightIcon width={32} height={32} color="#FFFFFF" />
                         </Pressable>
                     </View>
+                    <View style={styles.navigation_row}>
+                        <View style={styles.empty_button} />
+                        <Pressable
+                            style={({ pressed }) => [
+                                styles.button_arrows,
+                                pressed && { backgroundColor: '#8D99AE' }
+                            ]}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Navigate down"
+                            onPress={() => {
+                                lightHaptic();
+                                console.log('Down');
+                            }}
+                        >
+                            <ArrowDownIcon width={32} height={32} color="#FFFFFF" />
+                        </Pressable>
+                        <View style={styles.empty_button} />
+                    </View>
                 </View>
-            </View>
-            <Text style={styles.navigate_text}>
-                Navigate media center
-            </Text>
-            <View style={styles.navigation_pad}>
-                <View style={styles.navigation_row}>
-                    <View style={styles.empty_button} />
-                    <Pressable
-                        style={({ pressed }) => [
-                            styles.button_arrows,
-                            pressed && { backgroundColor: '#8D99AE' }
-                        ]}
-                        onPress={() => console.log('Up')}
-                    >
-                        <ArrowUpIcon width={32} height={32} color="#2B2D42" />
-                    </Pressable>
-                    <View style={styles.empty_button} />
-                </View>
-                <View style={styles.navigation_row}>
-                    <Pressable
-                        style={({ pressed }) => [
-                            styles.button_arrows,
-                            pressed && { backgroundColor: '#8D99AE' }
-                        ]}
-                        onPress={() => console.log('Left')}
-                    >
-                        <ArrowLeftIcon width={32} height={32} color="#2B2D42" />
-                    </Pressable>
-                    <Pressable
-                        style={({ pressed }) => [
-                            styles.button_ok,
-                            pressed && { backgroundColor: '#5C6378' }
-                        ]}
-                        onPress={() => console.log('OK')}
-                    >
-                        <Text style={styles.button_ok_text}>OK</Text>
-                    </Pressable>
-                    <Pressable
-                        style={({ pressed }) => [
-                            styles.button_arrows,
-                            pressed && { backgroundColor: '#8D99AE' }
-                        ]}
-                        onPress={() => console.log('Right')}
-                    >
-                        <ArrowRightIcon width={32} height={32} color="#2B2D42" />
-                    </Pressable>
-                </View>
-                <View style={styles.navigation_row}>
-                    <View style={styles.empty_button} />
-                    <Pressable
-                        style={({ pressed }) => [
-                            styles.button_arrows,
-                            pressed && { backgroundColor: '#8D99AE' }
-                        ]}
-                        onPress={() => console.log('Down')}
-                    >
-                        <ArrowDownIcon width={32} height={32} color="#2B2D42" />
-                    </Pressable>
-                    <View style={styles.empty_button} />
-                </View>
-            </View>
-            <View style={{gap: 10, marginTop: -15,}}>
-                <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '80%'}}>
-                    <Text style={styles.volume_text}>Volume</Text>
-                    <Text style={styles.volume_text}>{Math.trunc(volume)}%</Text>
-                </View>
-                <View style={styles.volume_slider}>
-                    <Text style={styles.volume_control}>-</Text>
-                    <Slider
-                            style={{ width: 190, height: 40 }}
-                            minimumValue={0}
-                            maximumValue={100}
+                <View style={styles.volume_container}>
+                    <View style={styles.volume_labels}>
+                        <AppText style={styles.volume_text}>Volume</AppText>
+                        <AppText style={styles.volume_text}>{Math.trunc(volume)}%</AppText>
+                    </View>
+                    <View style={styles.volume_slider}>
+                        <AppText style={styles.volume_control}>-</AppText>
+                        <CustomSlider
                             value={volume}
-                            minimumTrackTintColor="#2B2D42"
-                            maximumTrackTintColor="#A4A5B4"
-                            thumbTintColor="#2B2D42"
-                            onValueChange={(value) => setVolume(value)}
-                            onSlidingComplete={(value) => console.log(value)}
+                            onValueChange={setVolume}
+                            style={{ flex: 1 }}
+                            bckColor='#DCE5F2'
+                            label='Volume'
                         />
-                    <Text style={styles.volume_control}>+</Text>
+                        <AppText style={styles.volume_control}>+</AppText>
+                    </View>
                 </View>
-            </View>
-            <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '90%',}}>
-                <CustomButton
-                    type='primary'
-                    width={158}
-                    height={40}
-                    fontSize={14}
-                    text={"Subtitles: " + subtitleSelected} 
-                    onPress={() => setIsModalOpen(true)}
-                />
-                <CustomButton
-                    type='primary'
-                    width={158}
-                    height={40}
-                    fontSize={14}
-                    text={"Audio: " + audioSelected} 
-                    onPress={() => setIsModalOpen(true)}
-                />
+                <View style={styles.audio_buttons}>
+                    <CustomButton
+                        type='primary'
+                        width={158}
+                        height={48}
+                        fontSize={14}
+                        text={"Subtitles: " + subtitleSelected} 
+                        onPress={() => {
+                            lightHaptic();
+                            setIsModalOpen(true);
+                        }}
+                    />
+                    <CustomButton
+                        type='primary'
+                        width={158}
+                        height={48}
+                        fontSize={14}
+                        text={"Audio: " + audioSelected} 
+                        onPress={() => {
+                            lightHaptic();
+                            setIsModalOpen(true);
+                        }}
+                    />
+                </View>
             </View>
             <Modal
                 visible={isModalOpen}
                 transparent
                 animationType="fade"
-                onRequestClose={() => setIsModalOpen(false)}
+                onRequestClose={() => {
+                    lightHaptic();
+                    setIsModalOpen(false);
+                }}
             >
                 <View style={styles.overlay}>
                     <Pressable
+                        accessible={false}
                         style={StyleSheet.absoluteFill}
-                        onPress={() => setIsModalOpen(false)}
+                        onPress={() => {
+                            lightHaptic();
+                            setIsModalOpen(false);
+                        }}
                     />
                     <View style={styles.modal_container}>
-                        <View style={{gap: 20}}>
-                            <Text style={styles.top_container_body_title}>Subtitles</Text>
-                            <View style={{gap: 10,}}>
-                                {["Off", "French", "English"].map((subtitle) => (
-                                    <Pressable 
-                                        onPress={() => setSubTitles(subtitle)}
-                                        style={() => [
-                                            styles.modal_select,
-                                            subtitleSelected === subtitle && { backgroundColor: '#5C6378'}
-                                        ]}
-                                    >
-                                        <Text 
-                                            style={[
-                                                styles.modal_text,
-                                                subtitleSelected === subtitle && { color: '#f3f3f3'}
-                                            ]}
-                                        >
-                                            {subtitle}
-                                        </Text>
-                                    </Pressable>
-                                ))}
-                            </View>
+                        <View style={styles.modal_header}>
+                            <Pressable
+                                onPress={() => {
+                                    lightHaptic();
+                                    setIsModalOpen(false);
+                                }}
+                                accessible={true}
+                                accessibilityRole="button"
+                                accessibilityLabel="Close"
+                                accessibilityHint="Closes the selection window"
+                                style={styles.close_button}
+                            >
+                                <CancelIcon width={24} height={24} color={'#2B2D42'} />
+                            </Pressable>
                         </View>
-                        <View style={{gap: 20}}>
-                            <Text style={styles.top_container_body_title}>Audio</Text>
-                            <View style={{gap: 10}}>
-                                {["English", "French", "Spanish"].map((audio) => (
-                                    <Pressable
-                                        onPress={() => setAudio(audio)}
-                                        style={() => [
-                                            styles.modal_select,
-                                            audioSelected === audio && { backgroundColor: '#5C6378'}
-                                        ]}
-                                    >
-                                        <Text
-                                            style={[
-                                                styles.modal_text,
-                                                audioSelected === audio && { color: '#f3f3f3'}
+                        <View style={styles.modal_content}>
+                            <View style={{gap: 20}}>
+                                <AppText style={styles.top_container_body_title}>Subtitles</AppText>
+                                <View style={{gap: 10,}}>
+                                    {["Off", "French", "English"].map((subtitle) => (
+                                        <Pressable 
+                                            onPress={() => {
+                                                lightHaptic();
+                                                setSubTitles(subtitle);
+                                            }}
+                                            accessibilityRole="button"
+                                            accessibilityState={{
+                                                selected: subtitleSelected === subtitle,
+                                            }}
+                                            style={() => [
+                                                styles.modal_select,
+                                                subtitleSelected === subtitle && { backgroundColor: '#5C6378'}
                                             ]}
                                         >
-                                            {audio}
-                                        </Text>
-                                    </Pressable>
-                                ))}
+                                            <AppText 
+                                                style={[
+                                                    styles.modal_text,
+                                                    subtitleSelected === subtitle && { color: '#f3f3f3'}
+                                                ]}
+                                            >
+                                                {subtitle}
+                                            </AppText>
+                                        </Pressable>
+                                    ))}
+                                </View>
+                            </View>
+                            <View style={{gap: 20}}>
+                                <AppText style={styles.top_container_body_title}>Audio</AppText>
+                                <View style={{gap: 10}}>
+                                    {["English", "French", "Spanish"].map((audio) => (
+                                        <Pressable
+                                            onPress={() => {
+                                                lightHaptic();
+                                                setAudio(audio);
+                                            }}
+                                            accessibilityRole="button"
+                                            accessibilityState={{
+                                                selected: audioSelected === audio,
+                                            }}
+                                            style={() => [
+                                                styles.modal_select,
+                                                audioSelected === audio && { backgroundColor: '#5C6378'}
+                                            ]}
+                                        >
+                                            <AppText
+                                                style={[
+                                                    styles.modal_text,
+                                                    audioSelected === audio && { color: '#f3f3f3'}
+                                                ]}
+                                            >
+                                                {audio}
+                                            </AppText>
+                                        </Pressable>
+                                    ))}
+                                </View>
                             </View>
                         </View>
                     </View>
@@ -286,32 +298,23 @@ export default function Remote() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        justifyContent: 'flex-start',
-        alignItems: 'center',
         backgroundColor: '#f5f5f5',
-        gap: 20,
+        padding: 30,
     },
-    top_container: {
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
-        width: '90%',
-        borderRadius: 12,
-        paddingHorizontal: 20,
-        paddingVertical: 12,
+    header: {
+        width: '100%',
+        marginBottom: 20,
     },
-    top_container_text: {
-        fontSize: 12,
+    title: {
+        fontSize: 32,
+        fontWeight: 'bold',
+        fontFamily: 'bebas neue',
+        color: '#2B2D42',
+    },
+    light_text: {
+        fontSize: 14,
         fontFamily: 'inter',
         color: '#5C6378',
-        marginBottom: 5,
-    },
-    top_container_body: {
-        marginTop: 5,
-        gap: 10,
-    },
-    image: {
-        width: '100%',
-        height: 117,
-        borderRadius: 6,
     },
     top_container_body_title: {
         fontSize: 18,
@@ -320,61 +323,63 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         fontWeight: '600',
     },
-    top_container_buttons: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-    },
     button_backward: {
         fontSize: 15,
         fontFamily: 'inter',
         color: '#2B2D42',
         fontWeight: '500',
     },
-    button_next: {
-        fontSize: 36,
-        fontFamily: 'inter',
-        color: '#2B2D42',
-        fontWeight: '500',
-    },
-    button_pause: {
-        borderRadius: 30,
-        backgroundColor: '#2B2D42',
-        width: 60,
-        height: 60,
-        justifyContent: 'center',
+    controls_container: {
+        flex: 1,
+        width: '100%',
         alignItems: 'center',
+        justifyContent: 'center',
+        gap: 25,
     },
     navigate_text: {
         fontSize: 15,
         fontFamily: 'inter',
         color: '#5C6378',
+        textAlign: 'center',
+        marginBottom: 30,
     },
     volume_text: {
         fontSize: 13,
         fontFamily: 'inter',
         color: '#5C6378',
     },
-    volume_slider: {
+    volume_container: {
+        width: '100%',
+        gap: 10,
+    },
+    volume_labels: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        width: '80%',
+        width: '100%',
+    },
+    volume_slider: {
+        flexDirection: 'row',
         alignItems: 'center',
+        width: '100%',
+        gap: 20,
         borderRadius: 8,
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        backgroundColor: '#606594',
         paddingHorizontal: 20,
+        height: 48,
     },
     volume_control: {
         fontSize: 20,
         fontFamily: 'inter',
-        color: '#2B2D42',
+        color: '#FFFFFF',
         fontWeight: '500',
     },
     navigation_pad: {
+        width: '100%',
         alignItems: 'center',
         gap: 5,
     },
     navigation_row: {
+        width: '100%',
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
@@ -383,7 +388,7 @@ const styles = StyleSheet.create({
     button_arrows: {
         width: 65,
         height: 55,
-        backgroundColor: '#A4A5B4',
+        backgroundColor: '#606594',
         borderRadius: 10,
         justifyContent: 'center',
         alignItems: 'center',
@@ -405,6 +410,13 @@ const styles = StyleSheet.create({
         fontSize: 16,
         fontWeight: '600',
     },
+    audio_buttons: {
+        width: '100%',
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        gap: 10,
+    },
     overlay: {
         flex: 1,
         backgroundColor: 'rgba(0, 0, 0, 0.8)',
@@ -416,9 +428,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#f3f3f3',
         width: '80%',
         borderRadius: 8,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        padding: 40,
+        padding: 25,
     },
     modal_text: {
         color: '#2B2D42',
@@ -428,8 +438,31 @@ const styles = StyleSheet.create({
     },
     modal_select: {
         width: 80,
-        height: 40,
+        minHeight: 48,
         borderRadius: 8,
+        justifyContent: 'center',
+    },
+    modal_header: {
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+        width: '100%',
+        marginBottom: 10,
+    },
+    close_button: {
+        width: 48,
+        height: 48,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    modal_content: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        gap: 20,
+    },
+    icon_button: {
+        width: 48,
+        height: 48,
+        alignItems: 'center',
         justifyContent: 'center',
     },
 });

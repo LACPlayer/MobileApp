@@ -1,6 +1,8 @@
 import { Pressable, Text, StyleSheet, ViewStyle, DimensionValue } from 'react-native';
+import * as Haptics from 'expo-haptics';
+import AppText from './AppText';
 
-type ButtonType = 'primary' | 'secondary' | 'tertiary' | 'error';
+type ButtonType = 'primary' | 'secondary' | 'tertiary' | 'darkBlue';
 
 interface CustomPressableProps {
     text: string;
@@ -25,21 +27,27 @@ export default function CustomButton({
     }: CustomPressableProps) {
         return (
             <Pressable
-            onPress={onPress}
-            disabled={disabled}
-            style={({ pressed }) => [
-                styles.button,
-                styles[type],
-                { width },
-                { height },
-                pressed && styles.pressed,
-                disabled && styles.disabled,
-                style,
-            ]}
+                onPress={() => { 
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); 
+                    onPress();
+                }}
+                disabled={disabled}
+                style={({ pressed }) => [
+                    styles.button,
+                    styles[type],
+                    { width },
+                    { minHeight: height },
+                    pressed && styles.pressed,
+                    disabled && styles.disabled,
+                    style,
+                ]}
+                accessible
+                accessibilityRole="button"
+                accessibilityState={{ disabled }}
             >
-            <Text style={[styles.text, styles[`${type}Text`], {fontSize}]}>
+            <AppText style={[styles.text, styles[`${type}Text`], {fontSize}]}>
                 {text}
-            </Text>
+            </AppText>
             </Pressable>
     );
 }
@@ -49,16 +57,22 @@ const styles = StyleSheet.create({
         borderRadius: 7.5,
         alignItems: 'center',
         justifyContent: 'center',
+        minHeight: 48,
+        paddingVertical: 8,
+        paddingHorizontal: 10,
     },
 
     primary: {
         backgroundColor: '#2B2D42',
     },
     secondary: {
-        backgroundColor: '#8D99AE',
+        backgroundColor: '#FFFFFF',
     },
     tertiary: {
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        backgroundColor: '#DCE5F2',
+    },
+    darkBlue: {
+        backgroundColor: '#606594',
     },
     text: {
         backgroundColor: 'transparent',
@@ -70,10 +84,13 @@ const styles = StyleSheet.create({
         color: '#FFFFFF',
     },
     secondaryText: {
-        color: '#000000',
+        color: '#2B2D42',
     },
     tertiaryText: {
-        color: '#000000',
+        color: '#2B2D42',
+    },
+    darkBlueText: {
+        color: '#FFFFFF',
     },
     errorText: {
         color: '#F3F3F3',
