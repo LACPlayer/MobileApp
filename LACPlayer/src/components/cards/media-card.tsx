@@ -1,5 +1,5 @@
 import MovieCard from '@/components/cards/movie/movie-card';
-import { Media, MediaType } from '@/types/media';
+import { Media } from '@/types/media';
 import SerieCard from './serie/serie-card';
 import PodcastCard from './podcast/podcast-card';
 import MusicCard from './music/music-card';

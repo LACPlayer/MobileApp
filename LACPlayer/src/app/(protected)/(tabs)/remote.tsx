@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Image, Pressable, Modal } from 'react-native';
+import { View, StyleSheet, Pressable, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomButton from '@/components/button';
 import { useState } from 'react';
@@ -231,7 +231,8 @@ export default function Remote() {
                                 <AppText style={styles.top_container_body_title}>Subtitles</AppText>
                                 <View style={{gap: 10,}}>
                                     {["Off", "French", "English"].map((subtitle) => (
-                                        <Pressable 
+                                        <Pressable
+                                            key={subtitle}
                                             onPress={() => {
                                                 lightHaptic();
                                                 setSubTitles(subtitle);
@@ -262,6 +263,7 @@ export default function Remote() {
                                 <View style={{gap: 10}}>
                                     {["English", "French", "Spanish"].map((audio) => (
                                         <Pressable
+                                            key={audio}
                                             onPress={() => {
                                                 lightHaptic();
                                                 setAudio(audio);

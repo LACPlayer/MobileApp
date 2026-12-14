@@ -1,4 +1,4 @@
-import { Text, StyleSheet, ViewStyle, DimensionValue, View } from 'react-native';
+import { StyleSheet, ViewStyle, DimensionValue, View } from 'react-native';
 import CustomButton from './button';
 import AppText from './AppText';
 

@@ -1,7 +1,6 @@
 import { Music, Track } from '@/types/media';
 import {
     View,
-    Text,
     Image,
     Pressable,
     StyleSheet,
@@ -22,7 +21,7 @@ type Props = {
 export default function MusicDetails({
     media,
 }: Props) {
-    const { queue, setQueue } = useQueueContext();
+    const { setQueue } = useQueueContext();
 
     if (!media) return null;
 

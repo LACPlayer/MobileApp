@@ -1,7 +1,6 @@
 import { Movie } from '@/types/media';
 import {
     View,
-    Text,
     Image,
     ScrollView,
     Pressable,
@@ -22,7 +21,7 @@ type Props = {
 export default function MovieDetails({
     media,
 }: Props) {
-    const { queue, setQueue } = useQueueContext();
+    const { setQueue } = useQueueContext();
 
     if (!media) return null;
 

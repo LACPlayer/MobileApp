@@ -2,7 +2,6 @@ import { Episode, Serie } from '@/types/media';
 import {
     Modal,
     View,
-    Text,
     Image,
     Pressable,
     StyleSheet,
@@ -28,7 +27,7 @@ export default function SerieDetails({
 }: Props) {
     const [seasonSelected, setSeasonSelected] = useState(1);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const { queue, setQueue } = useQueueContext();
+    const { setQueue } = useQueueContext();
 
     if (!media) return null;
 

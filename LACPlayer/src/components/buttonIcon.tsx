@@ -1,4 +1,4 @@
-import { Pressable, Text, StyleSheet, ViewStyle, DimensionValue } from 'react-native';
+import { Pressable, StyleSheet, ViewStyle, DimensionValue } from 'react-native';
 import PlayIcon from '@/assets/images/playIcon.svg';
 import AddQueueIcon from '@/assets/images/addQueue.svg';
 

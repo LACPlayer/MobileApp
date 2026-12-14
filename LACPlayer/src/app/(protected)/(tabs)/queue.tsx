@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
+import { View, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
@@ -12,7 +12,7 @@ export default function Queue() {
     const { queue, setQueue } = useQueueContext();
     const [currentIndex, setCurrentIndex] = useState<number | null>(null);
     const [previousIndex, setPreviousIndex] = useState<number | null>(null);
-    const { center, setCenter } = useMediaCenter();
+    const { center } = useMediaCenter();
     const pathname = usePathname();
 
     function moveQueueItem(previousIndex: number, nextIndex: number) {

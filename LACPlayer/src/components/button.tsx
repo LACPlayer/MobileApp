@@ -1,4 +1,4 @@
-import { Pressable, Text, StyleSheet, ViewStyle, DimensionValue } from 'react-native';
+import { Pressable, StyleSheet, ViewStyle, DimensionValue } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import AppText from './AppText';
 
