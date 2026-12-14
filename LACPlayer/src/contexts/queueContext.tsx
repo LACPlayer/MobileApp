@@ -1,4 +1,4 @@
-import { Episode, Media, Movie, PodcastEpisode, Track } from "@/types/media";
+import { Episode, Movie, PodcastEpisode, Track } from "@/types/media";
 import React, { createContext, useState } from "react";
 
 export type MediaQueue = Movie | Episode | Track | PodcastEpisode;

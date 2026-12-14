@@ -1,0 +1,408 @@
+{
+  "mock": true,
+  "version": 1,
+  "mediaCenter": {
+    "id": "media-center-demo",
+    "name": "Salon",
+    "connectionStatus": "connected"
+  },
+  "generatedAt": "2026-11-10T10:24:00+01:00",
+  "summary": {
+    "movieCount": 10,
+    "seriesCount": 1,
+    "artistCount": 2,
+    "albumCount": 4,
+    "trackCount": 50,
+    "podcastCount": 3,
+    "podcastEpisodeCount": 4
+  },
+  "movies": [
+    {
+      "id": "movie-001",
+      "type": "movie",
+      "title": "Sintel",
+      "originalTitle": "Sintel",
+      "year": 2010,
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Adventure"
+      ],
+      "summary": "Une jeune femme part à la recherche du dragon qu'elle a recueilli et perdu.",
+      "rating": 7.4,
+      "contentRating": "Tous publics",
+      "posterUrl": null,
+      "backdropUrl": null,
+      "isFavorite": true,
+      "watched": true,
+      "progressSeconds": 840,
+      "file": "Sintel.2010.1080p.mkv",
+      "durationSeconds": 840
+    },
+    {
+      "id": "movie-002",
+      "type": "movie",
+      "title": "Tears of Steel",
+      "originalTitle": "Tears of Steel",
+      "year": 2012,
+      "genres": [
+        "Science-fiction",
+        "Action"
+      ],
+      "summary": "À Amsterdam, un groupe de scientifiques tente de sauver le monde d'une menace technologique.",
+      "rating": 6.8,
+      "contentRating": "Tous publics",
+      "posterUrl": null,
+      "backdropUrl": null,
+      "isFavorite": false,
+      "watched": false,
+      "progressSeconds": 0,
+      "file": "Tears.of.Steel.2012.mp4",
+      "durationSeconds": 720
+    },
+    {
+      "id": "movie-003",
+      "type": "movie",
+      "title": "Big Buck Bunny",
+      "originalTitle": "Big Buck Bunny",
+      "year": 2008,
+      "genres": [
+        "Animation",
+        "Comédie"
+      ],
+      "summary": "Un lapin paisible décide de répondre aux provocations de trois petits rongeurs.",
+      "rating": 7.5,
+      "contentRating": "Tous publics",
+      "posterUrl": null,
+      "backdropUrl": null,
+      "isFavorite": true,
+      "watched": true,
+      "progressSeconds": 600,
+      "file": "big_buck_bunny_1080p.mp4",
+      "durationSeconds": 600
+    },
+    {
+      "id": "movie-004",
+      "type": "movie",
+      "title": "Elephants Dream",
+      "originalTitle": "Elephants Dream",
+      "year": 2006,
+      "genres": [
+        "Animation",
+        "Science-fiction"
+      ],
+      "summary": "Deux personnages explorent un monde étrange aux mécanismes mystérieux.",
+      "rating": 6.5,
+      "contentRating": "Tous publics",
+      "posterUrl": null,
+      "backdropUrl": null,
+      "isFavorite": false,
+      "watched": false,
+      "progressSeconds": 125,
+      "file": "elephants_dream.mkv",
+      "durationSeconds": 660
+    },
+    {
+      "id": "movie-005",
+      "type": "movie",
+      "title": "Cosmos Laundromat",
+      "originalTitle": "Cosmos Laundromat",
+      "year": 2015,
+      "genres": [
+        "Animation",
+        "Fantastique"
+      ],
+      "summary": "Un mouton désespéré rencontre un personnage qui lui propose une nouvelle vie.",
+      "rating": 7.0,
+      "contentRating": "Tous publics",
+      "posterUrl": null,
+      "backdropUrl": null,
+      "isFavorite": false,
+      "watched": false,
+      "progressSeconds": 0,
+      "file": "Cosmos_Laundromat.mp4",
+      "durationSeconds": 720
+    },
+    {
+      "id": "movie-006",
+      "type": "movie",
+      "title": "Spring",
+      "originalTitle": "Spring",
+      "year": 2019,
+      "genres": [
+        "Animation",
+        "Nature"
+      ],
+      "summary": "Un berger et son chien affrontent le cycle des saisons dans un paysage fantastique.",
+      "rating": 7.2,
+      "contentRating": "Tous publics",
+      "posterUrl": null,
+      "backdropUrl": null,
+      "isFavorite": false,
+      "watched": false,
+      "progressSeconds": 0,
+      "file": "Spring_2019.webm",
+      "durationSeconds": 480
+    },
+    {
+      "id": "movie-007",
+      "type": "movie",
+      "title": "The Blender Open Movie",
+      "originalTitle": "The Blender Open Movie",
+      "year": 2021,
+      "genres": [
+        "Documentaire",
+        "Animation"
+      ],
+      "summary": "Un aperçu de la création d'un court métrage avec des outils 3D libres.",
+      "rating": 7.1,
+      "contentRating": "Tous publics",
+      "posterUrl": null,
+      "backdropUrl": null,
+      "isFavorite": false,
+      "watched": true,
+      "progressSeconds": 1080,
+      "file": "blender_open_movie.mp4",
+      "durationSeconds": 1080
+    },
+    {
+      "id": "movie-008",
+      "type": "movie",
+      "title": "Agent 327: Operation Barbershop",
+      "originalTitle": "Agent 327: Operation Barbershop",
+      "year": 2017,
+      "genres": [
+        "Animation",
+        "Comédie",
+        "Action"
+      ],
+      "summary": "Un agent secret mène une mission mouvementée dans un salon de coiffure.",
+      "rating": 7.3,
+      "contentRating": "Tous publics",
+      "posterUrl": null,
+      "backdropUrl": null,
+      "isFavorite": true,
+      "watched": false,
+      "progressSeconds": 0,
+      "file": "Agent327_OperationBarbershop.mp4",
+      "durationSeconds": 240
+    },
+    {
+      "id": "movie-009",
+      "type": "movie",
+      "title": "Caminandes: Llamigos",
+      "originalTitle": "Caminandes: Llamigos",
+      "year": 2016,
+      "genres": [
+        "Animation",
+        "Comédie"
+      ],
+      "summary": "Un lama curieux tente de franchir les obstacles qui se dressent sur son chemin.",
+      "rating": 7.0,
+      "contentRating": "Tous publics",
+      "posterUrl": null,
+      "backdropUrl": null,
+      "isFavorite": false,
+      "watched": false,
+      "progressSeconds": 0,
+      "file": "Caminandes_Llamigos.mp4",
+      "durationSeconds": 180
+    },
+    {
+      "id": "movie-010",
+      "type": "movie",
+      "title": "Glass Half",
+      "originalTitle": "Glass Half",
+      "year": 2015,
+      "genres": [
+        "Animation",
+        "Comédie"
+      ],
+      "summary": "Deux critiques d'art débattent de la valeur d'une œuvre.",
+      "rating": 6.9,
+      "contentRating": "Tous publics",
+      "posterUrl": null,
+      "backdropUrl": null,
+      "isFavorite": false,
+      "watched": false,
+      "progressSeconds": 0,
+      "file": "glass_half.mp4",
+      "durationSeconds": 180
+    }
+  ],
+  "series": [
+    {
+      "id": "series-001",
+      "type": "serie",
+      "title": "Open Stories",
+      "year": 2024,
+      "genres": [
+        "Aventure",
+        "Science-fiction"
+      ],
+      "summary": "Une petite équipe explore des mondes et des histoires inattendus.",
+      "posterUrl": null,
+      "backdropUrl": null,
+      "isFavorite": true,
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "episodes": [
+            {
+              "id": "episode-001",
+              "episodeNumber": 1,
+              "title": "Le signal",
+              "summary": "Un signal inconnu est détecté.",
+              "watched": true,
+              "progressSeconds": 1440,
+              "file": "Open.Stories.S01E01.mkv",
+              "durationSeconds": 1440
+            },
+            {
+              "id": "episode-002",
+              "episodeNumber": 2,
+              "title": "La traversée",
+              "summary": "L'équipe décide de suivre la piste.",
+              "watched": false,
+              "progressSeconds": 420,
+              "file": "Open.Stories.S01E02.mkv",
+              "durationSeconds": 1620
+            },
+            {
+              "id": "episode-003",
+              "episodeNumber": 3,
+              "title": "Le retour",
+              "summary": "Un imprévu bouleverse leur mission.",
+              "watched": false,
+              "progressSeconds": 0,
+              "file": "Open.Stories.S01E03.mkv",
+              "durationSeconds": 1560
+            }
+          ]
+        },
+        {
+          "seasonNumber": 2,
+          "episodes": [
+            {
+              "id": "episode-004",
+              "episodeNumber": 1,
+              "title": "Nouveau départ",
+              "summary": "Une nouvelle aventure commence.",
+              "watched": false,
+              "progressSeconds": 0,
+              "file": "Open.Stories.S02E01.mkv",
+              "durationSeconds": 1500
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "music": [
+    {
+      "id": "album-001",
+      "type": "music",
+      "title": "Quiet Places",
+      "artist": "The Ambient Collective",
+      "year": 2023,
+      "coverUrl": null,
+      "tracks": [
+        {
+          "id": "track-001",
+          "trackNumber": 1,
+          "title": "First Light",
+          "durationSeconds": 214,
+          "file": "quiet_places_01.flac"
+        },
+        {
+          "id": "track-002",
+          "trackNumber": 2,
+          "title": "Open Window",
+          "durationSeconds": 186,
+          "file": "quiet_places_02.flac"
+        }
+      ]
+    },
+    {
+      "id": "album-002",
+      "type": "music",
+      "title": "Night Walks",
+      "artist": "The Ambient Collective",
+      "year": 2024,
+      "coverUrl": null,
+      "tracks": []
+    },
+    {
+      "id": "album-003",
+      "type": "music",
+      "title": "Small Horizons",
+      "artist": "Lena Rivers",
+      "year": 2022,
+      "coverUrl": null,
+      "tracks": []
+    }
+  ],
+  "podcasts": [
+    {
+      "id": "podcast-001",
+      "type": "podcast",
+      "title": "Les Curieux",
+      "publisher": "Studio Libre",
+      "description": "Des conversations accessibles autour des sciences et des idées.",
+      "coverUrl": null,
+      "feedUrl": "https://example.org/les-curieux/rss",
+      "episodes": [
+        {
+          "id": "podcast-ep-001",
+          "title": "Pourquoi le ciel est bleu ?",
+          "publishedAt": "2026-10-12",
+          "durationSeconds": 1680,
+          "file": "les_curieux_ciel_bleu.mp3"
+        },
+        {
+          "id": "podcast-ep-002",
+          "title": "Les océans en mouvement",
+          "publishedAt": "2026-10-19",
+          "durationSeconds": 1920,
+          "file": "les_curieux_oceans.mp3"
+        }
+      ]
+    },
+    {
+      "id": "podcast-002",
+      "type": "podcast",
+      "title": "Tech au quotidien",
+      "publisher": "Le Micro Ouvert",
+      "description": "Un regard simple sur les technologies qui façonnent notre quotidien.",
+      "coverUrl": null,
+      "feedUrl": "https://example.org/tech-quotidien/rss",
+      "episodes": [
+        {
+          "id": "podcast-ep-003",
+          "title": "Comprendre le cloud",
+          "publishedAt": "2026-10-28",
+          "durationSeconds": 2040,
+          "file": "tech_cloud.mp3"
+        }
+      ]
+    },
+    {
+      "id": "podcast-003",
+      "type": "podcast",
+      "title": "Balades sonores",
+      "publisher": "Fréquence Nature",
+      "description": "Des promenades audio au cœur de paysages naturels.",
+      "coverUrl": null,
+      "feedUrl": "https://example.org/balades-sonores/rss",
+      "episodes": [
+        {
+          "id": "podcast-ep-004",
+          "title": "Une forêt au petit matin",
+          "publishedAt": "2026-11-02",
+          "durationSeconds": 1500,
+          "file": "balade_foret.mp3"
+        }
+      ]
+    }
+  ]
+}

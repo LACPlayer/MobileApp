@@ -1,5 +1,5 @@
 import { Music } from '@/types/media';
-import { Image, StyleSheet, Text, View, Pressable } from 'react-native';
+import { Image, StyleSheet, View, Pressable } from 'react-native';
 import AppText from '@/components/AppText';
 
 type Props = {

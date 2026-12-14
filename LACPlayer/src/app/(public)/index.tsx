@@ -1,4 +1,4 @@
-import { View, StyleSheet, Pressable, Image } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import CustomButton from '@/components/button';
 import { router } from 'expo-router';
 import AppText from '@/components/AppText';

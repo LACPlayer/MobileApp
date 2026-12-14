@@ -1,10 +1,8 @@
 import { 
     View,
     StyleSheet,
-    Pressable, 
-    TouchableWithoutFeedback, 
-    KeyboardAvoidingView, 
-    Keyboard, 
+    Pressable,
+    KeyboardAvoidingView,
     Platform, 
     ScrollView 
 } from 'react-native';
@@ -23,7 +21,6 @@ export default function Pairing_Code() {
     const [code, setCode] = useState<string>('');
     const [permission, requestPermission] = useCameraPermissions();
     const [showScanner, setShowScanner] = useState(false);
-    const [scanned, setScanned] = useState(false);
     const scanLock = useRef(false);
     const { center } = useLocalSearchParams<{ center: string }>();
     const selectedCenter: MediaCenter = JSON.parse(center);
@@ -36,7 +33,6 @@ export default function Pairing_Code() {
             if (!result.granted) return;
         }
         scanLock.current = false;
-        setScanned(false);
         setShowScanner(true);
     };
 
@@ -77,7 +73,6 @@ export default function Pairing_Code() {
                         onBarcodeScanned={({ data }) => {
                         if (scanLock.current) return;
                             scanLock.current = true;
-                            setScanned(true);
                             console.log('QR Code :', data);
                             setShowScanner(false);
                             router.push('/library');

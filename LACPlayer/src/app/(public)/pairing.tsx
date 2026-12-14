@@ -14,8 +14,7 @@ import AppText from '@/components/AppText';
 export default function Pairing() {
     const [devices, setDevices] = useState<MediaCenter[]>([]);
     const [isSearching, setIsSearching] = useState(false);
-    const [selectedDevice, setSelectedDevice] = useState<MediaCenter>();
-    const { center, setCenter } = useMediaCenter();
+    const { setCenter } = useMediaCenter();
     const { size } = useTextContext();
 
     const tempCenters: MediaCenter[] = [
@@ -35,7 +34,6 @@ export default function Pairing() {
     const shouldScroll = devices.length >= scrollThreshold;
 
     function handleSelectedDevice(center: MediaCenter) {
-        setSelectedDevice(center);
         setCenter(center);
         router.push({
             pathname: '/pairing-code',

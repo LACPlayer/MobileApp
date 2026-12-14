@@ -1,7 +1,6 @@
 import { Podcast, PodcastEpisode } from '@/types/media';
 import {
     View,
-    Text,
     Image,
     Pressable,
     StyleSheet,
@@ -22,7 +21,7 @@ type Props = {
 export default function PodcastDetails({
     media,
 }: Props) {
-    const { queue, setQueue } = useQueueContext();
+    const { setQueue } = useQueueContext();
 
     if (!media) return null;
 

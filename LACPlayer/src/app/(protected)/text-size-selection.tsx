@@ -35,12 +35,14 @@ export default function TextSizeSelection() {
 
     const [sizeSelected, setSizeSelected] = useState(getFirstSize);
 
+    const titleScreen = "Customize your app's readability";
+
     return (
         <SafeAreaView style={styles.container}>
             <View style={{gap: 20,}}>
                 <View style={{gap: 10,}}>
                     <AppText style={styles.title}>Display</AppText>
-                    <AppText style={styles.light_text}>Customize your app's readability</AppText>
+                    <AppText style={styles.light_text}>{titleScreen}</AppText>
                 </View>
                 <View style={styles.border}></View>
                 <View style={{gap: 10,}}>

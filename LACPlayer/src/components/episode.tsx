@@ -1,7 +1,5 @@
-import { Text, StyleSheet, ViewStyle, DimensionValue, View } from 'react-native';
-import CustomButton from '@/components/button';
+import { StyleSheet, ViewStyle, DimensionValue, View } from 'react-native';
 import CustomButtonIcon from './buttonIcon';
-import { Episode, PodcastEpisode } from '@/types/media';
 import AppText from './AppText';
 
 interface CustomLastwatchedProps {

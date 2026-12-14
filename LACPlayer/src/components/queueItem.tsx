@@ -1,10 +1,9 @@
-import { View, Text, Image, Pressable, StyleSheet } from 'react-native';
+import { View, Image, Pressable, StyleSheet } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { Dispatch, SetStateAction } from 'react';
 import { scheduleOnRN } from 'react-native-worklets';
 import Animated, { useSharedValue, useAnimatedStyle } from 'react-native-reanimated';
 import CancelIcon from "@/assets/images/cancelIcon.svg";
-import MoveIcon from "@/assets/images/moveIcon.svg";
 import ArrowQueueDown from "@/assets/images/arrowQueueDown.svg";
 import ArrowQueueUp from "@/assets/images/arrowQueueUp.svg";
 import { MediaQueue } from '@/contexts/queueContext';

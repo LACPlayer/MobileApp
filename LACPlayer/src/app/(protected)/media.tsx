@@ -1,5 +1,4 @@
 import { Media } from '@/types/media';
-import { MediaCenter } from '@/types/mediaCenter';
 import { useLocalSearchParams } from 'expo-router';
 import MovieDetails from '@/components/cards/movie/movie-details';
 import SerieDetails from '@/components/cards/serie/serie-details';
