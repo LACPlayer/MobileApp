@@ -1,28 +1,29 @@
-import { View, Text, StyleSheet, Pressable, Image } from 'react-native';
+import { View, StyleSheet, Pressable, Image } from 'react-native';
 import CustomButton from '@/components/button';
 import { router } from 'expo-router';
+import AppText from '@/components/AppText';
 
 export default function Index() {
     return (
         <View style={styles.container}>
             <View style={styles.text_container}>
-                <Text style={styles.title}>
+                <AppText style={styles.title}>
                     Your media player
-                </Text>
-                <Text style={styles.sub_title}>
+                </AppText>
+                <AppText style={styles.sub_title}>
                     Browse your collection, build a queue and control your media center. All from your phone
-                </Text>
+                </AppText>
                 <View style={styles.steps_container}>
-                    <Text>01  Connect on the same Wi-Fi</Text>
-                    <Text>02  Choose your media center</Text>
-                    <Text>03  Pair once. Press play</Text>
+                    <AppText>01  Connect on the same Wi-Fi</AppText>
+                    <AppText>02  Choose your media center</AppText>
+                    <AppText>03  Pair once. Press play</AppText>
                 </View>
             </View>
             <View style={styles.button_container}>
                 <CustomButton text='Get Started' onPress={() => router.push('/pairing')} width={332}/>
-                <Text style={styles.text_button}>
+                <AppText style={styles.text_button}>
                     Make sure your media center is switched on
-                </Text>
+                </AppText>
             </View>
         </View>
     );

@@ -1,4 +1,5 @@
 import { TextInput, Text, StyleSheet, ViewStyle, DimensionValue, View } from 'react-native';
+import AppText from './AppText';
 
 interface CustomInputTextProps {
     text: string;
@@ -8,6 +9,8 @@ interface CustomInputTextProps {
     width?: DimensionValue;
     style?: ViewStyle;
     value: string;
+    accessibilityLabel?: string;
+    accessibilityHint?: string;
 }
 
 export default function CustomInputText({
@@ -18,12 +21,14 @@ export default function CustomInputText({
     width = '100%',
     style,
     value,
+    accessibilityLabel,
+    accessibilityHint,
     }: CustomInputTextProps) {
         return (
             <View style={[styles.input_text, { width }]}>
-                {isText && <Text style={styles.text}>
+                {isText && <AppText style={styles.text}>
                     {text}
-                </Text>}
+                </AppText>}
                 <TextInput
                     style={[styles.input, { width }, style]}
                     value={value}
@@ -32,6 +37,8 @@ export default function CustomInputText({
                     placeholderTextColor="#757E93"
                     keyboardType='default'
                     selectionColor="#2B2D42"
+                    accessibilityLabel={accessibilityLabel || text || placeholder}
+                    accessibilityHint={accessibilityHint}
                 />
             </View>
     );

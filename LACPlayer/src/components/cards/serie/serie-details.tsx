@@ -16,6 +16,8 @@ import LastWatched from '@/components/lastWatched';
 import CustomButton from '@/components/button';
 import EpisodeCard from '@/components/episode';
 import Toast from 'react-native-toast-message';
+import CancelIcon from "@/assets/images/cancelIcon.svg";
+import AppText from '@/components/AppText';
 
 type Props = {
     media: Serie | null;
@@ -53,10 +55,21 @@ export default function SerieDetails({
         <SafeAreaView style={{flex: 1, backgroundColor: '#f5f5f5'}}>
             <View style={styles.container}>    
                 <View style={styles.text_container}>
-                    <Pressable onPress={() => router.push("/library")}>
-                        <Text style={styles.back_button_text}>
+                    <Pressable 
+                        onPress={() => router.push("/library")}
+                        style={{
+                            minWidth: 48,
+                            minHeight: 48,
+                            justifyContent: 'center',
+                        }}
+                        accessible
+                        accessibilityRole="button"
+                        accessibilityLabel="Back to library"
+                        accessibilityHint="Returns to the media library"
+                    >
+                        <AppText style={styles.back_button_text}>
                             ‹  Library
-                        </Text>
+                        </AppText>
                     </Pressable>
                 </View>
                 <ScrollView
@@ -71,11 +84,11 @@ export default function SerieDetails({
                             resizeMode="cover"
                         />
                         <View style={{ flex: 1, minWidth: 0, gap: 10 }}>
-                            <Text style={styles.title}>{media.title}</Text>
-                            <Text style={styles.details}>Series · {media.year} · {media.genres?.join(" · ")}</Text>
+                            <AppText style={styles.title}>{media.title}</AppText>
+                            <AppText style={styles.details}>Series · {media.year} · {media.genres?.join(" · ")}</AppText>
                         </View>
                     </View>
-                    <Text style={styles.summary}>{media.summary}</Text>
+                    <AppText style={styles.summary}>{media.summary}</AppText>
                     <LastWatched
                         text='S1 · Ep. 2 · Les traces'
                         progressTime={520}
@@ -84,7 +97,7 @@ export default function SerieDetails({
                         isMovie={false}
                     />
                     <View style={styles.season_picker}>
-                        <Text style={styles.episodes}>Episodes</Text>
+                        <AppText style={styles.episodes}>Episodes</AppText>
                         <CustomButton
                             type='primary'
                             width={'40%'}
@@ -118,29 +131,48 @@ export default function SerieDetails({
             >
                 <View style={styles.overlay}>
                     <Pressable
+                        accessible={false}
                         style={StyleSheet.absoluteFill}
                         onPress={() => setIsModalOpen(false)}
                     />
                     <View style={styles.modal_container}>
-                        <View style={{gap: 20}}>
-                            <Text style={styles.title}>Seasons</Text>
+                        <View style={styles.modal_header}>
+                            <Pressable
+                                onPress={() => setIsModalOpen(false)}
+                                accessible={true}
+                                accessibilityRole="button"
+                                accessibilityLabel="Close"
+                                accessibilityHint="Closes the season selection window"
+                                style={styles.close_button}
+                            >
+                                <CancelIcon width={24} height={24} />
+                            </Pressable>
+                        </View>
+                        <View style={{gap: 10, alignItems: 'center',}}>
+                            <AppText style={styles.title}>Seasons</AppText>
                             {media.seasons?.map((season) => (
                                 <Pressable
                                     key={season.seasonNumber}
                                     onPress={() => setSeasonSelected(season.seasonNumber)}
+                                    accessible
+                                    accessibilityRole="button"
+                                    accessibilityLabel={`Season ${season.seasonNumber}`}
+                                    accessibilityState={{
+                                        selected: seasonSelected === season.seasonNumber,
+                                    }}
                                     style={() => [
                                         styles.modal_select,
                                         seasonSelected === season.seasonNumber && { backgroundColor: '#5C6378'}
                                     ]}
                                 >
-                                    <Text 
+                                    <AppText 
                                         style={[
                                             styles.modal_text,
                                             seasonSelected === season.seasonNumber && { color: '#f3f3f3'}
                                         ]}
                                     >
                                         Season {season.seasonNumber}
-                                    </Text>
+                                    </AppText>
                                 </Pressable>
                             ))}
                         </View>
@@ -221,9 +253,10 @@ const styles = StyleSheet.create({
     modal_container: {
         backgroundColor: '#f3f3f3',
         borderRadius: 8,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        padding: 40,
+        padding: 20,
+        width: '85%',
+        maxWidth: 400,
+        maxHeight: '85%',
     },
     modal_text: {
         color: '#2B2D42',
@@ -232,9 +265,23 @@ const styles = StyleSheet.create({
         textAlign: 'center',
     },
     modal_select: {
-        width: 80,
-        height: 40,
+        minWidth: 120,
+        minHeight: 48,
+        paddingHorizontal: 12,
+        paddingVertical: 8,
         borderRadius: 8,
         justifyContent: 'center',
+        alignItems: 'center',
+    },
+    modal_header: {
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+        width: '100%',
+    },
+    close_button: {
+        width: 48,
+        height: 48,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
 });

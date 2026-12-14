@@ -1,6 +1,5 @@
-import { Music, Podcast, Serie, Track } from '@/types/media';
+import { Music, Track } from '@/types/media';
 import {
-    Modal,
     View,
     Text,
     Image,
@@ -14,6 +13,7 @@ import { useQueueContext } from '@/hooks/useQueue';
 import CustomButton from '@/components/button';
 import TrackCard from '@/components/track';
 import Toast from 'react-native-toast-message';
+import AppText from '@/components/AppText';
 
 type Props = {
     media: Music | null;
@@ -56,10 +56,21 @@ export default function MusicDetails({
         <SafeAreaView style={{flex: 1, backgroundColor: '#f5f5f5'}}>
             <View style={styles.container}>    
                 <View style={styles.text_container}>
-                    <Pressable onPress={() => router.push("/library")}>
-                        <Text style={styles.back_button_text}>
+                    <Pressable
+                        onPress={() => router.push("/library")}
+                        accessible
+                        accessibilityRole="button"
+                        accessibilityLabel="Back to library"
+                        accessibilityHint="Returns to the media library"
+                        style={{
+                            minWidth: 48,
+                            minHeight: 48,
+                            justifyContent: 'center',
+                        }}
+                    >
+                        <AppText style={styles.back_button_text}>
                             ‹  Library
-                        </Text>
+                        </AppText>
                     </Pressable>
                 </View>
                 <ScrollView
@@ -74,8 +85,8 @@ export default function MusicDetails({
                             resizeMode="cover"
                         />
                         <View style={{ flex: 1, minWidth: 0, gap: 10 }}>
-                            <Text style={styles.title}>{media.title}</Text>
-                            <Text style={styles.details}>Album · {media.artist} · {media.year} · {media.tracks.length} tracks</Text>
+                            <AppText style={styles.title}>{media.title}</AppText>
+                            <AppText style={styles.details}>Album · {media.artist} · {media.year} · {media.tracks.length} tracks</AppText>
                         </View>
                     </View>
                     <View style={{flexDirection: 'row', justifyContent: 'space-between', gap: 10,}}>
@@ -83,18 +94,18 @@ export default function MusicDetails({
                             text='Play album'
                             onPress={() => console.log("Play album")}
                             fontSize={16}
-                            width={'45%'}
+                            width={'40%'}
                         />
                         <CustomButton
                             text='+ Queue album'
                             onPress={() => handleAddAlbumToQueue(media.tracks, media.title)}
                             fontSize={16}
-                            width={'45%'}
-                            type='tertiary'
+                            width={'55%'}
+                            type='darkBlue'
                         />
                     </View>
                     <View style={styles.season_picker}>
-                        <Text style={styles.episodes}>Episodes</Text>
+                        <AppText style={styles.episodes}>Tracks</AppText>
                     </View>
                     <View style={{gap: 20,}}>
                         {media.tracks.map((track, index) => (
@@ -167,35 +178,5 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-    },
-    picker: {
-        height: 50,
-        width: '100%',
-    },
-    overlay: {
-        flex: 1,
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 15,
-    },
-    modal_container: {
-        backgroundColor: '#f3f3f3',
-        borderRadius: 8,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        padding: 40,
-    },
-    modal_text: {
-        color: '#2B2D42',
-        fontSize: 14,
-        fontWeight: '600',
-        textAlign: 'center',
-    },
-    modal_select: {
-        width: 80,
-        height: 40,
-        borderRadius: 8,
-        justifyContent: 'center',
     },
 });

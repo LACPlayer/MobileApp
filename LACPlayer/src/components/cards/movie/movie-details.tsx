@@ -1,6 +1,5 @@
 import { Movie } from '@/types/media';
 import {
-    Modal,
     View,
     Text,
     Image,
@@ -14,6 +13,7 @@ import { useQueueContext } from '@/hooks/useQueue';
 import CustomButton from '@/components/button';
 import LastWatched from '@/components/lastWatched';
 import Toast from 'react-native-toast-message';
+import AppText from '@/components/AppText';
 
 type Props = {
     media: Movie | null;
@@ -46,54 +46,71 @@ export default function MovieDetails({
     }
 
     return (
-        <SafeAreaView style={{flex: 1, backgroundColor: '#f5f5f5'}}>
-            <View style={styles.container}>    
+        <SafeAreaView style={{ flex: 1, backgroundColor: '#f5f5f5' }}>
+            <View style={styles.container}>
                 <View style={styles.text_container}>
-                    <Pressable onPress={() => router.push("/library")}>
-                        <Text style={styles.back_button_text}>
+                    <Pressable
+                        onPress={() => router.push("/library")}
+                        style={{
+                            minWidth: 48,
+                            minHeight: 48,
+                            justifyContent: 'center',
+                        }}
+                        accessible
+                        accessibilityRole="button"
+                        accessibilityLabel="Back to library"
+                        accessibilityHint="Returns to the media library"
+                    >
+                        <AppText style={styles.back_button_text}>
                             ‹  Library
-                        </Text>
+                        </AppText>
                     </Pressable>
                 </View>
-                <View style={styles.content}>
-                    <Image
-                        source={require('@/assets/images/icon.png')}
-                        style={styles.image}
-                        resizeMode="cover"
-                    />
-                    <View style={{gap: 10}}>
-                        <Text style={styles.title}>{media.title}</Text>
-                        <Text style={styles.details}>Movie · {media.year} · {media.genres?.join(" · ")} · {media.durationSeconds !== undefined ? (media.durationSeconds / 60) + "min" : ''}</Text>
-                    </View>
-                    <Text style={styles.summary}>{media.summary}</Text>
-                </View>
-                <View style={{gap: 20, marginTop: 20,}}>
-                    <LastWatched
-                        text='Last watched'
-                        progressTime={media.progressSeconds !== undefined ? media.progressSeconds : 0}
-                        totalTime={media.durationSeconds !== undefined ? media.durationSeconds / 60 : 0}
-                        progress={getProgress()}
-                        isMovie={true}
-                    />
-                    <View style={{gap: 10,}}>
-                        <CustomButton
-                            text='Add movie to queue'
-                            fontSize={16}
-                            height={50}
-                            onPress={() => handleAddToQueue(media)}
-                            type='primary'
-
+                <ScrollView
+                    style={{ flex: 1 }}
+                    contentContainerStyle={styles.scroll_content}
+                    showsVerticalScrollIndicator={false}
+                >
+                    <View style={styles.content}>
+                        <Image
+                            source={require('@/assets/images/icon.png')}
+                            style={styles.image}
+                            resizeMode="cover"
                         />
-                        <CustomButton
-                            text='Restart movie'
-                            fontSize={16}
-                            height={50}
-                            onPress={() => console.log("Restart movie")}
-                            type='tertiary'
-
-                        />
+                        <View style={{ gap: 10 }}>
+                            <AppText style={styles.title}>{media.title}</AppText>
+                            <AppText style={styles.details}>
+                                Movie · {media.year} · {media.genres?.join(" · ")} · {media.durationSeconds !== undefined ? (media.durationSeconds / 60) + "min" : ''}
+                            </AppText>
+                        </View>
+                        <AppText style={styles.summary}>{media.summary}</AppText>
                     </View>
-                </View>
+                    <View style={{ gap: 20, marginTop: 20 }}>
+                        <LastWatched
+                            text='Last watched'
+                            progressTime={media.progressSeconds !== undefined ? media.progressSeconds : 0}
+                            totalTime={media.durationSeconds !== undefined ? media.durationSeconds / 60 : 0}
+                            progress={getProgress()}
+                            isMovie={true}
+                        />
+                        <View style={{ gap: 10 }}>
+                            <CustomButton
+                                text='Add movie to queue'
+                                fontSize={16}
+                                height={50}
+                                onPress={() => handleAddToQueue(media)}
+                                type='primary'
+                            />
+                            <CustomButton
+                                text='Restart movie'
+                                fontSize={16}
+                                height={50}
+                                onPress={() => console.log("Restart movie")}
+                                type='darkBlue'
+                            />
+                        </View>
+                    </View>
+                </ScrollView>
             </View>
         </SafeAreaView>
     );
@@ -121,7 +138,10 @@ const styles = StyleSheet.create({
     content: {
         width: '100%',
         gap: 15,
-        marginTop: -10,
+    },
+    scroll_content: {
+        flexGrow: 1,
+        paddingBottom: 30,
     },
     image: {
         width: '100%',

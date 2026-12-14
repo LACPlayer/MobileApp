@@ -1,6 +1,5 @@
 import { Podcast, PodcastEpisode } from '@/types/media';
 import {
-    Modal,
     View,
     Text,
     Image,
@@ -14,6 +13,7 @@ import { useQueueContext } from '@/hooks/useQueue';
 import LastWatched from '@/components/lastWatched';
 import EpisodeCard from '@/components/episode';
 import Toast from 'react-native-toast-message';
+import AppText from '@/components/AppText';
 
 type Props = {
     media: Podcast | null;
@@ -51,10 +51,21 @@ export default function PodcastDetails({
         <SafeAreaView style={{flex: 1, backgroundColor: '#f5f5f5'}}>
             <View style={styles.container}>    
                 <View style={styles.text_container}>
-                    <Pressable onPress={() => router.push("/library")}>
-                        <Text style={styles.back_button_text}>
+                    <Pressable 
+                        onPress={() => router.push("/library")}
+                        accessible
+                        accessibilityRole="button"
+                        accessibilityLabel="Back to library"
+                        accessibilityHint="Returns to the media library"
+                        style={{
+                            minWidth: 48,
+                            minHeight: 48,
+                            justifyContent: 'center',
+                        }}
+                    >
+                        <AppText style={styles.back_button_text}>
                             ‹  Library
-                        </Text>
+                        </AppText>
                     </Pressable>
                 </View>
                 <ScrollView
@@ -69,11 +80,11 @@ export default function PodcastDetails({
                             resizeMode="cover"
                         />
                         <View style={{ flex: 1, minWidth: 0, gap: 10 }}>
-                            <Text style={styles.title}>{media.title}</Text>
-                            <Text style={styles.details}>Podcast · {media.episodes.length} episodes</Text>
+                            <AppText style={styles.title}>{media.title}</AppText>
+                            <AppText style={styles.details}>Podcast · {media.episodes.length} episodes</AppText>
                         </View>
                     </View>
-                    <Text style={styles.summary}>{media.description}</Text>
+                    <AppText style={styles.summary}>{media.description}</AppText>
                     <LastWatched
                         text='S1 · Ep. 2 · Les traces'
                         progressTime={320}
@@ -82,7 +93,7 @@ export default function PodcastDetails({
                         isMovie={false}
                     />
                     <View style={styles.season_picker}>
-                        <Text style={styles.episodes}>Episodes</Text>
+                        <AppText style={styles.episodes}>Episodes</AppText>
                     </View>
                     <View style={{gap: 20,}}>
                         {media.episodes.map((episode, index) => (
@@ -168,24 +179,5 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         padding: 15,
-    },
-    modal_container: {
-        backgroundColor: '#f3f3f3',
-        borderRadius: 8,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        padding: 40,
-    },
-    modal_text: {
-        color: '#2B2D42',
-        fontSize: 14,
-        fontWeight: '600',
-        textAlign: 'center',
-    },
-    modal_select: {
-        width: 80,
-        height: 40,
-        borderRadius: 8,
-        justifyContent: 'center',
     },
 });
