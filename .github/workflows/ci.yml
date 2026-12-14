@@ -1,0 +1,107 @@
+
+name: Mobile CI/CD
+
+on:
+  pull_request:
+    branches:
+      - dev
+      - main
+  push:
+    branches:
+      - main
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Vérifier le code
+        run: npm run lint
+
+      # - name: Tests mobiles
+      #   run: npm test
+
+  mobile-build-check:
+    name: Vérifier le build mobile
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Vérifier le build iOS
+        run: npx expo export --platform ios
+
+  build-ios:
+    name: Build iOS Simulator
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [lint, mobile-build-check]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Générer le build iOS
+        id: build
+        run: |
+          BUILD_JSON=$(npx eas-cli build --platform ios --profile ci --non-interactive --wait --json)
+          BUILD_ID=$(echo "$BUILD_JSON" | jq -r '.[0].id')
+
+          echo "Build ID : $BUILD_ID"
+          echo "build_id=$BUILD_ID" >> "$GITHUB_OUTPUT"
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Télécharger le build iOS
+        run: |
+          mkdir -p artifacts
+
+          BUILD_URL=$(npx eas-cli build:view "${{ steps.build.outputs.build_id }}" --json | jq -r '.artifacts.buildUrl')
+
+          if [ -z "$BUILD_URL" ] || [ "$BUILD_URL" = "null" ]; then
+            echo "Impossible de récupérer l'URL du build"
+            exit 1
+          fi
+
+          curl -L "$BUILD_URL" -o artifacts/ios-simulator.tar.gz
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Publier l'artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-ios-simulator
+          path: artifacts/ios-simulator.tar.gz
+          retention-days: 14
