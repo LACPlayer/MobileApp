@@ -5,7 +5,10 @@ import { scheduleOnRN } from 'react-native-worklets';
 import Animated, { useSharedValue, useAnimatedStyle } from 'react-native-reanimated';
 import CancelIcon from "@/assets/images/cancelIcon.svg";
 import MoveIcon from "@/assets/images/moveIcon.svg";
+import ArrowQueueDown from "@/assets/images/arrowQueueDown.svg";
+import ArrowQueueUp from "@/assets/images/arrowQueueUp.svg";
 import { MediaQueue } from '@/contexts/queueContext';
+import AppText from './AppText';
 
 interface QueueItemProps {
     media: MediaQueue;
@@ -54,6 +57,7 @@ export default function QueueItem({
         }));
 
         const panGesture = usePanGesture({
+            activateAfterLongPress: 400,
             onUpdate: (event) => {
                 translationY.value = event.translationY;
                 const diffIndex = Math.round(translationY.value / ITEM_HEIGHT);
@@ -77,82 +81,141 @@ export default function QueueItem({
             }
         })
 
+        const handleMoveUp = () => {
+            if (index > 0) {
+                moveQueueItem(index, index - 1);
+            }
+        };
+
+        const handleMoveDown = () => {
+            if (index < listLength - 1) {
+                moveQueueItem(index, index + 1);
+            }
+        };
+
         function formatDuration(totalSeconds: number): string {
             const hours = Math.floor(totalSeconds / 3600);
             const minutes = Math.floor((totalSeconds % 3600) / 60);
             const seconds = Math.floor(totalSeconds % 60);
-
             const format = (value: number) => value.toString().padStart(2, '0');
 
             if (hours > 0) {
                 return `${hours}:${format(minutes)}:${format(seconds)}`;
             }
-
             return `${minutes}:${format(seconds)}`;
         }
 
+        function formatAccessibleDuration(totalSeconds: number): string {
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = Math.floor(totalSeconds % 60);
+            const parts = [];
+
+            if (hours > 0) {
+                parts.push(`${hours} hours`);
+            }
+            if (minutes > 0) {
+                parts.push(`${minutes} minutes`);
+            }
+            if (seconds > 0 || parts.length === 0) {
+                parts.push(`${seconds} seconds`);
+            }
+            return parts.join(' and ');
+        }
+
         return (
-            <Animated.View 
-                style={[
-                    styles.card_container,
-                    animatedStyle,
-                    index === 0 && {backgroundColor: '#2B2D42'},
-                ]}
-            >
-                <View style={styles.card_container_left}>
-                    <Image
-                        source={require('@/assets/images/icon.png')}
-                        style={styles.image}
-                        resizeMode="cover"
-                    />
-                    <View style={styles.card_text_container}>
-                        <Text 
-                            style={[
-                                styles.card_title,
-                                index === 0 && {color: '#FFFFFF'},
-                            ]}
-                        >
-                            {media.title}
-                        </Text>
-                        <Text 
-                            style={[
-                                styles.card_time,
-                                index === 0 && {color: '#FFFFFF'},
-                            ]}
-                        >
-                            {media.durationSeconds !== undefined ? formatDuration(media.durationSeconds) : ''}
-                        </Text>
+            <GestureDetector gesture={panGesture}>
+                <Animated.View 
+                    style={[
+                        styles.card_container,
+                        animatedStyle,
+                        index === 0 && {backgroundColor: '#2B2D42'},
+                    ]}
+                >
+                    <View style={styles.card_container_left}>
+                        <Image
+                            source={require('@/assets/images/icon.png')}
+                            style={styles.image}
+                            resizeMode="cover"
+                        />
+                        <View style={styles.card_text_container}>
+                            <AppText 
+                                style={[
+                                    styles.card_title,
+                                    index === 0 && {color: '#FFFFFF'},
+                                ]}
+                            >
+                                {media.title}
+                            </AppText>
+                            <AppText 
+                                style={[
+                                    styles.card_time,
+                                    index === 0 && {color: '#FFFFFF'},
+                                ]}
+                                accessibilityLabel={
+                                    media.durationSeconds !== undefined
+                                        ? formatAccessibleDuration(media.durationSeconds)
+                                        : ''
+                                }
+                            >
+                                {media.durationSeconds !== undefined ? formatDuration(media.durationSeconds) : ''}
+                            </AppText>
+                        </View>
                     </View>
-                </View>
-                <View style={styles.icons_container}>
-                    <GestureDetector gesture={panGesture}>
-                        <Pressable>
-                            <MoveIcon 
+                    <View style={styles.icons_container}>
+                        <Pressable
+                            style={styles.icon_button}
+                            onPress={handleMoveUp}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Move up"
+                            accessibilityHint="Move media one position up"
+                        >
+                            <ArrowQueueUp 
                                 width={25} 
                                 height={25} 
-                                color={index === 0 ? '#FFFFFF' : '#2B2D42'}
+                                color={'#FFFFFF'}
                             />
                         </Pressable>
-                    </GestureDetector>
-                    <Pressable 
-                        onPress={() => setMediaList((previous) => 
-                            previous.filter((currentMedia) => !compareMedias(currentMedia, media))
-                        )}
-                    >
-                        <CancelIcon 
-                            width={25} 
-                            height={25} 
-                            color={index === 0 ? '#FFFFFF' : '#2B2D42'}
-                        />
-                    </Pressable>
-                </View>
-            </Animated.View>
+                        <Pressable
+                            style={styles.icon_button}
+                            onPress={handleMoveDown}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel="Move down"
+                            accessibilityHint="Move media one position down"
+                        >
+                            <ArrowQueueDown 
+                                width={25} 
+                                height={25} 
+                                color={'#FFFFFF'}
+                            />
+                        </Pressable>
+                        <Pressable
+                            style={styles.icon_button}
+                            onPress={() => setMediaList((previous) => 
+                                previous.filter((currentMedia) => !compareMedias(currentMedia, media))
+                            )}
+                            accessible
+                            accessibilityRole="button"
+                            accessibilityLabel={`Remove ${media.title} from queue`}
+                            accessibilityHint="Remove this media from the queue"
+                        >
+                            <CancelIcon 
+                                width={25} 
+                                height={25} 
+                                color={'#FFFFFF'}
+                            />
+                        </Pressable>
+                    </View>
+                </Animated.View>
+            </GestureDetector>
         )
 }
 
 const styles = StyleSheet.create({
     card_container: {
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        backgroundColor: '#606594',
         flexDirection: 'row',
         justifyContent: 'space-between',
         width: '100%',
@@ -161,9 +224,13 @@ const styles = StyleSheet.create({
     },
     icons_container: {
         flexDirection: 'row',
-        gap: 10,
         alignItems: 'center',
-        paddingRight: 15,
+    },
+    icon_button: {
+        width: 48,
+        height: 48,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
     card_container_left: {
         flexDirection: 'row',
@@ -174,13 +241,13 @@ const styles = StyleSheet.create({
     card_title: {
         fontSize: 16,
         fontFamily: 'inter',
-        color: '#2B2D42',
+        color: '#FFFFFF',
         flexWrap: 'wrap',
     },
     card_time: {
         fontSize: 13,
         fontFamily: 'inter',
-        color: '#5C6378'
+        color: '#FFFFFF'
     },
     card_text_container: {
         gap: 10,

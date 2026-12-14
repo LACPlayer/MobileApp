@@ -2,6 +2,7 @@ import { Text, StyleSheet, ViewStyle, DimensionValue, View } from 'react-native'
 import CustomButton from '@/components/button';
 import CustomButtonIcon from './buttonIcon';
 import { Episode, PodcastEpisode } from '@/types/media';
+import AppText from './AppText';
 
 interface CustomLastwatchedProps {
     text: string;
@@ -37,13 +38,24 @@ export default function EpisodeCard({
         return (
             <View style={[styles.container, { width }]}>
                 <View style={styles.content}>
-                    <Text style={styles.title}>
+                    <AppText style={styles.title}>
                         {text}
-                    </Text>
-                    <Text style={styles.text}>
+                    </AppText>
+                    <AppText style={styles.text}>
                         {displayTime()}
-                    </Text>
-                    <View style={styles.progressBar}>
+                    </AppText>
+                    <View 
+                        style={styles.progressBar}
+                        accessible={true}
+                        accessibilityRole="progressbar"
+                        accessibilityLabel="Episode playback progress"
+                        accessibilityValue={{
+                            min: 0,
+                            max: 100,
+                            now: Math.round(percentage),
+                            text: `${Math.round(percentage)}%`,
+                        }}
+                    >
                         <View style={[
                             styles.progressBar_pourcentage,
                             { width: `${percentage}%` },
@@ -55,10 +67,13 @@ export default function EpisodeCard({
                         width={50}
                         height={48}
                         isPlayIcon={true}
-                        iconColor='#f2f2f2'
+                        iconColor='#2B2D42'
                         iconHeight={20}
                         iconWidth={20}
                         onPress={() => console.log("Resume ")}
+                        type='secondary'
+                        accessibilityLabel={`Play ${text}`}
+                        accessibilityHint="Play this episode"
                     />
                     <CustomButtonIcon
                         width={50}
@@ -69,6 +84,8 @@ export default function EpisodeCard({
                         iconWidth={20}
                         onPress={onAddToQueue}
                         type='tertiary'
+                        accessibilityLabel={`Add ${text} to queue`}
+                        accessibilityHint="Add this episode to queue"
                     />
                 </View>
             </View>
@@ -77,7 +94,7 @@ export default function EpisodeCard({
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: 'rgba(164, 165, 180, 0.29)',
+        backgroundColor: '#606594',
         borderRadius: 8,
         padding: 20,
         flexDirection: 'row',
@@ -92,35 +109,27 @@ const styles = StyleSheet.create({
     text: {
         fontSize: 13,
         fontFamily: 'inter',
-        color: '#5C6378',
+        color: '#E2E8F0',
         lineHeight: 21,
     },
     title: {
         fontSize: 14,
         fontWeight: '800',
         fontFamily: 'inter',
-        color: '#2B2D42',
-    },
-    input: {
-        height: 50,
-        backgroundColor: '#F3F3F3',
-        borderWidth: 1.5,
-        borderColor: '#8D99AE',
-        borderRadius: 13,
-        paddingHorizontal: 25,
-        fontSize: 16,
-        color: '#2B2D42',
+        color: '#FFFFFF',
     },
     progressBar: {
         width: '100%',
         height: 6,
-        backgroundColor: '#8D99AE',
+        backgroundColor: '#DCE5F2',
         borderRadius: 10,
         overflow: 'hidden',
     },
     progressBar_pourcentage: {
         height: '100%',
         backgroundColor: '#2B2D42',
+        borderColor: '#ffffff',
+        borderWidth: 1,
         borderRadius: 10,
     },
     boutons_container: {
