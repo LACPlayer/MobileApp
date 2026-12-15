@@ -177,6 +177,12 @@ Additional documentation is available in the `docs/` directory.
 | ------------ | --------------- |
 
 
+## Use of AI
+
+ChatGPT was used to help understand technical concepts such as accessibility with React Native and component animations. The AI was used to understand and help with implementing the accessibility part of the slider component, as well as guide the developer through the process of animating and handling drag gestures to change the position of an item. 
+
+The Figma AI agent was also used to help create the mobile application mockups. The team defined the color palette and structure of each screen while the AI agent helped with the implementation.
+
 ## Contributing
 
 Contributions are welcome!
