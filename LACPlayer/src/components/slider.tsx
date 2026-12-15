@@ -35,8 +35,8 @@ export default function CustomSlider({
     const handleTouch = (pageX: number) => {
         if (sliderWidth === 0) return;
 
-        const positionDansSlider = pageX - sliderX;
-        const percentage = Math.max(0, Math.min(1, positionDansSlider / sliderWidth));
+        const positionInSlider = pageX - sliderX;
+        const percentage = Math.max(0, Math.min(1, positionInSlider / sliderWidth));
         const newValue = minimumValue + percentage * (maximumValue - minimumValue);
 
         onValueChange(newValue);
