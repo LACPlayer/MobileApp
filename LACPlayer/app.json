@@ -1,5 +1,6 @@
 {
   "expo": {
+    "owner": "lacplayer",
     "name": "LACPlayer",
     "slug": "LACPlayer",
     "version": "1.0.0",
