@@ -175,7 +175,7 @@ Additional documentation is available in the `docs/` directory.
 
 | **Document** | **Description** |
 | ------------ | --------------- |
-
+| [Remote control (user guide)](docs/remoteControl.md) | A document to explain how to install and use the remote control
 
 ## Use of AI
 
