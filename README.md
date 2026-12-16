@@ -5,8 +5,6 @@ LACPlayer Mobile is a native mobile application built with React Native and Expo
 
 ## Screenshots
 
-<!-- Add application screenshots here. -->
-
 | Screen | Description |
 | ------ | ----------- |
 | ![Library](./docs/images/library.jpeg) | Media library |
@@ -131,15 +129,9 @@ Create an iOS preview build:
 eas build --platform ios --profile preview
 ```
 
-Create an iOS production build:
-
-```bash
-eas build --platform ios --profile production
-```
-
 Builds are generated using Expo's cloud infrastructure.
 
-**Note:** Only registered iOS devices included in the Ad Hoc provisioning profile can install development and preview builds distributed this way. When a new device is added, the provisioning profile must be updated and a new build generated before that device can install it.
+**Note:** iOS builds distributed through Ad Hoc provisioning (build development and preview) can only be installed on registered devices included in the provisioning profile. When a new device is added, the provisioning profile must be updated and a new build generated before that device can install it.
 
 ## Build Commands
 
@@ -176,6 +168,7 @@ Additional documentation is available in the `docs/` directory.
 | **Document** | **Description** |
 | ------------ | --------------- |
 | [Remote control (user guide)](docs/remoteControl.md) | A document to explain how to install and use the remote control
+| [Mobile App (developer documentation)](docs/mobileApp.md) | A document for developer to understand the architecture, connection to Media Center, build...
 
 ## Use of AI
 
