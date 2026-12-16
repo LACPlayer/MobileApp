@@ -2,8 +2,6 @@
 
 ## Install the app
 
-## Pair your phone
-
 The app is only available on iOS
 
 ### First time downloading the app with a device
@@ -15,6 +13,8 @@ The app is only available on iOS
 ### If the device has already been registered
 
 - You can just download the app from the link provided by the build you want
+
+## Pair your phone
 
 ### Prerequisites
 
