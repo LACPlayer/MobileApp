@@ -16,7 +16,7 @@ import CustomButton from '@/components/button';
 import EpisodeCard from '@/components/episode';
 import Toast from 'react-native-toast-message';
 import CancelIcon from "@/assets/images/cancelIcon.svg";
-import AppText from '@/components/AppText';
+import AppText from '@/components/appText';
 
 type Props = {
     media: Serie | null;

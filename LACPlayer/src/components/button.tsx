@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, ViewStyle, DimensionValue } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import AppText from './AppText';
+import AppText from './appText';
 
 type ButtonType = 'primary' | 'secondary' | 'tertiary' | 'darkBlue';
 

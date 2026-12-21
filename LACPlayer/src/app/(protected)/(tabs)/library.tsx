@@ -12,7 +12,7 @@ import CancelIcon from "@/assets/images/cancelIcon.svg";
 import SettingsIcon from "@/assets/images/settingsIcon.svg";
 import CustomButton from '@/components/button';
 import * as DocumentPicker from 'expo-document-picker';
-import AppText from '@/components/AppText';
+import AppText from '@/components/appText';
 
 export default function Library() {
     const [isModalOpen, setIsModalOpen] = useState(false);

@@ -15,7 +15,7 @@ import CustomButton from '@/components/button';
 import CustomInputText from '@/components/inputText';
 import { MediaCenter } from '@/types/mediaCenter';
 import { useTextContext } from '@/hooks/useTextSize';
-import AppText from '@/components/AppText';
+import AppText from '@/components/appText';
 
 export default function Pairing_Code() {
     const [code, setCode] = useState<string>('');

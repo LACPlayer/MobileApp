@@ -7,7 +7,7 @@ import CancelIcon from "@/assets/images/cancelIcon.svg";
 import ArrowQueueDown from "@/assets/images/arrowQueueDown.svg";
 import ArrowQueueUp from "@/assets/images/arrowQueueUp.svg";
 import { MediaQueue } from '@/contexts/queueContext';
-import AppText from './AppText';
+import AppText from './appText';
 
 interface QueueItemProps {
     media: MediaQueue;

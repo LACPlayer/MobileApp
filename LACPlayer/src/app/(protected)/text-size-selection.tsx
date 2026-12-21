@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useTextContext } from '@/hooks/useTextSize';
 import CustomButton from '@/components/button';
 import { router, useLocalSearchParams, Href } from 'expo-router';
-import AppText from '@/components/AppText';
+import AppText from '@/components/appText';
 
 export default function TextSizeSelection() {
     const textSizes = [

@@ -1,6 +1,6 @@
 import { Serie } from '@/types/media';
 import { Image, StyleSheet, View, Pressable } from 'react-native';
-import AppText from '@/components/AppText';
+import AppText from '@/components/appText';
 
 type Props = {
     media: Serie

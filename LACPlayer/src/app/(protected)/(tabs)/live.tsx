@@ -7,7 +7,7 @@ import PauseIcon from "@/assets/images/pauseIcon.svg";
 import PlayIcon from "@/assets/images/playIcon.svg";
 import SettingsIcon from "@/assets/images/settingsIcon.svg";
 import * as Haptics from 'expo-haptics';
-import AppText from '@/components/AppText';
+import AppText from '@/components/appText';
 import CustomSlider from '@/components/slider';
 
 export default function Live() {

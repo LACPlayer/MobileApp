@@ -6,7 +6,7 @@ import { useQueueContext } from '@/hooks/useQueue';
 import { router, usePathname } from 'expo-router';
 import QueueItem from '@/components/queueItem';
 import SettingsIcon from "@/assets/images/settingsIcon.svg";
-import AppText from '@/components/AppText';
+import AppText from '@/components/appText';
 
 export default function Queue() {
     const { queue, setQueue } = useQueueContext();

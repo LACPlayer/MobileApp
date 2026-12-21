@@ -1,5 +1,5 @@
 import { TextInput, StyleSheet, ViewStyle, DimensionValue, View } from 'react-native';
-import AppText from './AppText';
+import AppText from './appText';
 
 interface CustomInputTextProps {
     text: string;

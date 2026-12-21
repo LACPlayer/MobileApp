@@ -9,7 +9,7 @@ import ArrowRightIcon from "@/assets/images/arrowRightIcon.svg";
 import CustomButton from '@/components/button';
 import { useMediaCenter } from '@/hooks/useMediaCenter';
 import { useTextContext } from '@/hooks/useTextSize';
-import AppText from '@/components/AppText';
+import AppText from '@/components/appText';
 
 export default function Pairing() {
     const [devices, setDevices] = useState<MediaCenter[]>([]);

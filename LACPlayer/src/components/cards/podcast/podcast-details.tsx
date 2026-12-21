@@ -12,7 +12,7 @@ import { useQueueContext } from '@/hooks/useQueue';
 import LastWatched from '@/components/lastWatched';
 import EpisodeCard from '@/components/episode';
 import Toast from 'react-native-toast-message';
-import AppText from '@/components/AppText';
+import AppText from '@/components/appText';
 
 type Props = {
     media: Podcast | null;

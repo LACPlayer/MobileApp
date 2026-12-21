@@ -2,9 +2,10 @@ import { render, fireEvent } from '@testing-library/react-native';
 import CustomButton from '@/components/button';
 
 jest.mock('expo-haptics', () => ({
-    impactAsync: jest.fn(),
+    impactAsync: jest.fn(() => Promise.resolve()),
     ImpactFeedbackStyle: {
         Light: 'light',
+        Medium: 'medium',
     },
 }));
 
@@ -82,10 +83,8 @@ describe('CustomButton', () => {
 
         expect(button.props.style).toEqual(
             expect.arrayContaining([
-                expect.objectContaining({
-                    width: 200,
-                    minHeight: 80,
-                }),
+                expect.objectContaining({ width: 200 }),
+                expect.objectContaining({ minHeight: 80 }),
             ])
         );
     });

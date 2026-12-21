@@ -1,6 +1,6 @@
 import { StyleSheet, ViewStyle, DimensionValue, View } from 'react-native';
 import CustomButton from './button';
-import AppText from './AppText';
+import AppText from './appText';
 
 interface CustomLastwatchedProps {
     text: string;

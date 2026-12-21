@@ -12,7 +12,7 @@ import { useQueueContext } from '@/hooks/useQueue';
 import CustomButton from '@/components/button';
 import TrackCard from '@/components/track';
 import Toast from 'react-native-toast-message';
-import AppText from '@/components/AppText';
+import AppText from '@/components/appText';
 
 type Props = {
     media: Music | null;

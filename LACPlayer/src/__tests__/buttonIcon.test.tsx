@@ -83,7 +83,8 @@ describe('CustomButtonIcon', () => {
 
             expect(button.props.style).toEqual(
                 expect.arrayContaining([
-                    expect.objectContaining({ width, height }),
+                    expect.objectContaining({ width }),
+                    expect.objectContaining({ height }),
                 ])
             );
         }
