@@ -36,8 +36,8 @@ jobs:
       - name: Vérifier le code
         run: npm run lint
 
-      # - name: Tests mobiles
-      #   run: npm test
+      - name: Tests mobiles
+        run: npm test
 
   mobile-build-check:
     name: Vérifier le build mobile
